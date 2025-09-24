@@ -18,10 +18,9 @@
             if ($pass !== $cpass) {
                 $warning_msg[] = "Passwords do not match.";
             } else {
-                    $stmt = $conn->prepare("INSERT INTO patient (patient_id, name, email, password) VALUES ( ?, ?, ?, ?)");
-                    $stmt->execute([$patient_id, $name, $email, $phone, $pass]);
-                    $success_msg[] = "Successfully registered! Please login.";
-                }
+                $stmt = $conn->prepare("INSERT INTO patient (patient_id, name, email, password) VALUES ( ?, ?, ?, ?)");
+                $stmt->execute([$patient_id, $name, $email, $phone, $pass]);
+                $success_msg[] = "Successfully registered! Please login.";
             }
         }
     }

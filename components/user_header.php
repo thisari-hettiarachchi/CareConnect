@@ -1,0 +1,73 @@
+<?php 
+    include_once 'components/connect.php';
+
+    session_start();
+
+    $fetch_profile = null;
+
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email']; 
+
+        $select_profile = $conn->prepare("SELECT * FROM `patient` WHERE email = ?");
+        $select_profile->execute([$email]);
+
+        if ($select_profile->rowCount() > 0) {
+            $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
+        }
+    }
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email']; 
+        $stmt = $conn->prepare("SELECT patient_id FROM patient WHERE email = ?");
+        $stmt->execute([$email]);
+        $patient = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($patient) {
+            $patient_id = $patient['patient_id']; 
+        } else {
+            $patient_id = ''; 
+        }
+    } else {
+        $patient_id = ''; 
+    }
+?>
+
+<header>
+    <section class="flex">
+        <a href="home.php" class="logo">
+            <img src="" width="130px">
+        </a>
+
+        <?php $page = basename($_SERVER['PHP_SELF']); ?>
+        <nav class="navbar">
+            <a href="home.php" class="<?= $page == 'home.php' ? 'active' : '' ?>">Home</a>
+            <a href="about.php" class="<?= $page == 'about.php' ? 'active' : '' ?>">About</a>
+            <a href="contact.php" class="<?= $page == 'contact.php' ? 'active' : '' ?>">Contact</a>
+        </nav>
+
+         <form action="search_results.php" method="get" class="search-form">
+            <input type="text" name="query" placeholder="Search..." required>
+            <button type="submit"><i class="bx bx-search"></i></button>
+        </form>
+
+        <div class="profile-detail" id="profile-detail">
+            <?php 
+            if (isset($_SESSION['email']) && $fetch_profile) { 
+            ?>
+                <img src="uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
+                <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
+                <div class="flex-btn">
+                    <a href="profile.php?email=<?= urlencode($_SESSION['email']); ?>" class="btn">View Profile</a>
+                    <a href="components/user_logout.php" onclick="return confirm('Logout from this website');" class="btn">Logout</a>
+                </div>
+            <?php } else { ?>
+                <h3 style="margin-bottom: 1rem;">Please Login or Register</h3>
+                <div class="flex-btn">
+                    <a href="login.php" class="btn">Login</a>
+                    <a href="signUp.php" class="btn">Register</a>
+                </div>
+            <?php } ?>
+        </div>
+
+
+    </section>
+</header>

@@ -32,7 +32,7 @@
 ?>
 
 <header>
-    <section class="flex">
+    <section class="header">
         <a href="home.php" class="logo">
             <img src="assets/Logo.png" width="130px">
         </a>
@@ -41,6 +41,7 @@
         <nav class="navbar">
             <a href="home.php" class="<?= $page == 'home.php' ? 'active' : '' ?>">Home</a>
             <a href="about.php" class="<?= $page == 'about.php' ? 'active' : '' ?>">About</a>
+            <a href="about.php" class="<?= $page == 'about.php' ? 'active' : '' ?>">Doctors</a>
             <a href="contact.php" class="<?= $page == 'contact.php' ? 'active' : '' ?>">Contact</a>
         </nav>
 

@@ -33,5 +33,14 @@
 
         <?php include('components/user_header.php'); ?>
 
+        <section class="home">
+            <div class="content">
+                <h3>Your Health, Our Priority</h3>
+                <p>Connecting You to Quality Healthcare Services</p>
+                <a href="doctors.php" class="btn">Find a Doctor</a>
+            </div>
+        </section>
+
+        <script src="js/user.js"></script>
     </body>
 </html>

@@ -1,0 +1,281 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins';
+    text-transform: capitalize;
+    text-decoration: none;
+}
+
+:root {
+    --space: 2rem;
+    --main-color: #5F6FFF;
+    --accent-color: #1B1F3B;
+    --accent-light: #EBD3F8;
+    --dark: #101fa3;
+    --text-dark: #333;
+    --text-light: #666;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #b6bdf8 0%, #c8cbe9 50%, #d7daf1 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(31, 41, 55, 0.37);
+}
+
+header .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+header .logo:hover {
+  transform: scale(1.05);
+}
+
+header .logo img {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  height: 3rem;
+  width: auto;
+  margin-left: 1.5rem;
+}
+
+header .navbar {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+header .navbar a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 1rem;
+  position: relative;
+  padding: 0.5rem 1rem;
+}
+
+header .navbar a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--dark);
+  transition: width 0.3s ease;
+}
+
+header .navbar a:hover::after {
+  width: 100%;
+}
+
+header .navbar a.active::after {
+  animation: underlineGrow 0.3s ease forwards;
+}
+
+header .navbar a:hover {
+  color: var(--main-color);
+}
+
+header .navbar a.active {
+  color: var(--dark);
+}
+
+@keyframes underlineGrow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+header .search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+header .search-form input {
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 50px;
+  width: 300px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+header .search-form input:focus {
+  border-color: var(--dark);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+header .search-form button {
+  position: absolute;
+  right: 0.5rem;
+  background: linear-gradient(135deg, #101fa3, #073c92);
+  border: none;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+header .search-form .button:hover {
+  transform: scale(1.1);
+}
+
+header .icons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-right: 2.5rem;
+}
+
+header .icons .bx {
+  font-size: 2rem;
+}
+
+header .user-btn {
+  position: relative;
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.2s ease;
+}
+
+header .user-btn:hover {
+  color: var(--dark);
+  transform: scale(1.1);
+}
+
+header .header .profile-detail {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(26, 23, 189, 0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(7, 84, 192, 0.37);
+  position: absolute;
+  top: 125%;
+  right: 2rem;
+  border-radius: 0.5rem;
+  width: 22rem;
+  padding: 1.5rem 0.5rem;
+  animation: 0.2s linear fadeIn;
+  text-align: center;
+  overflow: hidden;
+  display: none;
+  transition: 0.5s;
+  z-index: 1000;
+}
+
+@keyframes fadeIn {
+  0% {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+header .profile-detail.active {
+  display: block;
+}
+
+header .profile-detail::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 2rem;
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-bottom: none;
+  border-right: none;
+  transform: rotate(45deg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+header .profile-detail h3 {
+  padding-bottom: 0.7rem;
+  font-size: 1.5rem;
+  text-transform: capitalize;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+header .profile-detail img {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  padding: 0.5rem;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+  border: 3px solid var(--dark);
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+header .profile-detail p {
+  text-align: center;
+  font-weight: 600;
+  color: var(--main-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+header .profile-detail .flex-btn {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+}
+
+header .profile-detail .flex-btn .btn {
+  margin: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  color: var(--main-color);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(16, 55, 185, 0.3);
+  border: 2px solid var(--dark);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+header .profile-detail .flex-btn .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(27, 16, 185, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}

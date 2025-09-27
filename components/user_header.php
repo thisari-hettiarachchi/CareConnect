@@ -34,7 +34,7 @@
 <header>
     <section class="flex">
         <a href="home.php" class="logo">
-            <img src="" width="130px">
+            <img src="assets/Logo.png" width="130px">
         </a>
 
         <?php $page = basename($_SERVER['PHP_SELF']); ?>
@@ -48,6 +48,10 @@
             <input type="text" name="query" placeholder="Search..." required>
             <button type="submit"><i class="bx bx-search"></i></button>
         </form>
+
+        <div class="icons">
+            <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
+        </div>
 
         <div class="profile-detail" id="profile-detail">
             <?php 

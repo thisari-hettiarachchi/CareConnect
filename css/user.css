@@ -341,7 +341,7 @@ header .profile-detail .flex-btn .btn:hover {
   transform: scale(1.05);
 }
 
-
+/* Marquee Section */
 .marquee-section {
     width: 100%;
     max-width: 1500px;
@@ -391,4 +391,131 @@ header .profile-detail .flex-btn .btn:hover {
 @keyframes scroll {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
+}
+
+
+/* Speciality Section */
+.specialty {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.specialty .heading {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.specialty .heading::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--main-color), var(--dark));
+    border-radius: 2px;
+}
+
+.specialty p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 50px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.specialty .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.specialty .box {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(95, 111, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(95, 111, 255, 0.1);
+}
+
+.specialty .box:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(95, 111, 255, 0.2);
+    border-color: var(--main-color);
+}
+
+.specialty .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(95, 111, 255, 0.3);
+    color: #fff;
+    font-size: 40px;
+}
+
+.specialty .box:hover .icon-wrapper {
+    transform: rotate(10deg) scale(1.1);
+    box-shadow: 0 15px 35px rgba(95, 111, 255, 0.4);
+}
+
+.specialty .box h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    transition: color 0.3s ease;
+}
+
+.specialty .box:hover h3 {
+    color: var(--main-color);
+}
+
+
+.specialty .specialty-description {
+    font-size: 0.95rem;
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.specialty .book-btn {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.specialty .book-btn:hover {
+    background: linear-gradient(135deg, var(--dark), var(--main-color));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(95, 111, 255, 0.3);
 }

@@ -41,7 +41,7 @@
         <nav class="navbar">
             <a href="home.php" class="<?= $page == 'home.php' ? 'active' : '' ?>">Home</a>
             <a href="about.php" class="<?= $page == 'about.php' ? 'active' : '' ?>">About</a>
-            <a href="about.php" class="<?= $page == 'about.php' ? 'active' : '' ?>">Doctors</a>
+            <a href="doctor.php" class="<?= $page == 'doctor.php' ? 'active' : '' ?>">Doctors</a>
             <a href="contact.php" class="<?= $page == 'contact.php' ? 'active' : '' ?>">Contact</a>
         </nav>
 

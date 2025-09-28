@@ -60,8 +60,8 @@
         <div class="navbar">
             <ul>
                 <li><a href="dashboard.php"><i class="bx bxs-dashboard"></i> Dashboard</a></li>
-                <li><a href="view_product.php"><i class="bx bxs-calendar-check"></i> Appointments</a></li>
-                <li><a href="user_account.php"><i class="bx bxs-user"></i> Patient Accounts</a></li>
+                <li><a href="appointments.php"><i class="bx bxs-calendar-check"></i> Appointments</a></li>
+                <li><a href="patient_account.php"><i class="bx bxs-user"></i> Patient Accounts</a></li>
                 <li><a href="doctor_list.php"><i class="bx bxs-user-voice"></i> Doctor List</a></li>
                 <li><a href="../components/admin_logout.php" onclick="return confirm('Logout from this website?');"><i class="bx bx-log-out"></i>Logout</a></li>
             </ul>

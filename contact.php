@@ -63,7 +63,7 @@
 
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
     </head>
-    
+
     <body>
 
         <?php include('components/user_header.php'); ?>
@@ -146,5 +146,9 @@
             </div>
         </div>
 
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+
+        <?php include('components/alert.php'); ?>
     </body>
 </html>

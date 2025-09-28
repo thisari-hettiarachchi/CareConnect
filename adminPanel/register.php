@@ -4,7 +4,7 @@ include '../components/connect.php';
 session_start();
 
 function unique_id() {
-    return bin2hex(random_bytes(8)); // 16-character unique ID
+    return bin2hex(random_bytes(8)); 
 }
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
@@ -14,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $pass = $_POST['pass'] ?? '';
     $cpass = $_POST['cpass'] ?? '';
 
-    // Check if email already exists
     $stmt = $conn->prepare("SELECT * FROM admins WHERE email = ?");
     $stmt->execute([$email]);
     $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -24,14 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     } elseif ($pass !== $cpass) {
         $warning_msg[] = "Passwords do not match.";
     } else {
+        $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
 
-            // Hash the password
-            $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
-
-            $stmt = $conn->prepare("INSERT INTO admins (admin_id, username, email, password) VALUES ( ?, ?, ?, ?)");
-            $stmt->execute([$seller_id, $name, $email, $hashed_pass]);
-            $success_msg[] = "Successfully registered! Please login.";
-            header("Location: login.php");
+        $stmt = $conn->prepare("INSERT INTO admins (admin_id, username, email, password) VALUES ( ?, ?, ?, ?)");
+        $stmt->execute([$seller_id, $name, $email, $hashed_pass]);
+        $success_msg[] = "Successfully registered! Please login.";
+        header("Location: login.php");
     }
 }
 ?>
@@ -49,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
         <link rel="stylesheet" type="text/css" href="../css/admin.css">
 
-        <link rel="shortcut icon" href="" type="image/svg+xml">
+        <link rel="shortcut icon" href="../assets/Fav.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
         
@@ -87,7 +84,6 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             </form>
         </div>
 
-        
     </body>
     
 </html>

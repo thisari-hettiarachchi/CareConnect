@@ -8,7 +8,7 @@
     if (isset($_SESSION['email'])) {
         $email = $_SESSION['email']; 
 
-        $select_profile = $conn->prepare("SELECT * FROM `patient` WHERE email = ?");
+        $select_profile = $conn->prepare("SELECT * FROM `patients` WHERE email = ?");
         $select_profile->execute([$email]);
 
         if ($select_profile->rowCount() > 0) {
@@ -17,7 +17,7 @@
     }
     if (isset($_SESSION['email'])) {
         $email = $_SESSION['email']; 
-        $stmt = $conn->prepare("SELECT patient_id FROM patient WHERE email = ?");
+        $stmt = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
         $stmt->execute([$email]);
         $patient = $stmt->fetch(PDO::FETCH_ASSOC);
 

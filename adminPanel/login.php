@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <link rel="stylesheet" type="text/css" href="../css/admin.css">
         
-        <link rel="shortcut icon" href="" type="image/svg+xml">
+        <link rel="shortcut icon" href="../assets/Fav.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
         

@@ -48,16 +48,45 @@
     }
 ?>
 
-<form action="components/login_process.php" method="post" class="login-form">
-    <h3>Login Now</h3>
-    <div class="input-field">
-        <p>Your Email <span>*</span></p>
-        <input type="email" name="email" placeholder="Enter your email" maxlength="50" required class="box">
-    </div>
-    <div class="input-field">
-        <p>Your Password <span>*</span></p>
-        <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
-    </div>
-    <input type="submit" value="Login Now" class="btn">
-    <p class="link">Don't have an account? <a href="#" id="switch-to-register">Register Now</a></p>
-</form>
+
+
+<!DOCTYPE html>
+<html>
+
+    <head>
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <title>User login page</title>
+
+        <link rel="stylesheet" type="text/css" href="css/user.css">
+        
+        <link rel="shortcut icon" href="assets/Fav.png" type="image/svg+xml">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+        
+    </head>
+
+    <body>
+        <section class="form-section">
+            <div class="form-container">
+                <form action="" method="post" enctype="multipart/form-data" class="login">
+                    <h3>Login Now</h3>
+                        <div class="input-field">
+                            <p>Your Email <span>*</span></p>
+                            <input type="email" name="email" placeholder="Enter your email" maxlength="50" required class="box">
+                        </div>
+                        <div class="input-field">
+                            <p>Your Password <span>*</span></p>
+                            <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
+                        </div>
+                            
+                    <p class="link">Don't have an account? <a href="register.php">Register Now</a></p>
+                    <input type="submit" name="submit" value="login now" class="btn">
+                </form>
+            </div>
+        </section>
+    </body>
+    
+</html>

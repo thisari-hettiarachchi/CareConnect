@@ -25,6 +25,195 @@ body {
   position: relative;
 }
 
+.form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;    
+    padding: 2rem;       
+}
+
+.form-container {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 100%;
+    max-width: 800px;
+    animation: fadeInUp 0.6s ease-out;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-container .register,
+.form-container .login {
+    padding: 2rem;
+}
+
+.form-container .register h3,
+.form-container .login h3 {
+    color: #2c7be5;
+    font-size: 2.2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.form-container .register h3::after,
+.form-container .login h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #5f6fff;
+    border-radius: 2px;
+}
+
+.form-container .flex {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-container .col {
+    flex: 1;
+}
+
+.form-container .input-field {
+    margin-bottom: 1.2rem;
+}
+
+.form-container .input-field p {
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.form-container .input-field p span {
+    color: #e74c3c;
+}
+
+.form-container .box {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+.form-container .box:focus {
+    outline: none;
+    border-color: #5f6fff;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(95, 111, 255, 0.15);
+}
+
+.form-container .box::placeholder {
+    color: #aaa;
+}
+
+.form-container .link {
+    text-align: center;
+    margin: 1.5rem 0;
+    color: #666;
+}
+
+.form-container .link a {
+    color: #2c7be5;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.form-container .link a:hover {
+    color: #111;
+    text-decoration: underline;
+}
+
+.form-container .btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #5f6fff 0%, #2c7be5 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-container .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(95, 111, 255, 0.3);
+}
+
+.form-container .btn:active {
+    transform: translateY(0);
+}
+
+.form-container .login {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .form-container {
+        margin: 1rem;
+        border-radius: 10px;
+    }
+
+    .form-container .flex {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-container .register h3,
+    .form-container .login h3 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 1.2rem;
+    }
+
+    .form-container .register h3,
+    .form-container .login h3 {
+        font-size: 1.6rem;
+    }
+
+    .form-container .box,
+    .form-container .btn {
+        padding: 12px;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
 
 /* Header Section */
 header {
@@ -190,7 +379,7 @@ header .header .profile-detail {
   border-radius: 0.5rem;
   width: 22rem;
   padding: 1.5rem 0.5rem;
-  animation: 0.2s linear fadeIn;
+  animation: 0.3s cubic-bezier(0.4, 0, 0.2, 1) fadeInDown;
   text-align: center;
   overflow: hidden;
   display: none;
@@ -198,15 +387,15 @@ header .header .profile-detail {
   z-index: 1000;
 }
 
-@keyframes fadeIn {
-  0% {
-    transform: translateY(1rem);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
+@keyframes fadeInDown {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 header .profile-detail.active {

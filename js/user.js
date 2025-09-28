@@ -16,20 +16,52 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const marqueeTrack = document.getElementById('marquee');
-    
-    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+    if (marqueeTrack) {
+        marqueeTrack.innerHTML += marqueeTrack.innerHTML;
 
-    let isPaused = false;
+        document.querySelectorAll('.marquee-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                marqueeTrack.style.animationPlayState = 'paused';
+            });
+            item.addEventListener('mouseleave', () => {
+                marqueeTrack.style.animationPlayState = 'running';
+            });
+        });
+    }
 
-    document.querySelectorAll('.marquee-item').forEach(item => {
-        item.addEventListener('mouseenter', () => {
-            isPaused = true;
-            marqueeTrack.style.animationPlayState = 'paused';
+    // ----------- Testimonial Slider --------------
+    const slideRow = document.getElementById("slide");
+    const indicators = document.querySelectorAll(".indicator .btn1");
+    const test_slides = document.querySelectorAll(".slide-col");
+    let testimonialIndex = 0;
+
+    if (slideRow && test_slides.length > 0) {
+        function showTestimonialSlide(index) {
+            const slideWidth = test_slides[0].offsetWidth;
+            slideRow.style.transform = `translateX(-${index * slideWidth}px)`;
+
+            indicators.forEach((btn, i) => {
+                btn.classList.toggle("active", i === index);
+            });
+        }
+
+        function nextTestimonial() {
+            testimonialIndex = (testimonialIndex + 1) % indicators.length;
+            showTestimonialSlide(testimonialIndex);
+        }
+
+        let testimonialInterval = setInterval(nextTestimonial, 4000);
+
+        indicators.forEach((btn, i) => {
+            btn.addEventListener("click", () => {
+                testimonialIndex = i;
+                showTestimonialSlide(i);
+                clearInterval(testimonialInterval);
+                testimonialInterval = setInterval(nextTestimonial, 4000);
+            });
         });
-        item.addEventListener('mouseleave', () => {
-            isPaused = false;
-            marqueeTrack.style.animationPlayState = 'running';
-        });
-    });
+
+        showTestimonialSlide(testimonialIndex);
+    }
+
 });
-

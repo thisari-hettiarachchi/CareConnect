@@ -1,14 +1,3 @@
-<?php 
-    include 'components/connect.php';
-
-    if (isset($_COOKIE['patient_id'])) {
-        $patient_id = $_COOKIE['patient_id'];
-    }else{
-        $patient_id = '';
-    }
-
-
-?>
 
 <!DOCTYPE html>
 <html>
@@ -21,7 +10,7 @@
 
         <link rel="stylesheet" type="text/css" href="css/user.css">
         
-        <link rel="shortcut icon" href="" type="image/svg+xml">
+        <link rel="shortcut icon" href="assets/Fav.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 

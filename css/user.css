@@ -820,3 +820,365 @@ header .profile-detail .flex-btn .btn:hover {
     width: 45px;
     background-color: var(--dark);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Banner Section */
+.banner {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    padding: 4rem 0;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: var(--backdrop-blur);
+}
+
+.banner .detail {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.banner h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.banner p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.banner span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.banner span a {
+    color: var(--white);
+    transition: opacity 0.3s ease;
+}
+
+.banner span a:hover {
+    opacity: 0.7;
+}
+
+/* Contact Section */
+.contact {
+    padding: 4rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* Contact Us Section */
+.contact-us {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: var(--backdrop-blur);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.heading h1 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    font-weight: bold;
+    position: relative;
+}
+
+.heading h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--main-color), var(--dark));
+    border-radius: 2px;
+}
+
+/* Contact Container */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.contact-container .box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--accent-lighter), rgba(255, 255, 255, 0.5));
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.contact-container .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(95, 111, 255, 0.2);
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(95, 111, 255, 0.3);
+}
+
+.icon-box i {
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.box .detail h4 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.box .detail span {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    text-transform: none;
+}
+
+
+
+/* Contact Message Section */
+.contact-message {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: var(--backdrop-blur);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-form-container {
+    margin-top: 2rem;
+}
+
+.register {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-field label {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 0.95rem;
+}
+
+.input-field label sup {
+    color: #ff4757;
+    font-size: 0.8rem;
+}
+
+.box {
+    padding: 1rem 1.2rem;
+    border: 2px solid rgba(95, 111, 255, 0.2);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    text-transform: none;
+}
+
+.box:focus {
+    outline: none;
+    border-color: var(--main-color);
+    box-shadow: 0 0 15px rgba(95, 111, 255, 0.2);
+    background: var(--white);
+}
+
+.box::placeholder {
+    color: var(--text-light);
+    opacity: 0.7;
+}
+
+.box[readonly] {
+    background: rgba(229, 234, 243, 0.3);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+textarea.box {
+    resize: vertical;
+    min-height: 100px;
+    max-height: 200px;
+    font-family: inherit;
+}
+
+.btn {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 20px rgba(95, 111, 255, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(95, 111, 255, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 5px 15px rgba(95, 111, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .banner h1 {
+        font-size: 2.5rem;
+    }
+    
+    .heading h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        gap: 2rem;
+    }
+    
+    .contact-us,
+    .contact-message {
+        padding: 2rem 1.5rem;
+    }
+    
+    .banner {
+        padding: 3rem 0;
+    }
+    
+    .banner .detail {
+        padding: 0 1rem;
+    }
+    
+    .banner h1 {
+        font-size: 2rem;
+    }
+    
+    .banner p {
+        font-size: 1rem;
+    }
+    
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .contact-container .box {
+        padding: 1rem;
+    }
+    
+    .icon-box {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .icon-box i {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-us,
+    .contact-message {
+        padding: 1.5rem 1rem;
+    }
+    
+    .banner h1 {
+        font-size: 1.8rem;
+    }
+    
+    .heading h1 {
+        font-size: 1.8rem;
+    }
+    
+    .box {
+        padding: 0.8rem 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}

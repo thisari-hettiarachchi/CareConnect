@@ -578,11 +578,7 @@ body {
     border-left: 4px solid var(--main-color);
     transition: all 0.3s ease;
     min-width: 0;
-    appearance: none; /* Remove default arrow */
-    background-image: url("data:image/svg+xml,%3Csvg fill='var(--main-color)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1rem;
+    appearance: none; 
 }
 
 .profile-info-row select:focus {

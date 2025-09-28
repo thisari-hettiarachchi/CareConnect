@@ -1,0 +1,84 @@
+<?php
+    include '../components/connect.php';
+    if (session_status() === PHP_SESSION_NONE) session_start();
+
+    if (!isset($_SESSION['email'])) {
+        header('Location: login.php');
+        exit;
+    }
+
+    $email = $_SESSION['email'];
+
+    $stmt = $conn->prepare("SELECT * FROM `doctors` WHERE email = ? LIMIT 1");
+    $stmt->execute([$email]);
+    $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$doctor) {
+        echo "<p>Doctor profile not found.</p>";
+        exit;
+    }
+
+    $stmt2 = $conn->prepare(
+        "SELECT p.patient_id, p.name, p.email, p.phone, COUNT(a.appointment_id) AS appointments_count
+        FROM patients p
+        JOIN appointments a ON p.patient_id = a.patient_id
+        WHERE a.doctor_id = ?
+        GROUP BY p.patient_id
+        ORDER BY p.name ASC"
+    );
+    $stmt2->execute([$doctor['doctor_id']]);
+    $patients = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>CareConnect - My Patients</title>
+
+        <link rel="stylesheet" href="../css/doctor.css">
+        <link rel="stylesheet" href="../css/admin.css">
+
+        <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
+
+        <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+    </head>
+    <body>
+        <?php include '../components/doctor_header.php'; ?>
+
+        <section class="doctor-profile">
+            <h1>My Patients</h1>
+
+            <?php if (!$patients): ?>
+                <p style="text-align:center;">No patients found yet.</p>
+            <?php else: ?>
+                <div class="appointments-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Patient Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Appointments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ($patients as $index => $p): ?>
+                            <tr>
+                                <td><?= $index + 1 ?></td>
+                                <td><?= htmlspecialchars($p['name'] ?? 'Not set') ?></td>
+                                <td><?= htmlspecialchars($p['email'] ?? 'Not set') ?></td>
+                                <td><?= htmlspecialchars($p['phone'] ?? 'Not set') ?></td>
+                                <td><?= $p['appointments_count'] ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </section>
+    </body>
+</html>

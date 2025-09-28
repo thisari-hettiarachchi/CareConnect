@@ -64,7 +64,7 @@
         <div class="navbar">
             <ul>
                 <li><a href="dashboard.php"><i class="bx bxs-dashboard"></i> Dashboard</a></li>
-                <li><a href="appointments.php"><i class="bx bxs-calendar-check"></i> My Appointments</a></li>
+                <li><a href="appointment.php"><i class="bx bxs-calendar-check"></i> My Appointments</a></li>
                 <li><a href="patients.php"><i class="bx bxs-user"></i> My Patients</a></li>
                 <li><a href="profile.php"><i class="bx bxs-user-detail"></i> My Profile</a></li>
                 <li><a href="../components/doctor_logout.php" onclick="return confirm('Logout from this website?');"><i class="bx bx-log-out"></i> Logout</a></li>

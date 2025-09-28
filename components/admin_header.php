@@ -1,7 +1,9 @@
 <?php 
     include_once '../components/connect.php';
 
-    session_start();
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
 
     $fetch_profile = null;
 
@@ -30,7 +32,7 @@
         <?php 
             if ($fetch_profile) {
         ?>
-            <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
+            <img src="<?= !empty($fetch_profile['image']) && file_exists('../uploaded_files/' . $fetch_profile['image']) ? '../uploaded_files/' . $fetch_profile['image'] : '../assets/default.png'; ?>" class="logo-img" width="100">
             <p><?= $fetch_profile['username']; ?></p>
             <div class="flex-btn">
                 <a href="profile.php" class="btn">Profile</a>
@@ -48,7 +50,7 @@
     <div class="sidebar">
         <?php if ($fetch_profile): ?>
             <div class="profile">
-                <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
+                <img src="<?= !empty($fetch_profile['image']) && file_exists('../uploaded_files/' . $fetch_profile['image']) ? '../uploaded_files/' . $fetch_profile['image'] : '../assets/default.png'; ?>" class="logo-img" width="100">
                 <p><?= $fetch_profile['username']; ?></p>
             </div>
         <?php else: ?>
@@ -58,7 +60,6 @@
         <div class="navbar">
             <ul>
                 <li><a href="dashboard.php"><i class="bx bxs-dashboard"></i> Dashboard</a></li>
-                <li><a href="add_product.php"><i class="bx bxs-user-plus"></i> Add Doctors</a></li>
                 <li><a href="view_product.php"><i class="bx bxs-calendar-check"></i> Appointments</a></li>
                 <li><a href="user_account.php"><i class="bx bxs-user"></i> Patient Accounts</a></li>
                 <li><a href="doctor_list.php"><i class="bx bxs-user-voice"></i> Doctor List</a></li>

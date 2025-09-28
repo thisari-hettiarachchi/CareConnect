@@ -518,7 +518,7 @@ header .right {
     z-index: 1;
     position: relative;
     padding-top: 3rem;
-    margin-left: -5rem;
+    margin-left: 0;
 }
 
 .sidebar h5 {
@@ -618,4 +618,117 @@ header .right {
 .social-links i:hover {
     border: 2px solid var(--main-color);
     color: #000;
+}
+
+
+
+
+
+
+
+/* Add Doctor Section */
+.add-doctor {
+    flex: 1;
+    padding: 2rem;
+    margin-top: 4rem;
+    margin-left: 4rem;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.add-doctor h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+}
+
+.add-doctor .message {
+    padding: 1rem 1.5rem;
+    background-color: rgba(95, 111, 255, 0.1);
+    color: var(--main-color);
+    border: 1px solid var(--main-color);
+    border-radius: 1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.add-doctor form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    background: transparent;
+    border: 1px solid var(--dark);
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.add-doctor form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--main-color), var(--dark));
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.add-doctor form:hover::before {
+    transform: translateX(0);
+}
+
+.add-doctor .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.add-doctor .form-group label {
+    font-weight: 600;
+    color: var(--main-color);
+}
+
+.add-doctor .form-group input,
+.add-doctor .form-group select {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--dark);
+    border-radius: 0.8rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--dark);
+}
+
+.add-doctor .form-group input:focus,
+.add-doctor .form-group select:focus {
+    border-color: var(--main-color);
+    outline: none;
+    box-shadow: 0 0 10px rgba(95, 111, 255, 0.3);
+}
+
+.add-doctor button[type="submit"] {
+    grid-column: 1 / -1;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.add-doctor button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(95, 111, 255, 0.4);
 }

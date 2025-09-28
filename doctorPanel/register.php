@@ -8,7 +8,7 @@ function unique_id() {
 }
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
-    $seller_id = unique_id();
+    $doctor_id = unique_id();
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $pass = $_POST['pass'] ?? '';
@@ -25,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     } else {
         $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
 
-        $stmt = $conn->prepare("INSERT INTO doctors (adoctor_id, name, email, password) VALUES ( ?, ?, ?, ?)");
-        $stmt->execute([$seller_id, $name, $email, $hashed_pass]);
+        $stmt = $conn->prepare("INSERT INTO doctors (doctor_id, name, email, password) VALUES ( ?, ?, ?, ?)");
+        $stmt->execute([$doctor_id, $name, $email, $hashed_pass]);
         $success_msg[] = "Successfully registered! Please login.";
         header("Location: login.php");
     }
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <?php include('components/alert.php'); ?>
+        <?php include('../components/alert.php'); ?>
 
     </body>
     

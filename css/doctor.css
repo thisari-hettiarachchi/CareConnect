@@ -230,3 +230,369 @@ body {
     100% { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
+
+
+/* Doctor Profile Container */
+.doctor-profile {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 var(--space);
+    margin-top: 4.8rem;
+}
+
+.doctor-profile h1 {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.doctor-profile h1::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--main-color), var(--dark));
+    border-radius: 2px;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: var(--backdrop-blur);
+    border-radius: 25px;
+    padding: 3rem 3rem;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(63, 60, 104, 0.5);
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    width: 800px;
+    margin: 0 auto;
+}
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--main-color), var(--dark));
+    transition: left 0.6s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.profile-card:hover::before {
+    left: 0;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--dark);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 2rem;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(95, 111, 255, 0.3);
+    border-color: var(--main-color);
+}
+
+.profile-card h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 2rem;
+    text-transform: capitalize;
+}
+
+.profile-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.profile-info-row p {
+    flex: 1 1 calc(50% - 0.75rem);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(95, 111, 255, 0.05);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    border-left: 4px solid var(--main-color);
+    transition: all 0.3s ease;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-info-row p i {
+    font-size: 1.2rem;
+    color: var(--main-color);
+}
+
+.profile-info-row p:hover {
+    background: rgba(95, 111, 255, 0.1);
+    transform: translateY(-2px);
+}
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn-group a{
+    text-decoration: none;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 140px;
+}
+
+.btn i {
+    margin-right: 0.5rem;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(95, 111, 255, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn.logout {
+    background: linear-gradient(135deg, var(--error), #DC2626);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+}
+
+.btn.logout:hover {
+    box-shadow: 0 12px 35px rgba(239, 68, 68, 0.4);
+}
+
+@keyframes profileLoad {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.profile-img {
+    animation: profileLoad 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.profile-info-row p {
+    opacity: 0;
+    animation: slideInLeft 0.6s ease forwards;
+}
+
+.profile-info-row p:nth-child(1) { animation-delay: 0.1s; }
+.profile-info-row p:nth-child(2) { animation-delay: 0.2s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-group {
+    opacity: 0;
+    animation: slideInUp 0.6s ease forwards 0.8s;
+}
+
+
+/* Edit Doctor Profile Form */
+.edit-profile-form input[type="text"],
+.edit-profile-form input[type="number"],
+.edit-profile-form input[type="file"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(95, 111, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-color);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.edit-profile-form input:focus {
+    border-color: var(--main-color);
+    background: rgba(95, 111, 255, 0.15);
+    box-shadow: 0 5px 15px rgba(95, 111, 255, 0.2);
+}
+
+.edit-profile-form p {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.edit-profile-form i {
+    font-size: 1.4rem;
+    color: var(--main-color);
+    min-width: 25px;
+}
+
+/* Adjust row layout for inputs */
+.edit-profile-form .profile-info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+}
+
+.edit-profile-form .profile-info-row p {
+    flex: 1 1 calc(50% - 0.75rem);
+    min-width: 200px;
+}
+
+/* File input styling */
+.edit-profile-form input[type="file"] {
+    padding: 0.5rem;
+    cursor: pointer;
+    background: rgba(95, 111, 255, 0.05);
+    border-radius: 12px;
+}
+
+/* Save and Cancel buttons */
+.edit-profile-form .btn {
+    min-width: 140px;
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+/* Success or error message */
+.edit-profile-form p.message {
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--main-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .edit-profile-form .profile-info-row p {
+        flex: 1 1 100%;
+    }
+}
+
+/* Cancel Button */
+.btn.cancel {
+    background: rgba(239, 68, 68, 0.1); /* light red/pinkish background */
+    color: var(--dark); /* red text */
+    border: 1px solid var(--dark);
+    box-shadow: 0 5px 15px rgba(65, 38, 220, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn.cancel:hover {
+    background: rgba(50, 38, 220, 0.15);
+    box-shadow: 0 8px 25px rgba(38, 71, 220, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn.cancel:active {
+    transform: translateY(-1px);
+}
+
+.profile-info-row select {
+    flex: 1 1 calc(50% - 0.75rem);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(95, 111, 255, 0.05);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    border-left: 4px solid var(--main-color);
+    transition: all 0.3s ease;
+    min-width: 0;
+    appearance: none; /* Remove default arrow */
+    background-image: url("data:image/svg+xml,%3Csvg fill='var(--main-color)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+}
+
+.profile-info-row select:focus {
+    outline: none;
+    background: rgba(95, 111, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+
+.profile-info-row select option {
+    color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.9);
+}

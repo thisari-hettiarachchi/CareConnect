@@ -1,35 +1,35 @@
 <?php 
-include '../components/connect.php';
-session_start();
+    include '../components/connect.php';
+    session_start();
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $email = trim($_POST['email'] ?? '');
-    $pass = trim($_POST['pass'] ?? '');
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $email = trim($_POST['email'] ?? '');
+        $pass = trim($_POST['pass'] ?? '');
 
-    if (empty($email) || empty($pass)) {
-        $error_msg[] = "Please fill both email and password.";
-    } else {
-        $sql = "SELECT email, password FROM admins WHERE email = :email";
-        $stmt = $conn->prepare($sql);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->execute();
-
-        if ($stmt->rowCount() > 0) {
-            $row = $stmt->fetch(PDO::FETCH_ASSOC);
-            
-            if (password_verify($pass, $row['password'])) {
-                $_SESSION['email'] = $row['email'];
-                setcookie("email", $row['email'], time() + (86400 * 30), "/");
-                header("Location: dashboard.php");
-                exit();
-            } else {
-                $error_msg[] = "Invalid password. Please try again.";
-            }
+        if (empty($email) || empty($pass)) {
+            $error_msg[] = "Please fill both email and password.";
         } else {
-            $warning_msg[] = "Email not found. Please register.";
+            $sql = "SELECT email, password FROM admins WHERE email = :email";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                
+                if (password_verify($pass, $row['password'])) {
+                    $_SESSION['email'] = $row['email'];
+                    setcookie("email", $row['email'], time() + (86400 * 30), "/");
+                    header("Location: dashboard.php");
+                    exit();
+                } else {
+                    $error_msg[] = "Invalid password. Please try again.";
+                }
+            } else {
+                $warning_msg[] = "Email not found. Please register.";
+            }
         }
     }
-}
 ?>
 
 

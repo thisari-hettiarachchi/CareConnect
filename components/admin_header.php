@@ -57,10 +57,11 @@
         <h5>Menu</h5>
         <div class="navbar">
             <ul>
-                <li><a href="dashboard.php"><i class="bx bxs-home-smile"></i>Dashboard</a></li>
-                <li><a href="add_product.php"><i class="bx bxs-shopping-bags"></i>Add Products</a></li>
-                <li><a href="view_product.php"><i class="bx bxs-food-menu"></i>View Products</a></li>
-                <li><a href="user_account.php"><i class="bx bxs-user-detail"></i>Accounts</a></li>
+                <li><a href="dashboard.php"><i class="bx bxs-dashboard"></i> Dashboard</a></li>
+                <li><a href="add_product.php"><i class="bx bxs-user-plus"></i> Add Doctors</a></li>
+                <li><a href="view_product.php"><i class="bx bxs-calendar-check"></i> Appointments</a></li>
+                <li><a href="user_account.php"><i class="bx bxs-user"></i> Patient Accounts</a></li>
+                <li><a href="doctor_list.php"><i class="bx bxs-user-voice"></i> Doctor List</a></li>
                 <li><a href="../components/admin_logout.php" onclick="return confirm('Logout from this website?');"><i class="bx bx-log-out"></i>Logout</a></li>
             </ul>
         </div>

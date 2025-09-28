@@ -17,10 +17,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             
-            // Use password_verify if passwords are hashed
             if (password_verify($pass, $row['password'])) {
                 $_SESSION['email'] = $row['email'];
-                setcookie("email", $row['email'], time() + (86400 * 30), "/"); // optional
+                setcookie("email", $row['email'], time() + (86400 * 30), "/");
                 header("Location: dashboard.php");
                 exit();
             } else {
@@ -74,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <?php include('components/alert.php'); ?>
+        <?php include('../components/alert.php'); ?>
         
     </body>
     

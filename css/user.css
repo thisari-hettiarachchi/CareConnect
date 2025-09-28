@@ -216,6 +216,68 @@ body {
 
 
 
+/* Banner Section */
+.banner {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    padding: 4rem 0;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: var(--backdrop-blur);
+}
+
+.banner .detail {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.banner h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.banner p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.banner span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.banner span a {
+    color: var(--white);
+    transition: opacity 0.3s ease;
+}
+
+.banner span a:hover {
+    opacity: 0.7;
+}
+
+
+
 /* Header Section */
 header {
   background: rgba(255, 255, 255, 0.1);
@@ -532,6 +594,10 @@ header .profile-detail .flex-btn .btn:hover {
   transform: scale(1.05);
 }
 
+
+
+
+
 /* Marquee Section */
 .marquee-section {
     width: 100%;
@@ -539,7 +605,7 @@ header .profile-detail .flex-btn .btn:hover {
     overflow: hidden;
 }
 
-.marquee-container {
+.marquee-section .marquee-container {
     width: 100%;
     overflow: hidden;
     white-space: nowrap;
@@ -547,13 +613,13 @@ header .profile-detail .flex-btn .btn:hover {
     position: relative;
 }
 
-.marquee-track {
+.marquee-section .marquee-track {
     display: inline-block;
     animation: scroll 60s linear infinite; 
     background: white;
 }
 
-.marquee-item {
+.marquee-section .marquee-item {
     display: inline-flex;
     align-items: center;
     margin-right: 80px;
@@ -567,12 +633,12 @@ header .profile-detail .flex-btn .btn:hover {
     transition: transform 0.3s ease;
 }
 
-.marquee-item:hover {
+.marquee-section .marquee-item:hover {
     transform: scale(1.05);
     background-color: rgba(116, 185, 255, 0.2);
 }
 
-.marquee-item i {
+.marquee-section .marquee-item i {
   margin-right: 10px;
   font-size: 24px;
   vertical-align: middle;
@@ -583,6 +649,9 @@ header .profile-detail .flex-btn .btn:hover {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
+
+
+
 
 
 /* Speciality Section */
@@ -685,7 +754,6 @@ header .profile-detail .flex-btn .btn:hover {
     color: var(--main-color);
 }
 
-
 .specialty .specialty-description {
     font-size: 0.95rem;
     color: #777;
@@ -711,6 +779,10 @@ header .profile-detail .flex-btn .btn:hover {
     box-shadow: 0 5px 15px rgba(95, 111, 255, 0.3);
 }
 
+
+
+
+
 /* Stats Section Styles */
 .stats-section {
   padding: 5rem var(--space);
@@ -720,7 +792,7 @@ header .profile-detail .flex-btn .btn:hover {
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.stats-grid {
+.stats-section .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 2rem;
@@ -728,7 +800,7 @@ header .profile-detail .flex-btn .btn:hover {
   margin: 0 auto;
 }
 
-.stat-item {
+.stats-section .stat-item {
   background: rgba(81, 97, 168, 0.2);
   backdrop-filter: var(--backdrop-blur);
   padding: 3rem 2rem;
@@ -741,7 +813,7 @@ header .profile-detail .flex-btn .btn:hover {
   overflow: hidden;
 }
 
-.stat-item::before {
+.stats-section .stat-item::before {
   content: '';
   position: absolute;
   top: 0;
@@ -752,16 +824,16 @@ header .profile-detail .flex-btn .btn:hover {
   transition: left 0.5s ease;
 }
 
-.stat-item:hover {
+.stats-section .stat-item:hover {
   transform: translateY(-10px);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
 }
 
-.stat-item:hover::before {
+.stats-section .stat-item:hover::before {
   left: 0;
 }
 
-.stat-item h3 {
+.stats-section .stat-item h3 {
   font-size: 3rem;
   font-weight: 700;
   color: var(--main-color);
@@ -773,7 +845,7 @@ header .profile-detail .flex-btn .btn:hover {
   text-transform: none;
 }
 
-.stat-item p {
+.stats-section .stat-item p {
   font-size: 1.2rem;
   color: var(--text-dark);
   font-weight: 500;
@@ -792,11 +864,11 @@ header .profile-detail .flex-btn .btn:hover {
   }
 }
 
-.stat-item.animate h3 {
+.stats-section .stat-item.animate h3 {
   animation: countUp 0.8s ease-out;
 }
 
-.stat-item.animate p {
+.stats-section .stat-item.animate p {
   animation: countUp 0.8s ease-out 0.2s both;
 }
 
@@ -868,14 +940,14 @@ header .profile-detail .flex-btn .btn:hover {
     border-radius: 2px;
 }
 
-.story-content {
+.story .story-content {
     display: flex;
     align-items: center;
     gap: 3rem;
     margin-top: 2rem;
 }
 
-.story-image {
+.story .story-image {
     flex: 1;
     max-width: 500px;
     width: 100%;
@@ -885,15 +957,15 @@ header .profile-detail .flex-btn .btn:hover {
     transition: transform 0.3s ease;
 }
 
-.story-image:hover {
+.story .story-image:hover {
     transform: translateY(-5px);
 }
 
-.story-container {
+.story .story-container {
     flex: 1;
 }
 
-.story-container .box {
+.story .story-container .box {
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: var(--backdrop-blur);
     padding: 2.5rem;
@@ -902,7 +974,7 @@ header .profile-detail .flex-btn .btn:hover {
     border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-.story-container .box p {
+.story .story-container .box p {
     color: var(--text-dark);
     font-size: 1.1rem;
     line-height: 1.8;
@@ -911,7 +983,7 @@ header .profile-detail .flex-btn .btn:hover {
     text-transform: none;
 }
 
-.story-container .box p:last-child {
+.story .story-container .box p:last-child {
     margin-bottom: 0;
 }
 
@@ -1069,71 +1141,6 @@ header .profile-detail .flex-btn .btn:hover {
 
 
 
-
-
-
-
-
-/* Banner Section */
-.banner {
-    background: linear-gradient(135deg, var(--main-color), var(--dark));
-    padding: 4rem 0;
-    text-align: center;
-    color: var(--white);
-    position: relative;
-    overflow: hidden;
-}
-
-.banner::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: var(--backdrop-blur);
-}
-
-.banner .detail {
-    position: relative;
-    z-index: 2;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 2rem;
-}
-
-.banner h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    font-weight: bold;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-}
-
-.banner p {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-    opacity: 0.9;
-}
-
-.banner span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1rem;
-    opacity: 0.8;
-}
-
-.banner span a {
-    color: var(--white);
-    transition: opacity 0.3s ease;
-}
-
-.banner span a:hover {
-    opacity: 0.7;
-}
-
 /* Contact Section */
 .contact {
     padding: 4rem 0;
@@ -1148,7 +1155,7 @@ header .profile-detail .flex-btn .btn:hover {
 }
 
 /* Contact Us Section */
-.contact-us {
+.contact .contact-us {
     background: var(--white);
     border-radius: 20px;
     padding: 2.5rem;
@@ -1157,19 +1164,19 @@ header .profile-detail .flex-btn .btn:hover {
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.heading {
+.contact .heading {
     text-align: center;
     margin-bottom: 2rem;
 }
 
-.heading h1 {
+.contact .heading h1 {
     font-size: 2.5rem;
     color: var(--accent-color);
     font-weight: bold;
     position: relative;
 }
 
-.heading h1::after {
+.contact .heading h1::after {
     content: '';
     position: absolute;
     bottom: -10px;
@@ -1181,15 +1188,14 @@ header .profile-detail .flex-btn .btn:hover {
     border-radius: 2px;
 }
 
-/* Contact Container */
-.contact-container {
+.contact .contact-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1.5rem;
     margin-bottom: 3rem;
 }
 
-.contact-container .box {
+.contact .contact-container .box {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -1200,12 +1206,12 @@ header .profile-detail .flex-btn .btn:hover {
     transition: all 0.3s ease;
 }
 
-.contact-container .box:hover {
+.contact .contact-container .box:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 30px rgba(95, 111, 255, 0.2);
 }
 
-.icon-box {
+.contact .icon-box {
     width: 60px;
     height: 60px;
     background: linear-gradient(135deg, var(--main-color), var(--dark));
@@ -1216,28 +1222,25 @@ header .profile-detail .flex-btn .btn:hover {
     box-shadow: 0 10px 20px rgba(95, 111, 255, 0.3);
 }
 
-.icon-box i {
+.contact .icon-box i {
     font-size: 1.5rem;
     color: var(--white);
 }
 
-.box .detail h4 {
+.contact .box .detail h4 {
     font-size: 1.2rem;
     color: var(--accent-color);
     margin-bottom: 0.5rem;
     font-weight: bold;
 }
 
-.box .detail span {
+.contact .box .detail span {
     color: var(--text-light);
     font-size: 0.95rem;
     text-transform: none;
 }
 
-
-
-/* Contact Message Section */
-.contact-message {
+.contact .contact-message {
     background: var(--white);
     border-radius: 20px;
     padding: 2.5rem;
@@ -1246,34 +1249,34 @@ header .profile-detail .flex-btn .btn:hover {
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.contact-form-container {
+.contact .contact-form-container {
     margin-top: 2rem;
 }
 
-.register {
+.contact .register {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
 
-.input-field {
+.contact .input-field {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-.input-field label {
+.contact .input-field label {
     font-weight: bold;
     color: var(--accent-color);
     font-size: 0.95rem;
 }
 
-.input-field label sup {
+.contact .input-field label sup {
     color: #ff4757;
     font-size: 0.8rem;
 }
 
-.box {
+.contact .box {
     padding: 1rem 1.2rem;
     border: 2px solid rgba(95, 111, 255, 0.2);
     border-radius: 10px;
@@ -1284,32 +1287,32 @@ header .profile-detail .flex-btn .btn:hover {
     text-transform: none;
 }
 
-.box:focus {
+.contact .box:focus {
     outline: none;
     border-color: var(--main-color);
     box-shadow: 0 0 15px rgba(95, 111, 255, 0.2);
     background: var(--white);
 }
 
-.box::placeholder {
+.contact .box::placeholder {
     color: var(--text-light);
     opacity: 0.7;
 }
 
-.box[readonly] {
+.contact .box[readonly] {
     background: rgba(229, 234, 243, 0.3);
     cursor: not-allowed;
     opacity: 0.8;
 }
 
-textarea.box {
+.contact textarea.box {
     resize: vertical;
     min-height: 100px;
     max-height: 200px;
     font-family: inherit;
 }
 
-.btn {
+.contact .btn {
     background: linear-gradient(135deg, var(--main-color), var(--dark));
     color: var(--white);
     padding: 1rem 2rem;
@@ -1324,12 +1327,12 @@ textarea.box {
     box-shadow: 0 10px 20px rgba(95, 111, 255, 0.3);
 }
 
-.btn:hover {
+.contact .btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 15px 30px rgba(95, 111, 255, 0.4);
 }
 
-.btn:active {
+.contact .btn:active {
     transform: translateY(0);
     box-shadow: 0 5px 15px rgba(95, 111, 255, 0.3);
 }

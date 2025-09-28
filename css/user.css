@@ -717,7 +717,126 @@ header .profile-detail .flex-btn .btn:hover {
 
 
 
+/* Story Section Styles */
+.story {
+    padding: 4rem var(--space);
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
+.story .heading {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.story .heading h1 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    font-weight: 700;
+    position: relative;
+}
+
+.story .heading h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--main-color);
+    border-radius: 2px;
+}
+
+.story-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.story-image {
+    flex: 1;
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.story-image:hover {
+    transform: translateY(-5px);
+}
+
+.story-container {
+    flex: 1;
+}
+
+.story-container .box {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: var(--backdrop-blur);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.story-container .box p {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    text-transform: none;
+}
+
+.story-container .box p:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .story {
+        padding: 3rem 1rem;
+    }
+    
+    .story .heading h1 {
+        font-size: 2rem;
+    }
+    
+    .story-content {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .story-image {
+        max-width: 100%;
+    }
+    
+    .story-container .box {
+        padding: 2rem;
+    }
+    
+    .story-container .box p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .story {
+        padding: 2rem 0.5rem;
+    }
+    
+    .story .heading h1 {
+        font-size: 1.8rem;
+    }
+    
+    .story-container .box {
+        padding: 1.5rem;
+        border-radius: 15px;
+    }
+}
 
 
 /* Testimonial Section */
@@ -1182,3 +1301,6 @@ textarea.box {
         font-size: 1rem;
     }
 }
+
+
+

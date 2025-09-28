@@ -29,24 +29,38 @@
                 <a href="doctors.php" class="btn">Find a Doctor</a>
             </div>
         </section>
+        
+        <?php include('components/marquee.php'); ?>
 
-        <section class="marquee-section">
-            <div class="marquee-container">
-                <div class="marquee-track" id="marquee">
-                    <span class="marquee-item"><i class='bx bx-calendar'></i> Book Doctors Fast</span>
-                    <span class="marquee-item"><i class='bx bx-user-check'></i> Find Specialists</span>
-                    <span class="marquee-item"><i class='bx bx-laptop'></i> Online Consultations</span>
-                    <span class="marquee-item"><i class='bx bx-time'></i> Appointment Reminders</span>
-                    <span class="marquee-item"><i class='bx bx-plus-medical'></i> Emergency Services</span>
-                    <span class="marquee-item"><i class='bx bx-capsule'></i> Prescription Refills</span>
-                    <span class="marquee-item"><i class='bx bx-test-tube'></i> Lab Test Results</span>
-                    <span class="marquee-item"><i class='bx bx-heart'></i> Expert Medical Care</span>
+        <?php include('speciality.php'); ?>
+
+        <?php include('components/marquee.php'); ?>
+
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item" data-target="50000" data-suffix="K+">
+                <h3>0</h3>
+                <p>Happy Patients</p>
+                </div>
+                <div class="stat-item" data-target="2500" data-suffix="+">
+                <h3>0</h3>
+                <p>Verified Doctors</p>
+                </div>
+                <div class="stat-item" data-target="4.9" data-suffix="/5" data-decimal="true">
+                <h3>0</h3>
+                <p>Average Rating</p>
+                </div>
+                <div class="stat-item" data-target="1000000" data-suffix="M+" data-format="M">
+                <h3>0</h3>
+                <p>Appointments Booked</p>
                 </div>
             </div>
         </section>
 
-        <?php include('speciality.php'); ?>
+
 
         <script src="js/user.js"></script>
+
+        <script src="js/count.js"></script>
     </body>
 </html>

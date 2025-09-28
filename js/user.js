@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    // --------- User Button Toggle ----------
     let userBtn = document.getElementById("user-btn");
     let profileDetail = document.getElementById("profile-detail");
 
@@ -15,6 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // --------- Marquee ----------
     const marqueeTrack = document.getElementById('marquee');
     if (marqueeTrack) {
         marqueeTrack.innerHTML += marqueeTrack.innerHTML;
@@ -29,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ----------- Testimonial Slider --------------
+    // --------- Testimonial Slider ----------
     const slideRow = document.getElementById("slide");
     const indicators = document.querySelectorAll(".indicator .btn1");
     const test_slides = document.querySelectorAll(".slide-col");
@@ -65,3 +67,5 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+

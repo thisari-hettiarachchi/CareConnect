@@ -592,3 +592,22 @@ body {
     color: var(--accent-color);
     background: rgba(255, 255, 255, 0.9);
 }
+
+.availability-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0.5rem 0;
+}
+
+.availability-checkboxes label {
+  background: #f5f5f5;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.availability-checkboxes input {
+  margin-right: 6px;
+}

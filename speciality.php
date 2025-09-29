@@ -21,7 +21,7 @@
     
     <div class="box-container">
         <?php foreach($specialties as $row) { 
-            $icon = isset($icons[$row['name']]) ? $icons[$row['name']] : "bxs-clinic"; // fallback
+            $icon = isset($icons[$row['name']]) ? $icons[$row['name']] : "bxs-clinic"; 
         ?>
             <div class="box">
                 <div class="icon-wrapper"><i class='bx <?php echo $icon; ?>'></i></div>

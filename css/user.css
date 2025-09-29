@@ -1660,3 +1660,351 @@ header .profile-detail .flex-btn .btn:hover {
 
 
 
+/* Doctors Section Styles */
+.doctors-section {
+    padding: 4rem var(--space);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 3rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--main-color);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* Doctors Grid */
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Doctor Card */
+.doctor-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid rgba(95, 111, 255, 0.1);
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(95, 111, 255, 0.2);
+    border-color: var(--main-color);
+}
+
+.doctor-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 4px solid var(--accent-lighter);
+    transition: all 0.3s ease;
+}
+
+.doctor-card:hover img {
+    border-color: var(--main-color);
+    transform: scale(1.05);
+}
+
+.doctor-card h3 {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.doctor-card p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+}
+
+.doctor-card p strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Availability Badge */
+.availability {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 1rem 0;
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    color: var(--white);
+    text-transform: capitalize;
+}
+
+.availability.unavailable {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Book Button */
+.book-btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--main-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(95, 111, 255, 0.3);
+}
+
+.book-btn:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(95, 111, 255, 0.4);
+}
+
+.book-btn:active {
+    transform: translateY(0);
+}
+
+/* No Doctors Message */
+.doctors-grid > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    padding: 3rem;
+}
+
+/* Banner Styles */
+.banner {
+    background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+    padding: 4rem var(--space);
+    color: var(--white);
+    margin-bottom: 3rem;
+}
+
+.banner .detail {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.banner h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.banner p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.banner span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.banner span a {
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: opacity 0.3s ease;
+}
+
+.banner span a:hover {
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .doctors-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .doctors-section {
+        padding: 3rem 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .doctors-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .doctor-card {
+        padding: 1.5rem;
+    }
+
+    .banner h1 {
+        font-size: 2rem;
+    }
+
+    .banner p {
+        font-size: 1rem;
+    }
+
+    .banner {
+        padding: 3rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .doctor-card h3 {
+        font-size: 1.25rem;
+    }
+
+    .doctor-card img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .book-btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Loading Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.doctor-card {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.doctor-card:nth-child(1) { animation-delay: 0.1s; }
+.doctor-card:nth-child(2) { animation-delay: 0.2s; }
+.doctor-card:nth-child(3) { animation-delay: 0.3s; }
+.doctor-card:nth-child(4) { animation-delay: 0.4s; }
+.doctor-card:nth-child(5) { animation-delay: 0.5s; }
+.doctor-card:nth-child(6) { animation-delay: 0.6s; }
+
+  .filter-section {
+        padding: 2rem var(--space);
+        background: #f0f4ff;
+        border-bottom: 1px solid #ddd;
+      }
+      .filter-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+      }
+      .filter-form select, .filter-form input, .filter-form button {
+        padding: 0.6rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 0.95rem;
+      }
+      .filter-form button {
+        background: var(--main-color);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .filter-form button:hover {
+        background: #4a54ff;
+      }
+      .doctor-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        padding: 1.5rem;
+        text-align: center;
+        transition: transform 0.2s ease;
+      }
+      .doctor-card:hover {
+        transform: translateY(-5px);
+      }
+      .doctor-card img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 1rem;
+        border: 3px solid var(--main-color);
+      }
+      .doctor-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #222;
+      }
+      .doctor-card p {
+        margin: 0.25rem 0;
+        font-size: 0.95rem;
+        color: #555;
+      }
+      .doctor-card .icon {
+        font-size: 1.5rem;
+        color: var(--main-color);
+        margin-bottom: 0.5rem;
+      }
+      .availability {
+        margin-top: 0.8rem;
+        font-weight: 600;
+        color: green;
+      }
+      .availability.unavailable {
+        color: red;
+      }
+      .book-btn {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.6rem 1.2rem;
+        background: var(--main-color);
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .book-btn:hover {
+        background: #4a54ff;
+      }

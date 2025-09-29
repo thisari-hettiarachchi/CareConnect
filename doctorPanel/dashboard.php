@@ -15,19 +15,24 @@
         exit();
     }
 
-    $stmt = $conn->prepare("SELECT doctor_id, name, specialty, clinic_name, image, created_at FROM doctors WHERE email = ? LIMIT 1");
+    $stmt = $conn->prepare("
+        SELECT d.doctor_id, d.name, d.image, d.created_at, s.name AS specialty_name
+        FROM doctors d
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+        WHERE d.email = ?
+        LIMIT 1
+    ");
     $stmt->execute([$session_email]);
     $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    $doctor_name = $doctor['name'] ?? '';
+    $doctor_specialty = $doctor['specialty_name'] ;
+
 
     if (!$doctor) {
         header("Location: login.php");
         exit();
     }
-
-    $doctor_id = $doctor['doctor_id'];
-    $doctor_name = $doctor['name'] ?? '';
-    $doctor_specialty = $doctor['specialty'] ?? '';
-    $doctor_clinic = $doctor['clinic_name'] ?? '';
 
     $fsImagePath = __DIR__ . '/../uploaded_files/' . ($doctor['image'] ?? '');
     $doctor_image = (!empty($doctor['image']) && file_exists($fsImagePath))
@@ -72,13 +77,14 @@
             <?php include '../components/doctor_header.php'; ?>
 
             <section class="dashboard">
-                <h1 class="heading">Welcome Dr. <?= htmlspecialchars($doctor_name); ?></h1>
+                <h1 class="heading">Welcome Dr. <?= htmlspecialchars($doctor_name ?? ''); ?></h1>
 
                 <div class="profile-box" style="text-align:center; margin-bottom:1.5rem;">
                     <img src="<?= $doctor_image; ?>" alt="Doctor Profile" width="120" style="border-radius:50%; margin-bottom:1rem;">
-                    <h2><?= htmlspecialchars($doctor_name); ?></h2>
-                    <p><?= htmlspecialchars($doctor_specialty); ?></p>
+                    <h2><?= htmlspecialchars($doctor_name ?? ''); ?></h2>
+                    <p><?= htmlspecialchars($doctor_specialty ?? 'General Physician'); ?></p>
                 </div>
+
 
                 <div class="box_container">
                     <div class="box" onclick="window.location.href='doctor_appointments.php'">

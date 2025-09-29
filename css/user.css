@@ -2178,3 +2178,348 @@ header .profile-detail .flex-btn .btn:hover {
 
 
 
+/* Appointment Page Styles */
+.appointment {
+    padding: 4rem 2rem;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.appointment .container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Doctor Card */
+.doctor-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+}
+
+.doctor-image-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.doctor-image {
+    width: 140px;
+    height: 160px;
+    border-radius: 15px;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+}
+
+.doctor-initials {
+    width: 140px;
+    height: 160px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+}
+
+.doctor-info {
+    flex: 1;
+}
+
+.doctor-name {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.verified-badge {
+    color: var(--main-color);
+    font-size: 1.5rem;
+}
+
+.doctor-credentials {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.separator {
+    color: var(--text-light);
+}
+
+.doctor-about {
+    margin-bottom: 1.5rem;
+}
+
+.about-label {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.about-label i {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.about-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.appointment-fee {
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.fee-amount {
+    color: var(--main-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Booking Section */
+.booking-section {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.booking-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+/* Day Selector */
+.day-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.day-selector::-webkit-scrollbar {
+    height: 6px;
+}
+
+.day-selector::-webkit-scrollbar-thumb {
+    background: var(--main-color);
+    border-radius: 10px;
+}
+
+.day-option {
+    min-width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid #e0e0e0;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.day-option:hover {
+    border-color: var(--main-color);
+    transform: scale(1.05);
+}
+
+.day-option.selected {
+    background: var(--main-color);
+    border-color: var(--main-color);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+.day-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.day-date {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 0.2rem;
+}
+
+/* Time Slots */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.time-slot {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    background: var(--white);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.time-slot:hover:not(.booked) {
+    border-color: var(--main-color);
+    background: rgba(95, 111, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.time-slot.selected {
+    background: var(--main-color);
+    border-color: var(--main-color);
+    color: var(--white);
+}
+
+.time-slot.booked {
+    background: #f5f5f5;
+    border-color: #e0e0e0;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Book Button */
+.book-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--main-color);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.book-btn:hover:not(:disabled) {
+    background: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(95, 111, 255, 0.3);
+}
+
+.book-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .appointment {
+        padding: 2rem 1rem;
+    }
+
+    .doctor-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .doctor-name {
+        justify-content: center;
+    }
+
+    .doctor-credentials {
+        justify-content: center;
+    }
+
+    .booking-section {
+        padding: 1.5rem;
+    }
+
+    .day-selector {
+        justify-content: flex-start;
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 0.8rem;
+    }
+
+    .time-slot {
+        padding: 0.7rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .doctor-card {
+        padding: 1.5rem;
+    }
+
+    .doctor-name {
+        font-size: 1.5rem;
+    }
+
+    .booking-title {
+        font-size: 1.1rem;
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    }
+}
+
+.time-slot {
+    cursor: pointer;
+    padding: 10px 15px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    display: inline-block;
+    transition: all 0.2s;
+}
+
+.time-slot:hover {
+    background-color: #f0f0f0;
+}
+
+.time-slot.active {
+    background-color: #4CAF50; /* green highlight */
+    color: #fff;
+    border-color: #4CAF50;
+}
+
+.time-slot.booked {
+    background-color: #ddd;
+    color: #999;
+    cursor: not-allowed;
+}

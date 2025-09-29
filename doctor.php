@@ -5,26 +5,30 @@
     $feeFilter       = $_GET['fee'] ?? '';
     $dayFilter       = $_GET['day'] ?? '';
 
-    $query = "SELECT doctor_id, name, specialty, availability, fee, image FROM doctors";
+    $query = "SELECT d.doctor_id, d.name, s.name AS specialty, 
+                    d.availability, d.fee, d.image
+            FROM doctors d
+            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id";
 
+    $conditions = [];
     $params = [];
 
     if (!empty($specialtyFilter)) {
-        $query .= " AND specialty = ?";
+        $conditions[] = "s.name = ?";
         $params[] = $specialtyFilter;
     }
 
-    if (!empty($feeFilter)) {
-        $query .= " AND fee <= ?";
-        $params[] = $feeFilter;
-    }
-
     if (!empty($dayFilter)) {
-        $query .= " AND FIND_IN_SET(?, availability)";
+        $conditions[] = "FIND_IN_SET(?, d.availability)";
         $params[] = $dayFilter;
     }
 
-    $query .= " ORDER BY name ASC";
+    if (!empty($conditions)) {
+        $query .= " WHERE " . implode(" AND ", $conditions);
+    }
+
+    $query .= " ORDER BY d.name ASC";
+
 
     $stmt = $conn->prepare($query);
     $stmt->execute($params);
@@ -39,6 +43,7 @@
         "Gynecology"   => "bxs-user-voice"
     ];
 ?>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -76,30 +81,38 @@
             <div class="doctors-grid">
                 <?php if (!empty($doctors)) : ?>
                     <?php foreach ($doctors as $doctor) : 
-                        $imagePath = !empty($doctor['image']) && file_exists(__DIR__ . '../uploaded_files/' . $doctor['image']) 
-                                    ? 'uploaded_files/' . $doctor['image'] 
-                                    : 'assets/default_doc.jpg';
-                    ?>
-                    <a href="appointment.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
-                        <div class="doctor-card">
-                            <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['name']) ?>">
-                            <p class="availability <?= strtolower($doctor['availability']) === 'unavailable' ? 'unavailable' : '' ?>">
-                                <?= strtolower($doctor['availability']) === 'unavailable' ? 'Unavailable' : 'Available' ?>
-                            </p>
-                            <h3>Dr. <?= htmlspecialchars($doctor['name']) ?></h3>
-                            <p><?= htmlspecialchars($doctor['specialty']) ?></p>
-                        </div>
-                    </a>
-                    <?php endforeach; ?>
+    $imagePath = !empty($doctor['image']) && file_exists(__DIR__ . '/../uploaded_files/' . $doctor['image']) 
+        ? 'uploaded_files/' . $doctor['image'] 
+        : 'assets/default_doc.jpg';
+    
+    // Check if availability field contains days or is empty/null
+    $isAvailable = !empty($doctor['availability']);
+?>
+<a href="appointment.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
+    <div class="doctor-card">
+        <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['name']) ?>">
+        <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
+            <?= $isAvailable ? 'Available' : 'Unavailable' ?>
+        </p>
+        <h3>Dr. <?= htmlspecialchars($doctor['name']) ?></h3>
+        <p><?= htmlspecialchars($doctor['specialty'] ?? 'No Specialty') ?></p>
+    </div>
+</a>
+<?php endforeach; ?>
                 <?php else : ?>
                     <p>No doctors found for the selected filters.</p>
                 <?php endif; ?>
             </div>
         </section>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
+        <?php include('components/alert.php'); ?>
 
         <?php include('components/marquee.php'); ?>
 
         <?php include('components/footer.php'); ?>
+
+        <script src="js/user.js"></script>
     </body>
 </html>

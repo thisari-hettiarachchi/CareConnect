@@ -79,3 +79,25 @@ closeFormBtn.addEventListener('click', () => feedbackFormPopup.style.display = '
 window.addEventListener('click', (e) => {
     if (e.target === feedbackFormPopup) feedbackFormPopup.style.display = 'none';
 });
+
+
+function selectDay(el, date) {
+    document.querySelectorAll('.day-option').forEach(d => d.classList.remove('active'));
+    el.classList.add('active');
+
+    const appointmentDate = document.getElementById('appointment_date');
+    const bookBtn = document.getElementById('bookBtn');
+    if (appointmentDate) appointmentDate.value = date;
+    if (bookBtn) bookBtn.disabled = true;
+}
+
+function selectTime(el, time) {
+    if (el.classList.contains('booked')) return;
+    document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+
+    const appointmentTime = document.getElementById('appointment_time');
+    const bookBtn = document.getElementById('bookBtn');
+    if (appointmentTime) appointmentTime.value = time;
+    if (bookBtn) bookBtn.disabled = false;
+}

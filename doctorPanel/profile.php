@@ -8,7 +8,14 @@
     }
 
     $email = $_SESSION['email'];
-    $stmt = $conn->prepare("SELECT * FROM `doctors` WHERE email = ? LIMIT 1");
+
+    $stmt = $conn->prepare("
+        SELECT d.*, s.name AS specialty_name 
+        FROM doctors d
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+        WHERE d.email = ?
+        LIMIT 1
+    ");
     $stmt->execute([$email]);
     $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -21,13 +28,11 @@
         ? '../uploaded_files/' . htmlspecialchars($doctor['image'])
         : '../assets/default_doctor.png';
 
-    // Set default values if fields are empty
     $doctor_phone = !empty($doctor['phone']) ? htmlspecialchars($doctor['phone']) : 'Not set';
-    $doctor_specialty = !empty($doctor['specialty']) ? htmlspecialchars($doctor['specialty']) : 'Not set';
+    $doctor_specialty = !empty($doctor['specialty_name']) ? htmlspecialchars($doctor['specialty_name']) : 'Not set';
     $doctor_availability = !empty($doctor['availability']) ? htmlspecialchars($doctor['availability']) : 'Not set';
     $doctor_fee = isset($doctor['fee']) && $doctor['fee'] != '' ? 'Rs. ' . number_format($doctor['fee']) : 'Not set';
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -42,12 +47,12 @@
         <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-        
+
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
-        <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
     </head>
 
     <body>
+
         <?php include '../components/doctor_header.php'; ?>
 
         <section class="doctor-profile">
@@ -79,9 +84,9 @@
         </section>
 
         <script src="../js/admin.js"></script>
-        
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+        
         <?php include('../components/alert.php'); ?>
 
     </body>

@@ -1,0 +1,203 @@
+<?php
+    include 'components/connect.php';
+
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    if (!isset($_SESSION['email'])) {
+        header('Location: login.php');
+        exit;
+    }
+
+    $email = $_SESSION['email'];
+    $patient_id = null;
+    $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
+    $query->execute([$email]);
+    if ($query->rowCount() > 0) {
+        $fetch_patient = $query->fetch(PDO::FETCH_ASSOC);
+        $patient_id = $fetch_patient['patient_id'];
+    } else {
+        echo "Patient account not found!";
+        exit;
+    }
+
+    if (!isset($_GET['doctor_id'])) {
+        echo "Doctor not selected!";
+        exit;
+    }
+    $doctor_id = intval($_GET['doctor_id']);
+
+    // Fetch doctor details
+    $docQuery = $conn->prepare("SELECT * FROM doctors WHERE doctor_id = ?");
+    $docQuery->execute([$doctor_id]);
+    $doctor = $docQuery->fetch(PDO::FETCH_ASSOC);
+    
+    if (!$doctor) {
+        echo "Doctor not found!";
+        exit;
+    }
+    
+    $available_days = !empty($doctor['availability']) ? explode(',', $doctor['availability']) : [];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_appointment'])) {
+        $appointment_date = $_POST['appointment_date'] ?? '';
+        $appointment_time = $_POST['appointment_time'] ?? '';
+
+        if (!empty($appointment_date) && !empty($appointment_time)) {
+            $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_date=? AND appointment_time=?");
+            $check->execute([$doctor_id, $appointment_date, $appointment_time]);
+
+            if ($check->rowCount() > 0) {
+                $error_msg[] = "This slot is already booked. Please choose another.";
+            } else {
+                $insert = $conn->prepare("INSERT INTO appointments 
+                    (patient_id, doctor_id, appointment_date, appointment_time, status) 
+                    VALUES (?, ?, ?, ?, 'Pending')");
+                $insert->execute([$patient_id, $doctor_id, $appointment_date, $appointment_time]);
+
+                $success_msg[] = "Appointment booked successfully!";
+            }
+        } else {
+            $error_msg[] = "Please select a date and time.";
+        }
+    }
+
+    // Generate next 7 days with available slots
+    $days = [];
+    for ($i = 0; $i < 7; $i++) {
+        $date = date("Y-m-d", strtotime("+$i day"));
+        $dayName = date("l", strtotime($date));
+        if (in_array($dayName, $available_days)) {
+            $days[] = [
+                'full_date' => $date, 
+                'day' => strtoupper(substr($dayName, 0, 3)), 
+                'date' => date("d", strtotime($date))
+            ];
+        }
+    }
+
+    // Time slots from 8:00 AM to 11:00 PM
+    $time_slots = [];
+    for ($h = 8; $h <= 23; $h++) {
+        if ($h == 23) {
+            $time_slots[] = "11:00 pm";
+        } else {
+            $time = date("g:00", strtotime("$h:00"));
+            $period = $h < 12 ? 'am' : 'pm';
+            $time_slots[] = $time . ' ' . $period;
+        }
+    }
+?>
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>CareConnect - Book Appointment</title>
+
+        <link rel="stylesheet" type="text/css" href="css/user.css">
+        <link rel="stylesheet" type="text/css" href="css/appointment.css">
+
+        <link rel="shortcut icon" href="assets/Fav.png" type="image/svg+xml">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+        <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+    </head>
+
+    <body>
+
+        <?php include('components/user_header.php'); ?>
+
+        <section class="appointment">
+            <div class="container">
+                <div class="doctor-card">
+                    <div class="doctor-image-wrapper">
+                        <?php
+                            // Determine the doctor image
+                            $doctor_image = !empty($doctor['image']) && file_exists('uploads/doctors/' . $doctor['image'])
+                                ? 'uploads/doctors/' . $doctor['image']
+                                : 'assets/default_doc.jpg';
+                            ?>
+                            <img src="<?= $doctor_image; ?>" 
+                                alt="Dr. <?= htmlspecialchars($doctor['name']); ?>" 
+                                class="doctor-image"><div class="doctor-initials" style="display:none;">
+                            <?= strtoupper(substr($doctor['name'], 0, 2)); ?>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h2 class="doctor-name">
+                            Dr. <?= htmlspecialchars($doctor['name']); ?>
+                            <i class='bx bxs-badge-check verified-badge'></i>
+                        </h2>
+                        <div class="doctor-credentials">
+                            <span><?= htmlspecialchars($doctor['specialty'] ); ?></span>
+                        </div>
+                        
+                        <div class="doctor-about">
+                            <strong class="about-label">About <i class='bx bx-info-circle'></i></strong>
+                            <p class="about-text">
+                                Dr. <?= htmlspecialchars(explode(' ', $doctor['name'])[0]); ?> has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. <?= htmlspecialchars(explode(' ', $doctor['name'])[0]); ?> has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.
+                            </p>
+                        </div>
+                        
+                        <div class="appointment-fee">
+                            <strong>Appointment Fee:</strong> 
+                            <span class="fee-amount">$<?= number_format($doctor['fee'] ?? 50, 0); ?></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-section">
+                    <h3 class="booking-title">Booking slots</h3>
+                    
+                    <form method="POST" id="bookingForm">
+                        <div class="day-selector">
+                            <?php foreach($days as $index => $day): ?>
+                                <div class="day-option <?= $index === 0 ? 'selected' : '' ?>" 
+                                     onclick="selectDay(this, '<?= $day['full_date']; ?>')"
+                                     data-date="<?= $day['full_date']; ?>">
+                                    <div class="day-name"><?= $day['day']; ?></div>
+                                    <div class="day-date"><?= $day['date']; ?></div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <div class="time-slots">
+                            <?php foreach($time_slots as $slot): ?>
+                                <?php
+                                $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_time=?");
+                                $check->execute([$doctor_id, $slot]);
+                                $booked = $check->rowCount() > 0;
+                                ?>
+                                <div class="time-slot <?= $booked ? 'booked' : '' ?>" 
+                                    onclick="<?= $booked ? '' : "selectTime(this, '$slot')" ?>"
+                                    data-time="<?= $slot; ?>">
+                                    <?= $slot; ?>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <input type="hidden" name="appointment_date" id="appointment_date" value="<?= $days[0]['full_date'] ?? '' ?>" required>
+                        <input type="hidden" name="appointment_time" id="appointment_time" required>
+
+                        <button type="submit" name="book_appointment" class="book-btn" id="bookBtn" disabled>
+                            Book an appointment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+
+        <?php include('components/alert.php'); ?>
+
+        <?php include('components/footer.php'); ?>
+
+        <script src="js/count.js"></script>
+    </body>
+</html>

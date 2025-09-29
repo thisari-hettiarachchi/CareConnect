@@ -69,3 +69,13 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+const openFormBtn = document.getElementById('openFormBtn');
+const feedbackFormPopup = document.getElementById('feedbackFormPopup');
+const closeFormBtn = document.getElementById('closeFormBtn');
+
+openFormBtn.addEventListener('click', () => feedbackFormPopup.style.display = 'flex');
+closeFormBtn.addEventListener('click', () => feedbackFormPopup.style.display = 'none');
+
+window.addEventListener('click', (e) => {
+    if (e.target === feedbackFormPopup) feedbackFormPopup.style.display = 'none';
+});

@@ -1037,6 +1037,7 @@ header .profile-detail .flex-btn .btn:hover {
     margin: 2rem auto;
     position: relative;
     overflow: hidden;
+    text-align: center;
 }
 
 .testimonial .testimonial_container {
@@ -1132,9 +1133,78 @@ header .profile-detail .flex-btn .btn:hover {
     background-color: var(--dark);
 }
 
+.testimonial .add-feedback { 
+    margin: 1rem 0; 
+    align-items: end;
+}
+.testimonial .add-feedback button { 
+    width: 50%;
+    padding: 14px;
+    background: linear-gradient(135deg, #5f6fff 0%, #2c7be5 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.testimonial .add-feedback button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(95, 111, 255, 0.3);
+}
+
+.testimonial .popup-form { 
+    display: none; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.6); 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 1; 
+}
+
+.testimonial .form-content { 
+    background: linear-gradient(135deg, #5f6fff 0%, #2c7be5 100%);
+    padding: 2rem; 
+    border-radius: 10px; 
+    width: 300px; 
+    position: relative; 
+}
+
+.testimonial .close-btn { 
+    position: absolute; 
+    top: 10px; 
+    right: 15px; 
+    cursor: pointer; 
+    font-size: 1.5rem; 
+}
+
+.testimonial .form-content input, 
+.form-content textarea, 
+.testimonial .form-content input [type="file"] { 
+    width: 100%; 
+    padding: 0.5rem; 
+    margin: 0.5rem 0; 
+    border: 1px solid var(--dark);
+    border-radius: 5px;
+}
 
 
 
+.testimonial .form-content button { 
+    padding: 0.5rem 1rem; 
+    cursor: pointer; 
+    background: white;
+    color: var(--dark);
+    border: none;
+    border-radius: 50px;
+}
 
 
 
@@ -2174,3 +2244,12 @@ header .profile-detail .flex-btn .btn:hover {
     margin-bottom: 3rem;
     font-style: italic;
 }
+
+
+
+
+
+
+
+
+

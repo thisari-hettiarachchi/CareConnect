@@ -41,7 +41,6 @@
         <title>CareConnect - Appointments</title>
 
         <link rel="stylesheet" href="../css/doctor.css">
-        <link rel="stylesheet" href="../css/admin.css">
 
         <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
 
@@ -52,7 +51,7 @@
         <?php include '../components/doctor_header.php'; ?>
 
         <section class="doctor-profile">
-            <h1>My Appointments</h1>
+            <h1 class="heading">My Appointments</h1>
 
             <?php if (!$appointments): ?>
                 <p style="text-align:center;">No appointments scheduled yet.</p>

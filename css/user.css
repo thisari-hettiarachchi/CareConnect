@@ -26,6 +26,30 @@ body {
   position: relative;
 }
 
+.heading {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.heading::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--main-color), var(--dark));
+    border-radius: 2px;
+}
+
+
 .form-section {
     display: flex;
     justify-content: center;
@@ -218,7 +242,7 @@ body {
 
 /* Banner Section */
 .banner {
-    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    background: url('../assets/Hero.png') no-repeat center center/cover;
     padding: 4rem 0;
     text-align: center;
     color: var(--white);
@@ -662,27 +686,6 @@ header .profile-detail .flex-btn .btn:hover {
     text-align: center;
 }
 
-.specialty .heading {
-    font-size: 3rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--main-color), var(--dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 20px;
-    position: relative;
-}
-
-.specialty .heading::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--main-color), var(--dark));
-    border-radius: 2px;
-}
 
 .specialty p {
     font-size: 1.2rem;
@@ -914,30 +917,6 @@ header .profile-detail .flex-btn .btn:hover {
     padding: 4rem var(--space);
     max-width: 1200px;
     margin: 0 auto;
-}
-
-.story .heading {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.story .heading h1 {
-    font-size: 2.5rem;
-    color: var(--accent-color);
-    font-weight: 700;
-    position: relative;
-}
-
-.story .heading h1::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background: var(--main-color);
-    border-radius: 2px;
 }
 
 .story .story-content {
@@ -1232,30 +1211,6 @@ header .profile-detail .flex-btn .btn:hover {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     backdrop-filter: var(--backdrop-blur);
     border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.contact .heading {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.contact .heading h1 {
-    font-size: 2.5rem;
-    color: var(--accent-color);
-    font-weight: bold;
-    position: relative;
-}
-
-.contact .heading h1::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--main-color), var(--dark));
-    border-radius: 2px;
 }
 
 .contact .contact-container {
@@ -1735,25 +1690,6 @@ header .profile-detail .flex-btn .btn:hover {
     padding: 4rem var(--space);
     max-width: 1400px;
     margin: 0 auto;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 2.5rem;
-    color: var(--text-dark);
-    margin-bottom: 3rem;
-    font-weight: 700;
-    position: relative;
-}
-
-.section-title::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 4px;
-    background: var(--main-color);
-    margin: 1rem auto 0;
-    border-radius: 2px;
 }
 
 /* Doctors Grid */

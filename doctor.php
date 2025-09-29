@@ -100,7 +100,7 @@
         </section>
 
         <section class="doctors-section">
-        <h1 class="section-title">Our Doctors</h1>
+            <h1 class="heading">Our Doctors</h1>
         <div class="doctors-grid">
             <?php if (!empty($doctors)) : ?>
             <?php foreach ($doctors as $doctor) : 

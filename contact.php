@@ -81,9 +81,7 @@
 
         <div class="contact">
             <div class="contact-us">
-                <div class="heading">
-                    <h1>Speak with Us</h1>
-                </div>
+                <h1 class="heading">Speak with Us</h1>
                 <div class="contact-container">
                     <div class="box">
                         <div class="icon"><div class="icon-box"><i class='bx bxs-location-plus'></i></div></div>
@@ -117,9 +115,7 @@
             </div>
 
             <div class="contact-message">
-                <div class="heading">
-                    <h1>Get in Touch</h1>
-                </div>
+                <h1 class="heading">Get in Touch</h1>
                 <div class="contact-form-container">
                     <form action="" method="post" class="register">
                         <div class="input-field">

@@ -57,7 +57,7 @@
 
         <title>CareConnect - Doctor Dashboard</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/admin.css">
+        <link rel="stylesheet" type="text/css" href="../css/doctor.css">
 
         <link rel="shortcut icon" href="../assets/Fav.png" type="image/svg+xml">
 
@@ -72,9 +72,7 @@
             <?php include '../components/doctor_header.php'; ?>
 
             <section class="dashboard">
-                <div class="heading">
-                    <h1>Welcome Dr. <?= htmlspecialchars($doctor_name); ?></h1>
-                </div>
+                <h1 class="heading">Welcome Dr. <?= htmlspecialchars($doctor_name); ?></h1>
 
                 <div class="profile-box" style="text-align:center; margin-bottom:1.5rem;">
                     <img src="<?= $doctor_image; ?>" alt="Doctor Profile" width="120" style="border-radius:50%; margin-bottom:1rem;">

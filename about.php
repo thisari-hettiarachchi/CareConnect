@@ -45,9 +45,7 @@
         </div>
 
         <section class="story">
-            <div class="heading">
-                <h1>Our Story</h1>
-            </div>
+            <h1 class="heading">Our Story</h1>
 
             <div class="story-content">
                 <img src="assets/story.png" alt="Story Image" class="story-image">

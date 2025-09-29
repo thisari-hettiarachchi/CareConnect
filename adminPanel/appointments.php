@@ -29,7 +29,6 @@
         <title>CareConnect - Admin Dashboard</title>
 
         <link rel="stylesheet" type="text/css" href="../css/admin.css">
-        <link rel="stylesheet" type="text/css" href="../css/doctor.css">
 
         <link rel="shortcut icon" href="../assets/Fav.png" type="image/svg+xml">
 
@@ -44,7 +43,7 @@
             <?php include '../components/admin_header.php'; ?>
 
             <section class="doctor-profile">
-                <h1>All Appointments</h1>
+                <h1 class="heading">All Appointments</h1>
 
                 <?php if (!$appointments): ?>
                     <p style="text-align:center;">No appointments scheduled yet.</p>

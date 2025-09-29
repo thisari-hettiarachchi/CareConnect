@@ -48,9 +48,7 @@
             <?php include '../components/admin_header.php'; ?>
 
             <section class="dashboard">
-                <div class="heading">
-                    <h1>Admin Dashboard</h1>
-                </div>
+                <h1 class="heading">Admin Dashboard</h1>
 
                 <div class="box_container">
                     <div class="box" onclick="window.location.href='user_account.php'">

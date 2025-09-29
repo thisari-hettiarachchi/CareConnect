@@ -81,7 +81,6 @@
         <title>CareConnect - My Patients</title>
 
         <link rel="stylesheet" href="../css/doctor.css">
-        <link rel="stylesheet" href="../css/admin.css">
 
         <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
 
@@ -92,7 +91,7 @@
         <?php include '../components/doctor_header.php'; ?>
 
         <section class="doctor-profile">
-            <h1>Edit Profile</h1>
+            <h1 class="heading">Edit Profile</h1>
 
             <div class="profile-card">
                 <?php if($message) echo "<p style='color:green; margin-bottom:1rem;'>$message</p>"; ?>

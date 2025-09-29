@@ -37,7 +37,8 @@
         <?php include('components/marquee.php'); ?>
 
         <section class="top-doctors">
-            <h2>Top Doctors to Book</h2>
+            <h1 class="heading">Top Doctors to Book</h1> 
+        
             <div class="doctors-grid">
                 <?php
                 include 'components/connect.php';

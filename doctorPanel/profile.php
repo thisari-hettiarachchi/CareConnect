@@ -38,7 +38,6 @@
         <title>CareConnect - Doctor Dashboard</title>
 
         <link rel="stylesheet" href="../css/doctor.css">
-        <link rel="stylesheet" href="../css/admin.css">
 
         <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
 
@@ -52,7 +51,7 @@
         <?php include '../components/doctor_header.php'; ?>
 
         <section class="doctor-profile">
-            <h1>My Profile</h1>
+            <h1 class="heading">My Profile</h1>
             
             <div class="profile-card">
                 <img src="<?= $doctor_image ?>" alt="Doctor Image" class="profile-img">

@@ -1,11 +1,16 @@
 <?php
     include 'components/connect.php';
 
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
     $patient_id = null;
     $email = '';
 
-    if (isset($_COOKIE['email'])) {
-        $email = $_COOKIE['email'];
+    // ✅ Use session instead of cookie
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email'];
 
         $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
         $query->execute([$email]);
@@ -16,44 +21,59 @@
         }
     }
 
+    $warning_msg = [];
+    $success_msg = [];
+
+    // ✅ Subscribe
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email']) && !isset($_POST['unsubscribe'])) {
-        $email = trim($_POST['email']);
-        if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $form_email = trim($_POST['email']); // use form input, not session email
+        if (filter_var($form_email, FILTER_VALIDATE_EMAIL)) {
             $check_subscription = $conn->prepare("SELECT * FROM newsletter WHERE email = ?");
-            $check_subscription->execute([$email]);
+            $check_subscription->execute([$form_email]);
 
             if ($check_subscription->rowCount() > 0) {
                 $update_subscription = $conn->prepare("UPDATE newsletter SET status = 'subscribed' WHERE email = ?");
-                $update_subscription->execute([$email]);
+                $update_subscription->execute([$form_email]);
                 $success_msg[] = "Thank you for subscribing!";
             } else {
                 $insert_subscription = $conn->prepare("INSERT INTO newsletter (patient_id, email, status) VALUES (?, ?, 'subscribed')");
-                $insert_subscription->execute([$patient_id, $email]);
+                $insert_subscription->execute([$patient_id, $form_email]);
                 $success_msg[] = "Thank you for subscribing!";
             }
+
+            $email = $form_email; // update local email variable
         } else {
             $warning_msg[] = "Invalid email address.";
         }
     }
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['unsubscribe'])) {
+    // ✅ Unsubscribe
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['unsubscribe']) && isset($_POST['email'])) {
+        $form_email = trim($_POST['email']);
         $update_newsletter = $conn->prepare("UPDATE newsletter SET status = 'unsubscribed' WHERE email = ?");
-        $update_newsletter->execute([$email]);
+        $update_newsletter->execute([$form_email]);
         $success_msg[] = "You have been unsubscribed.";
+        $email = ''; // clear after unsubscribe
     }
 
-    $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");
-    $query->execute([$email]);
-    $is_subscribed = $query->rowCount() > 0;
+    // ✅ Check subscription status
+    $is_subscribed = false;
+    if (!empty($email)) {
+        $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");
+        $query->execute([$email]);
+        $is_subscribed = $query->rowCount() > 0;
+    }
 ?>
 
 <section class="newsletter">
     <div class="content">
         <span>Stay Connected with CareConnect</span>
         <h1>Subscribe to Our Health Updates</h1>
-        <p>Get the latest health tips, appointment reminders, special health programs, and updates from CareConnect directly to your inbox.<br>
-        Stay informed about new doctors, services, and health awareness campaigns. <br>
-        Join our community today and take charge of your health!</p>
+        <p>
+            Get the latest health tips, appointment reminders, special health programs, and updates from CareConnect directly to your inbox.<br>
+            Stay informed about new doctors, services, and health awareness campaigns. <br>
+            Join our community today and take charge of your health!
+        </p>
 
         <?php if (!empty($warning_msg)): ?>
             <p class="warning"><?php echo implode('<br>', $warning_msg); ?></p>
@@ -76,9 +96,9 @@
         <?php endif; ?>
 
         <p>No spam, just important health updates</p>
-
     </div>
 </section>
+
 
 
 

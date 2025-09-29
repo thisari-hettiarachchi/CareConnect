@@ -37,9 +37,7 @@
 
 
 <section class="testimonial">
-    <div class="heading">
-        <h1>Testimonials</h1>
-    </div>
+    <h1 class="heading">Testimonial</h1>
 
     <?php if ($can_add_testimonial): ?>
     <div id="feedbackFormPopup" class="popup-form">

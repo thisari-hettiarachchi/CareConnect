@@ -39,7 +39,6 @@
         <title>CareConnect - My Patients</title>
 
         <link rel="stylesheet" href="../css/doctor.css">
-        <link rel="stylesheet" href="../css/admin.css">
 
         <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
 
@@ -49,7 +48,7 @@
         <?php include '../components/doctor_header.php'; ?>
 
         <section class="doctor-profile">
-            <h1>My Patients</h1>
+            <h1 class="heading">My Patients</h1>
 
             <?php if (!$patients): ?>
                 <p style="text-align:center;">No patients found yet.</p>

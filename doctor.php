@@ -5,10 +5,10 @@
     $feeFilter       = $_GET['fee'] ?? '';
     $dayFilter       = $_GET['day'] ?? '';
 
-    $query = "SELECT d.doctor_id, d.name, s.name AS specialty, 
-                    d.availability, d.fee, d.image
-            FROM doctors d
-            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id";
+    $query = "SELECT d.doctor_id, d.name AS doctor_name, s.name AS specialty, 
+                 d.availability, d.fee, d.image
+          FROM doctors d
+          LEFT JOIN specialties s ON d.specialty_id = s.specialty_id";
 
     $conditions = [];
     $params = [];
@@ -88,14 +88,17 @@
                     ?>
                     <a href="appointment.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
                         <div class="doctor-card">
-                            <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['name']) ?>">
+                            <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['doctor_name']) ?>">
                             <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
                                 <?= $isAvailable ? 'Available' : 'Unavailable' ?>
                             </p>
-                            <h3>Dr. <?= htmlspecialchars($doctor['name']) ?></h3>
-                            <p><?= htmlspecialchars($doctor['specialty'] ?? 'No Specialty') ?></p>
+                            <div class="doctor-info">
+                                <h3>Dr. <?= htmlspecialchars($doctor['doctor_name']) ?></h3>
+                                <p><?= htmlspecialchars($doctor['specialty']) ?></p>
+                            </div>
                         </div>
                     </a>
+
                     <?php endforeach; ?>
 
                 <?php else : ?>

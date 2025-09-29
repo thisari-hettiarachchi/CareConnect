@@ -2008,3 +2008,169 @@ header .profile-detail .flex-btn .btn:hover {
       .book-btn:hover {
         background: #4a54ff;
       }
+
+
+
+
+      /* Newsletter Section */
+.newsletter {
+    background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+    padding: 5rem var(--space);
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
+}
+
+.newsletter .content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.newsletter .content span {
+    display: inline-block;
+    color: var(--accent-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+}
+
+.newsletter .content h1 {
+    font-size: 2.8rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.newsletter .content > p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+}
+
+/* Alert Messages */
+.newsletter .warning {
+    background: rgba(239, 68, 68, 0.2);
+    border: 2px solid #ef4444;
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    backdrop-filter: var(--backdrop-blur);
+}
+
+.newsletter .success {
+    background: rgba(34, 197, 94, 0.2);
+    border: 2px solid #22c55e;
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    backdrop-filter: var(--backdrop-blur);
+}
+
+/* Form Styles */
+.newsletter form {
+    margin-bottom: 1.5rem;
+}
+
+.newsletter .input-field {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    background: var(--white);
+    padding: 0.5rem;
+    border-radius: 50px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.newsletter .input-field input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background: transparent;
+}
+
+.newsletter .input-field input::placeholder {
+    color: var(--text-light);
+}
+
+/* Button Styles */
+.newsletter .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--dark);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+}
+
+.newsletter .btn:hover {
+    background: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.newsletter .btn:active {
+    transform: translateY(0);
+}
+
+.newsletter .btn i {
+    font-size: 1.2rem;
+}
+
+/* Subscribed State */
+.newsletter form[method="POST"] button[name="unsubscribe"] {
+    background: rgba(239, 68, 68, 0.9);
+    margin-top: 1rem;
+}
+
+.newsletter form[method="POST"] button[name="unsubscribe"]:hover {
+    background: #dc2626;
+}
+
+.newsletter a.btn[href="#"] {
+    background: rgba(255, 255, 255, 0.2);
+    cursor: default;
+    pointer-events: none;
+}
+
+/* No Spam Text */
+.newsletter .content > p:last-of-type {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 3rem;
+    font-style: italic;
+}

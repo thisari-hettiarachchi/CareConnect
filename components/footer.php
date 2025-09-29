@@ -1,3 +1,86 @@
+<?php
+    include 'components/connect.php';
+
+    $patient_id = null;
+    $email = '';
+
+    if (isset($_COOKIE['email'])) {
+        $email = $_COOKIE['email'];
+
+        $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
+        $query->execute([$email]);
+
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $patient_id = $fetch_user['patient_id'];
+        }
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email']) && !isset($_POST['unsubscribe'])) {
+        $email = trim($_POST['email']);
+        if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $check_subscription = $conn->prepare("SELECT * FROM newsletter WHERE email = ?");
+            $check_subscription->execute([$email]);
+
+            if ($check_subscription->rowCount() > 0) {
+                $update_subscription = $conn->prepare("UPDATE newsletter SET status = 'subscribed' WHERE email = ?");
+                $update_subscription->execute([$email]);
+                $success_msg[] = "Thank you for subscribing!";
+            } else {
+                $insert_subscription = $conn->prepare("INSERT INTO newsletter (patient_id, email, status) VALUES (?, ?, 'subscribed')");
+                $insert_subscription->execute([$patient_id, $email]);
+                $success_msg[] = "Thank you for subscribing!";
+            }
+        } else {
+            $warning_msg[] = "Invalid email address.";
+        }
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['unsubscribe'])) {
+        $update_newsletter = $conn->prepare("UPDATE newsletter SET status = 'unsubscribed' WHERE email = ?");
+        $update_newsletter->execute([$email]);
+        $success_msg[] = "You have been unsubscribed.";
+    }
+
+    $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");
+    $query->execute([$email]);
+    $is_subscribed = $query->rowCount() > 0;
+?>
+
+<section class="newsletter">
+    <div class="content">
+        <span>Stay Connected with CareConnect</span>
+        <h1>Subscribe to Our Health Updates</h1>
+        <p>Get the latest health tips, appointment reminders, special health programs, and updates from CareConnect directly to your inbox.<br>
+        Stay informed about new doctors, services, and health awareness campaigns. <br>
+        Join our community today and take charge of your health!</p>
+
+        <?php if (!empty($warning_msg)): ?>
+            <p class="warning"><?php echo implode('<br>', $warning_msg); ?></p>
+        <?php endif; ?>
+
+        <?php if ($is_subscribed): ?>
+            <p class="success"><?php echo !empty($success_msg) ? implode('<br>', $success_msg) : 'You are already subscribed!'; ?></p>
+            <a href="#" class="btn"><i class='bx bxs-bell-ring'></i> Already Subscribed</a>
+            <form method="POST" action="">
+                <input type="hidden" name="email" value="<?= htmlspecialchars($email); ?>">
+                <button type="submit" name="unsubscribe" class="btn">Unsubscribe</button>
+            </form>
+        <?php else: ?>
+            <form method="POST" action="">
+                <div class="input-field">
+                    <input type="email" name="email" placeholder="Enter your email" value="<?= htmlspecialchars($email); ?>" required>
+                    <button class="btn" type="submit"><i class='bx bxs-bell bx-tada'></i> Subscribe</button>
+                </div>
+            </form>
+        <?php endif; ?>
+
+        <p>No spam, just important health updates</p>
+
+    </div>
+</section>
+
+
 
 <footer class="footer">
     <div class="footer-container">

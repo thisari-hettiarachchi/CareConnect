@@ -18,7 +18,7 @@
         $fetch_patient = $query->fetch(PDO::FETCH_ASSOC);
         $patient_id = $fetch_patient['patient_id'];
     } else {
-        echo "Patient account not found!";
+        header('Location: login.php');
         exit;
     }
 
@@ -28,10 +28,15 @@
     }
     $doctor_id = intval($_GET['doctor_id']);
 
-    // Fetch doctor details
-    $docQuery = $conn->prepare("SELECT * FROM doctors WHERE doctor_id = ?");
+    $docQuery = $conn->prepare("
+        SELECT d.*, s.name AS specialty_name 
+        FROM doctors d
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+        WHERE d.doctor_id = ?
+    ");
     $docQuery->execute([$doctor_id]);
     $doctor = $docQuery->fetch(PDO::FETCH_ASSOC);
+
     
     if (!$doctor) {
         echo "Doctor not found!";
@@ -63,7 +68,6 @@
         }
     }
 
-    // Generate next 7 days with available slots
     $days = [];
     for ($i = 0; $i < 7; $i++) {
         $date = date("Y-m-d", strtotime("+$i day"));
@@ -77,7 +81,6 @@
         }
     }
 
-    // Time slots from 8:00 AM to 11:00 PM
     $time_slots = [];
     for ($h = 8; $h <= 23; $h++) {
         if ($h == 23) {
@@ -117,7 +120,6 @@
                 <div class="doctor-card">
                     <div class="doctor-image-wrapper">
                         <?php
-                            // Determine the doctor image
                             $doctor_image = !empty($doctor['image']) && file_exists('uploads/doctors/' . $doctor['image'])
                                 ? 'uploads/doctors/' . $doctor['image']
                                 : 'assets/default_doc.jpg';
@@ -134,16 +136,18 @@
                             <i class='bx bxs-badge-check verified-badge'></i>
                         </h2>
                         <div class="doctor-credentials">
-                            <span><?= htmlspecialchars($doctor['specialty'] ); ?></span>
+                            <span><?= htmlspecialchars($doctor['specialty_name'] ?? 'Not set'); ?></span>
                         </div>
+
                         
                         <div class="doctor-about">
                             <strong class="about-label">About <i class='bx bx-info-circle'></i></strong>
                             <p class="about-text">
-                                Dr. <?= htmlspecialchars(explode(' ', $doctor['name'])[0]); ?> has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. <?= htmlspecialchars(explode(' ', $doctor['name'])[0]); ?> has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.
+                                <?= !empty($doctor['about']) ? htmlspecialchars($doctor['about']) : "No information available."; ?>
                             </p>
                         </div>
-                        
+
+
                         <div class="appointment-fee">
                             <strong>Appointment Fee:</strong> 
                             <span class="fee-amount">$<?= number_format($doctor['fee'] ?? 50, 0); ?></span>

@@ -41,6 +41,7 @@
         $specialty_id = $_POST['specialty_id'] ?? null;
         $availability = isset($_POST['availability']) ? implode(',', $_POST['availability']) : '';
         $fee         = trim($_POST['fee']);
+        $about       = trim($_POST['about']); 
 
         if (isset($_FILES['image']) && $_FILES['image']['name'] != '') {
             $img_name = $_FILES['image']['name'];
@@ -59,16 +60,16 @@
 
         if ($message == '') {
             $update = $conn->prepare("UPDATE doctors 
-                SET name=?, phone=?, specialty_id=?, availability=?, fee=?, image=? 
+                SET name=?, phone=?, specialty_id=?, availability=?, fee=?, image=?, about=? 
                 WHERE email=?");
-            $update->execute([$name, $phone, $specialty_id, $availability, $fee, $doctor_image, $email]);
+            $update->execute([$name, $phone, $specialty_id, $availability, $fee, $doctor_image, $about, $email]);
 
             $message = "Profile updated successfully!";
-
             header("Location: profile.php");
             exit();
         }
     }
+
 
     $doctor_image_path = (!empty($doctor_image) && file_exists('../uploaded_files/' . $doctor_image))
         ? '../uploaded_files/' . htmlspecialchars($doctor_image)
@@ -140,6 +141,12 @@
 
                         <p><i class='bx bx-wallet'></i> 
                             <input type="number" name="fee" value="<?= htmlspecialchars($doctor_fee); ?>" placeholder="Fee">
+                        </p>
+                    </div>
+
+                    <div class="profile-info-row">
+                        <p><i class='bx bxs-comment-detail'></i> About:
+                            <input type="text" name="about" placeholder="Write something about yourself..." value="<?= !empty($doctor['about']) ? htmlspecialchars($doctor['about']) : ''; ?>">
                         </p>
                     </div>
 

@@ -77,6 +77,11 @@
                     <p><i class='bx bxs-user-check'></i> Joined: <?= date("F j, Y", strtotime($doctor['created_at'])); ?></p>
                 </div>
 
+                <div class="profile-info-row">
+                    <p><i class='bx bxs-comment-detail'></i> About: <?= !empty($doctor['about']) ? htmlspecialchars($doctor['about']) : 'Not set'; ?></p>
+                </div>
+
+
                 <div class="btn-group">
                     <a href="edit_doctor.php" class="btn"><i class='bx bxs-edit'></i> Edit Profile</a>
                 </div>

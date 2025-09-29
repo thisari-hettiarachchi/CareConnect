@@ -72,7 +72,7 @@ function selectDay(el, date) {
 function selectTime(el, time) {
     if (el.classList.contains('booked')) return;
     document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
-    el.classList.add('selected'); // use 'selected' to match CSS
+    el.classList.add('selected'); 
     document.getElementById('appointment_time').value = time;
     updateBookButton();
 }

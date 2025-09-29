@@ -81,24 +81,23 @@
             <div class="doctors-grid">
                 <?php if (!empty($doctors)) : ?>
                     <?php foreach ($doctors as $doctor) : 
-    $imagePath = !empty($doctor['image']) && file_exists(__DIR__ . '/../uploaded_files/' . $doctor['image']) 
-        ? 'uploaded_files/' . $doctor['image'] 
-        : 'assets/default_doc.jpg';
-    
-    // Check if availability field contains days or is empty/null
-    $isAvailable = !empty($doctor['availability']);
-?>
-<a href="appointment.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
-    <div class="doctor-card">
-        <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['name']) ?>">
-        <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
-            <?= $isAvailable ? 'Available' : 'Unavailable' ?>
-        </p>
-        <h3>Dr. <?= htmlspecialchars($doctor['name']) ?></h3>
-        <p><?= htmlspecialchars($doctor['specialty'] ?? 'No Specialty') ?></p>
-    </div>
-</a>
-<?php endforeach; ?>
+                        $imagePath = !empty($doctor['image']) && file_exists('uploaded_files/' . $doctor['image']) 
+                            ? 'uploaded_files/' . $doctor['image'] 
+                            : 'assets/default_doc.jpg';
+                        $isAvailable = !empty($doctor['availability']);
+                    ?>
+                    <a href="appointment.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
+                        <div class="doctor-card">
+                            <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['name']) ?>">
+                            <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
+                                <?= $isAvailable ? 'Available' : 'Unavailable' ?>
+                            </p>
+                            <h3>Dr. <?= htmlspecialchars($doctor['name']) ?></h3>
+                            <p><?= htmlspecialchars($doctor['specialty'] ?? 'No Specialty') ?></p>
+                        </div>
+                    </a>
+                    <?php endforeach; ?>
+
                 <?php else : ?>
                     <p>No doctors found for the selected filters.</p>
                 <?php endif; ?>

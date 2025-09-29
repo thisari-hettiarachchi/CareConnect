@@ -8,7 +8,13 @@
     }
 
     $email = $_SESSION['email'];
-    $stmt = $conn->prepare("SELECT * FROM `doctors` WHERE email = ? LIMIT 1");
+
+    $stmt = $conn->prepare("
+        SELECT d.*, s.name AS specialty_name 
+        FROM doctors d 
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id 
+        WHERE d.email = ? LIMIT 1
+    ");
     $stmt->execute([$email]);
     $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -17,31 +23,31 @@
         exit;
     }
 
-    $doctor_name = $doctor['name'];
-    $doctor_phone = $doctor['phone'];
-    $doctor_specialty = $doctor['specialty'];
-    $availability = isset($_POST['availability']) ? implode(',', $_POST['availability']) : '';
-    $doctor_fee = $doctor['fee'];
-    $doctor_image = $doctor['image'];
+    $doctor_name       = $doctor['name'];
+    $doctor_phone      = $doctor['phone'];
+    $doctor_specialty  = $doctor['specialty_name'];
+    $doctor_specialty_id = $doctor['specialty_id'];
+    $doctor_availability = $doctor['availability'];
+    $doctor_fee        = $doctor['fee'];
+    $doctor_image      = $doctor['image'];
 
     $message = '';
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $name = trim($_POST['name']);
-        $phone = trim($_POST['phone']);
-        $specialty = trim($_POST['specialty']);
-        $availability = isset($_POST['availability']) 
-        ? implode(',', $_POST['availability']) 
-        : '';
+    $specialties = $conn->query("SELECT specialty_id, name FROM specialties ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 
-        $fee = trim($_POST['fee']);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name        = trim($_POST['name']);
+        $phone       = trim($_POST['phone']);
+        $specialty_id = $_POST['specialty_id'] ?? null;
+        $availability = isset($_POST['availability']) ? implode(',', $_POST['availability']) : '';
+        $fee         = trim($_POST['fee']);
 
         if (isset($_FILES['image']) && $_FILES['image']['name'] != '') {
             $img_name = $_FILES['image']['name'];
             $img_tmp = $_FILES['image']['tmp_name'];
             $img_ext = pathinfo($img_name, PATHINFO_EXTENSION);
             $allowed_ext = ['jpg','jpeg','png','webp'];
-            
+
             if (in_array(strtolower($img_ext), $allowed_ext)) {
                 $new_img_name = uniqid() . '.' . $img_ext;
                 move_uploaded_file($img_tmp, '../uploaded_files/' . $new_img_name);
@@ -52,18 +58,15 @@
         }
 
         if ($message == '') {
-            $update = $conn->prepare("UPDATE `doctors` SET name=?, phone=?, specialty=?, availability=?, fee=?, image=? WHERE email=?");
-            $update->execute([$name, $phone, $specialty, $availability, $fee, $doctor_image, $email]);
+            $update = $conn->prepare("UPDATE doctors 
+                SET name=?, phone=?, specialty_id=?, availability=?, fee=?, image=? 
+                WHERE email=?");
+            $update->execute([$name, $phone, $specialty_id, $availability, $fee, $doctor_image, $email]);
+
             $message = "Profile updated successfully!";
-            
+
             header("Location: profile.php");
             exit();
-
-            $doctor_name = $name;
-            $doctor_phone = $phone;
-            $doctor_specialty = $specialty;
-            $doctor_availability = $availability;
-            $doctor_fee = $fee;
         }
     }
 
@@ -78,7 +81,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>CareConnect - My Patients</title>
+        <title>CareConnect - Appointments</title>
 
         <link rel="stylesheet" href="../css/doctor.css">
 
@@ -110,17 +113,16 @@
                         </p>
                         <p>
                             <i class='bx bx-medical-kit'></i>
-                            <select name="specialty" required>
+                            <select name="specialty_id" required>
                                 <option value="">-- Select Specialty --</option>
-                                <option value="Cardiology" <?= $doctor_specialty === 'Cardiology' ? 'selected' : '' ?>>Cardiology</option>
-                                <option value="Neurology" <?= $doctor_specialty === 'Neurology' ? 'selected' : '' ?>>Neurology</option>
-                                <option value="Pediatrics" <?= $doctor_specialty === 'Pediatrics' ? 'selected' : '' ?>>Pediatrics</option>
-                                <option value="Orthopedics" <?= $doctor_specialty === 'Orthopedics' ? 'selected' : '' ?>>Orthopedics</option>
-                                <option value="Dermatology" <?= $doctor_specialty === 'Dermatology' ? 'selected' : '' ?>>Dermatology</option>
-                                <option value="Gynecology" <?= $doctor_specialty === 'Gynecology' ? 'selected' : '' ?>>Gynecology</option>
+                                <?php foreach ($specialties as $spec): ?>
+                                    <option value="<?= $spec['specialty_id'] ?>" 
+                                        <?= ($doctor_specialty_id == $spec['specialty_id']) ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($spec['name']) ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                         </p>
-
                     </div>
 
                     <div class="profile-info-row">
@@ -156,10 +158,9 @@
         </section>
         
         <script src="../js/admin.js"></script>
-        
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
+        
         <?php include('../components/alert.php'); ?>
-
     </body>
 </html>

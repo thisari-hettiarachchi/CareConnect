@@ -66,8 +66,37 @@
     
         <?php include('components/marquee.php'); ?>
 
+        <section class="mission-vision">
+            <div class="container">
+                <div class="box">
+                     <div class="icon-wrapper">
+                        <i class='bx bx-target-lock'></i>
+                    </div>
+                    <h2>Our Mission</h2>
+                    <p>
+                        To simplify access to quality healthcare by connecting patients with trusted doctors,
+                        streamlining appointment management, and empowering individuals to take charge of
+                        their wellness journey through an accessible, reliable, and user-friendly digital platform.
+                    </p>
+                </div>
 
-        <?php include('components/testimonial.php'); ?>
+                <div class="box">
+                     <div class="icon-wrapper">
+                        <i class='bx bx-bulb'></i>
+                    </div>
+                    <h2>Our Vision</h2>
+                    <p>
+                        To become Sri Lanka’s most trusted digital healthcare connector, fostering a healthier
+                        community by bridging the gap between patients and healthcare providers, and shaping
+                        the future of accessible, personalized, and technology-driven healthcare.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <?php include('components/marquee.php'); ?>
+        
+        <?php include('testimonial.php'); ?>
         
         <script src="js/user.js"></script>
         

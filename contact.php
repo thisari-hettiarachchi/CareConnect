@@ -148,5 +148,7 @@
         <?php include('components/alert.php'); ?>
 
         <?php include('components/footer.php'); ?>
+
+        <script src="js/user.js"></script>
     </body>
 </html>

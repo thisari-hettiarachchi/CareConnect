@@ -58,7 +58,8 @@
             <?php 
             if (isset($_SESSION['email']) && $fetch_profile) { 
             ?>
-                <img src="uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
+                <img src="<?= !empty($fetch_profile['image']) && file_exists('../uploaded_files/' . $fetch_profile['image']) ? '../uploaded_files/' . $fetch_profile['image'] : 'assets/default.png'; ?>" class="logo-img" width="100">
+
                 <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
                 <div class="flex-btn">
                     <a href="profile.php?email=<?= urlencode($_SESSION['email']); ?>" class="btn">View Profile</a>

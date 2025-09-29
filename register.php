@@ -1,4 +1,4 @@
-<?php 
+<?php
     include 'components/connect.php';
 
     if ($_SERVER['REQUEST_METHOD'] == "POST") {
@@ -8,7 +8,7 @@
         $pass = $_POST['pass'];
         $cpass = $_POST['cpass'];
 
-        $stmt = $conn->prepare("SELECT * FROM patient WHERE email = ?");
+        $stmt = $conn->prepare("SELECT * FROM patients WHERE email = ? LIMIT 1");
         $stmt->execute([$email]);
         $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -18,8 +18,11 @@
             if ($pass !== $cpass) {
                 $warning_msg[] = "Passwords do not match.";
             } else {
-                $stmt = $conn->prepare("INSERT INTO patient (patient_id, name, email, password) VALUES ( ?, ?, ?, ?)");
-                $stmt->execute([$patient_id, $name, $email, $phone, $pass]);
+                $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
+
+                $stmt = $conn->prepare("INSERT INTO patients (patient_id, name, email, password) VALUES ( ?, ?, ?, ?)");
+                $stmt->execute([$patient_id, $name, $email, $phone, $hashed_pass]);
+
                 $success_msg[] = "Successfully registered! Please login.";
             }
         }

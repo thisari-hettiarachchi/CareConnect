@@ -74,7 +74,6 @@
             <section class="dashboard">
                 <div class="heading">
                     <h1>Welcome Dr. <?= htmlspecialchars($doctor_name); ?></h1>
-                    <p><?= htmlspecialchars($doctor_specialty); ?> - <?= htmlspecialchars($doctor_clinic); ?></p>
                 </div>
 
                 <div class="profile-box" style="text-align:center; margin-bottom:1.5rem;">

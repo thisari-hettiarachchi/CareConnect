@@ -18,10 +18,8 @@
             if ($pass !== $cpass) {
                 $warning_msg[] = "Passwords do not match.";
             } else {
-                $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
-
                 $stmt = $conn->prepare("INSERT INTO patients (patient_id, name, email, password) VALUES ( ?, ?, ?, ?)");
-                $stmt->execute([$patient_id, $name, $email, $phone, $hashed_pass]);
+                $stmt->execute([$patient_id, $name, $email, $pass]);
 
                 $success_msg[] = "Successfully registered! Please login.";
             }

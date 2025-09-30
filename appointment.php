@@ -5,21 +5,16 @@
         session_start();
     }
 
-    if (!isset($_SESSION['email'])) {
-        header('Location: login.php');
-        exit;
-    }
-
-    $email = $_SESSION['email'];
     $patient_id = null;
-    $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
-    $query->execute([$email]);
-    if ($query->rowCount() > 0) {
-        $fetch_patient = $query->fetch(PDO::FETCH_ASSOC);
-        $patient_id = $fetch_patient['patient_id'];
-    } else {
-        header('Location: login.php');
-        exit;
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email'];
+
+        $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_patient = $query->fetch(PDO::FETCH_ASSOC);
+            $patient_id = $fetch_patient['patient_id'];
+        }
     }
 
     if (!isset($_GET['doctor_id'])) {
@@ -37,34 +32,37 @@
     $docQuery->execute([$doctor_id]);
     $doctor = $docQuery->fetch(PDO::FETCH_ASSOC);
 
-    
     if (!$doctor) {
         echo "Doctor not found!";
         exit;
     }
-    
+
     $available_days = !empty($doctor['availability']) ? explode(',', $doctor['availability']) : [];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_appointment'])) {
-        $appointment_date = $_POST['appointment_date'] ?? '';
-        $appointment_time = $_POST['appointment_time'] ?? '';
-
-        if (!empty($appointment_date) && !empty($appointment_time)) {
-            $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_date=? AND appointment_time=?");
-            $check->execute([$doctor_id, $appointment_date, $appointment_time]);
-
-            if ($check->rowCount() > 0) {
-                $error_msg[] = "This slot is already booked. Please choose another.";
-            } else {
-                $insert = $conn->prepare("INSERT INTO appointments 
-                    (patient_id, doctor_id, appointment_date, appointment_time, status) 
-                    VALUES (?, ?, ?, ?, 'Pending')");
-                $insert->execute([$patient_id, $doctor_id, $appointment_date, $appointment_time]);
-
-                $success_msg[] = "Appointment booked successfully!";
-            }
+        if (!$patient_id) {
+            $error_msg[] = "Please login first to book an appointment.";
         } else {
-            $error_msg[] = "Please select a date and time.";
+            $appointment_date = $_POST['appointment_date'] ?? '';
+            $appointment_time = $_POST['appointment_time'] ?? '';
+
+            if (!empty($appointment_date) && !empty($appointment_time)) {
+                $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_date=? AND appointment_time=?");
+                $check->execute([$doctor_id, $appointment_date, $appointment_time]);
+
+                if ($check->rowCount() > 0) {
+                    $error_msg[] = "This slot is already booked. Please choose another.";
+                } else {
+                    $insert = $conn->prepare("INSERT INTO appointments 
+                        (patient_id, doctor_id, appointment_date, appointment_time, status)
+                        VALUES (?, ?, ?, ?, 'Pending')");
+                    $insert->execute([$patient_id, $doctor_id, $appointment_date, $appointment_time]);
+
+                    $success_msg[] = "Appointment booked successfully!";
+                }
+            } else {
+                $error_msg[] = "Please select a date and time.";
+            }
         }
     }
 
@@ -150,7 +148,7 @@
 
                         <div class="appointment-fee">
                             <strong>Appointment Fee:</strong> 
-                            <span class="fee-amount">$<?= number_format($doctor['fee'] ?? 50, 0); ?></span>
+                            <span class="fee-amount">Rs.<?= number_format($doctor['fee'] ?? 50, 0); ?></span>
                         </div>
                     </div>
                 </div>

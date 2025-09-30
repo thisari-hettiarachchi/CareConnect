@@ -13,7 +13,7 @@
         $email = trim($_POST['email'] ?? '');
         $pass = $_POST['pass'] ?? '';
         $cpass = $_POST['cpass'] ?? '';
-
+""
         $stmt = $conn->prepare("SELECT * FROM admins WHERE email = ?");
         $stmt->execute([$email]);
         $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);

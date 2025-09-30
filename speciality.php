@@ -27,7 +27,7 @@
                 <div class="icon-wrapper"><i class='bx <?php echo $icon; ?>'></i></div>
                 <h3><?= htmlspecialchars($row['name']) ?></h3>
                 <p class="specialty-description"><?= htmlspecialchars($row['description']) ?></p>
-                <a href="doctors.php?specialty_id=<?= $row['specialty_id'] ?>" class="book-btn">Book Appointment</a>
+                <a href="doctorsBySpeciality.php?specialty_id=<?= $row['specialty_id'] ?>" class="book-btn">Book Appointment</a>
             </div>
         <?php } ?>
     </div>

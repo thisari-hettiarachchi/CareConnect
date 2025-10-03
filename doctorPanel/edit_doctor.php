@@ -24,7 +24,6 @@
     }
 
     $doctor_name       = $doctor['name'];
-    $doctor_phone      = $doctor['phone'];
     $doctor_specialty  = $doctor['specialty_name'];
     $doctor_specialty_id = $doctor['specialty_id'];
     $doctor_availability = $doctor['availability'];
@@ -37,7 +36,6 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $name        = trim($_POST['name']);
-        $phone       = trim($_POST['phone']);
         $specialty_id = $_POST['specialty_id'] ?? null;
         $availability = isset($_POST['availability']) ? implode(',', $_POST['availability']) : '';
         $fee         = trim($_POST['fee']);
@@ -60,9 +58,9 @@
 
         if ($message == '') {
             $update = $conn->prepare("UPDATE doctors 
-                SET name=?, phone=?, specialty_id=?, availability=?, fee=?, image=?, about=? 
+                SET name=?, specialty_id=?, availability=?, fee=?, image=?, about=? 
                 WHERE email=?");
-            $update->execute([$name, $phone, $specialty_id, $availability, $fee, $doctor_image, $about, $email]);
+            $update->execute([$name, $specialty_id, $availability, $fee, $doctor_image, $about, $email]);
 
             $message = "Profile updated successfully!";
             header("Location: profile.php");
@@ -109,9 +107,6 @@
                     </div>
 
                     <div class="profile-info-row">
-                        <p><i class='bx bxs-phone'></i> 
-                            <input type="text" name="phone" value="<?= htmlspecialchars($doctor_phone); ?>" placeholder="Phone">
-                        </p>
                         <p>
                             <i class='bx bx-medical-kit'></i>
                             <select name="specialty_id" required>

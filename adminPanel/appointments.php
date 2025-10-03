@@ -9,13 +9,14 @@
 
     $stmt = $conn->prepare(
         "SELECT a.*, 
-                d.name AS doctor_name, d.specialty AS doctor_specialty,
-                p.name AS patient_name, p.email AS patient_email, p.phone AS patient_phone
+                d.name AS doctor_name, d.specialty_id AS doctor_specialty,
+                p.name AS patient_name, p.email AS patient_email
         FROM appointments a
         LEFT JOIN doctors d ON a.doctor_id = d.doctor_id
         LEFT JOIN patients p ON a.patient_id = p.patient_id
         ORDER BY a.appointment_date DESC, a.appointment_time DESC"
     );
+
     $stmt->execute();
     $appointments = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>

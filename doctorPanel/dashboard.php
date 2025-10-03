@@ -87,24 +87,24 @@
 
 
                 <div class="box_container">
-                    <div class="box" onclick="window.location.href='doctor_appointments.php'">
+                    <div class="box" onclick="window.location.href='appointment.php'">
                         <h3><?= $total; ?></h3>
                         <p>Total Appointments</p>
                     </div>
 
-                    <div class="box" onclick="window.location.href='doctor_appointments.php?status=upcoming'">
+                    <div class="box" onclick="window.location.href='appointment.php?status=upcoming'">
                         <h3><?= $upcoming; ?></h3>
                         <p>Upcoming Appointments</p>
                     </div>
                 </div>
 
                 <div class="box_container">
-                    <div class="box" onclick="window.location.href='doctor_appointments.php?status=completed'">
+                    <div class="box" onclick="window.location.href='appointment.php?status=completed'">
                         <h3><?= $completed; ?></h3>
                         <p>Completed Appointments</p>
                     </div>
 
-                    <div class="box" onclick="window.location.href='doctor_appointments.php?status=canceled'">
+                    <div class="box" onclick="window.location.href='appointment.php?status=canceled'">
                         <h3><?= $canceled; ?></h3>
                         <p>Canceled Appointments</p>
                     </div>

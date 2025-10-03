@@ -20,8 +20,7 @@
     $stmt2 = $conn->prepare(
         "SELECT a.*, 
                 p.name AS patient_name, 
-                p.email AS patient_email, 
-                p.phone AS patient_phone
+                p.email AS patient_email
         FROM appointments a
         JOIN patients p ON a.patient_id = p.patient_id
         WHERE a.doctor_id = ?

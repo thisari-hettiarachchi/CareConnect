@@ -57,7 +57,7 @@
                         <p>Total Patients</p>
                     </div>
 
-                    <div class="box" onclick="window.location.href='doctor_account.php'">
+                    <div class="box" onclick="window.location.href='doctor_list.php'">
                         <?php $number_of_doctors = $conn->query("SELECT COUNT(*) FROM `doctors`")->fetchColumn(); ?>
                         <h3><?= $number_of_doctors; ?></h3>
                         <p>Total Doctors</p>
@@ -65,12 +65,12 @@
                 </div>
 
                 <div class="box_container">
-                    <div class="box" onclick="window.location.href='admin_appointments.php'">
+                    <div class="box" onclick="window.location.href='appointments.php'">
                         <?php $number_of_appointments = $conn->query("SELECT COUNT(*) FROM `appointments`")->fetchColumn(); ?>
                         <h3><?= $number_of_appointments; ?></h3>
                         <p>Total Appointments</p>
                     </div>
-                    <div class="box" onclick="window.location.href='admin_appointments.php?status=canceled'">
+                    <div class="box" onclick="window.location.href='appointments.php?status=canceled'">
                         <?php $number_of_canceled_appointments = $conn->query("SELECT COUNT(*) FROM `appointments` WHERE status = 'canceled'")->fetchColumn(); ?>
                         <h3><?= $number_of_canceled_appointments; ?></h3>
                         <p>Canceled Appointments</p>

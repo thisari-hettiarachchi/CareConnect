@@ -49,51 +49,53 @@
     <body>
         <?php include '../components/doctor_header.php'; ?>
 
-        <section class="doctor-profile">
+        <section class="appoinments-containers">
             <h1 class="heading">My Appointments</h1>
 
-            <?php if (!$appointments): ?>
-                <p style="text-align:center;">No appointments scheduled yet.</p>
-            <?php else: ?>
-                <div class="appointments-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Patient</th>
-                                <th>Email</th>
-                                <th>Phone</th>
-                                <th>Date & Time</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php foreach ($appointments as $index => $app): ?>
-                            <?php
-                                $status = !empty($app['status']) ? htmlspecialchars($app['status']) : 'Pending';
-                                $patient_name = htmlspecialchars($app['patient_name'] ?? 'Not set');
-                                $patient_email = htmlspecialchars($app['patient_email'] ?? 'Not set');
-                                $patient_phone = htmlspecialchars($app['patient_phone'] ?? 'Not set');
-                                $app_datetime = !empty($app['appointment_date']) ? date("F j, Y, g:i A", strtotime($app['appointment_date'])) : 'Not set';
-                            ?>
-                            <tr>
-                                <td><?= $index + 1 ?></td>
-                                <td><?= $patient_name ?></td>
-                                <td><?= $patient_email ?></td>
-                                <td><?= $patient_phone ?></td>
-                                <td><?= $app_datetime ?></td>
-                                <td><?= $status ?></td>
-                                <td>
-                                    <a href="update_status.php?id=<?= $app['id'] ?>&status=Completed" class="btn">Complete</a>
-                                    <a href="update_status.php?id=<?= $app['id'] ?>&status=Pending" class="btn btn-cancel">Pending</a>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                </div>
-            <?php endif; ?>
+            <div class="patient-appointments">
+                <?php if (!$appointments): ?>
+                    <p style="text-align:center;">No appointments scheduled yet.</p>
+                <?php else: ?>
+                    <div class="appointments-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Patient</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <?php foreach ($appointments as $index => $app): ?>
+                                <?php
+                                    $status = !empty($app['status']) ? htmlspecialchars($app['status']) : 'Pending';
+                                    $patient_name = htmlspecialchars($app['patient_name'] ?? 'Not set');
+                                    $patient_email = htmlspecialchars($app['patient_email'] ?? 'Not set');
+                                    $patient_phone = htmlspecialchars($app['patient_phone'] ?? 'Not set');
+                                    $app_datetime = !empty($app['appointment_date']) ? date("F j, Y, g:i A", strtotime($app['appointment_date'])) : 'Not set';
+                                ?>
+                                <tr>
+                                    <td><?= $index + 1 ?></td>
+                                    <td><?= $patient_name ?></td>
+                                    <td><?= $patient_email ?></td>
+                                    <td><?= $patient_phone ?></td>
+                                    <td><?= $app_datetime ?></td>
+                                    <td><?= $status ?></td>
+                                    <td>
+                                        <a href="update_status.php?id=<?= $app['id'] ?>&status=Completed" class="btn">Complete</a>
+                                        <a href="update_status.php?id=<?= $app['id'] ?>&status=Pending" class="btn btn-cancel">Pending</a>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endif; ?>
+            </div>
         </section>
 
         <script src="../js/admin.js"></script>

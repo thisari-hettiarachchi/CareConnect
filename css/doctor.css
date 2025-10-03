@@ -27,6 +27,38 @@ body {
     padding: 1rem;
 }
 
+/*Scrollbar */
+body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: var(--main-color);
+    border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: var(--dark);
+    border-radius: 10px;
+    border: 3px solid var(--dark); 
+}
+
+/* Sidebar Scrollbar */
+.sidebar-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.sidebar-container::-webkit-scrollbar-track {
+    background: var(--main-color);
+    border-radius: 10px;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb {
+    background-color: var(--dark);
+    border-radius: 10px;
+    border: 3px solid var(--dark); 
+}
+
 .heading {
     font-size: 3rem;
     font-weight: 700;
@@ -555,7 +587,7 @@ header .right {
     padding: 2rem;
     margin-top: 4rem; 
     max-width: 100%;
-    margin-left: 4rem;
+    margin-left: 15rem;
 }
 
 .dashboard .box_container {
@@ -661,11 +693,35 @@ header .right {
 
 
 /* Doctor Profile Container */
-.doctor-profile {
+.doctor-dashboard{
+    margin-left: 15rem;
+    margin-top: -8rem;
+}
+
+.patinets-accounts {
+    padding: 2rem;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin: 2rem;
+}
+
+.appoinments-containers{
+    margin-left: 15rem;
+    margin-top: -15rem;
+}
+
+
+.patient-appointments {
     max-width: 1500px;
     margin: 0 auto;
     padding: 0 var(--space);
     margin-top: 4.8rem;
+}
+
+.doctor-profile{
+    margin-top: 5rem;
+    margin-left: 15rem;
 }
 
 .profile-card {

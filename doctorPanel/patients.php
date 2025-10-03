@@ -47,37 +47,39 @@
     <body>
         <?php include '../components/doctor_header.php'; ?>
 
-        <section class="doctor-profile">
+        <section class="doctor-dashboard">
             <h1 class="heading">My Patients</h1>
 
-            <?php if (!$patients): ?>
-                <p style="text-align:center;">No patients found yet.</p>
-            <?php else: ?>
-                <div class="appointments-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Patient Name</th>
-                                <th>Email</th>
-                                <th>Phone</th>
-                                <th>Appointments</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php foreach ($patients as $index => $p): ?>
-                            <tr>
-                                <td><?= $index + 1 ?></td>
-                                <td><?= htmlspecialchars($p['name'] ?? 'Not set') ?></td>
-                                <td><?= htmlspecialchars($p['email'] ?? 'Not set') ?></td>
-                                <td><?= htmlspecialchars($p['phone'] ?? 'Not set') ?></td>
-                                <td><?= $p['appointments_count'] ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                </div>
-            <?php endif; ?>
+            <div class="patients-accounts">
+                <?php if (!$patients): ?>
+                    <p style="text-align:center;">No patients found yet.</p>
+                <?php else: ?>
+                    <div class="appointments-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Patient Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Appointments</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <?php foreach ($patients as $index => $p): ?>
+                                <tr>
+                                    <td><?= $index + 1 ?></td>
+                                    <td><?= htmlspecialchars($p['name'] ?? 'Not set') ?></td>
+                                    <td><?= htmlspecialchars($p['email'] ?? 'Not set') ?></td>
+                                    <td><?= htmlspecialchars($p['phone'] ?? 'Not set') ?></td>
+                                    <td><?= $p['appointments_count'] ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endif; ?>
+            </div>
         </section>
         
         <script src="../js/admin.js"></script>

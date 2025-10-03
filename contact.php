@@ -75,7 +75,12 @@
                 Our platform makes it easy to find trusted doctors, manage appointments,<br>
                 and take control of your health, ensuring you receive care without compromise.<br>
                 Your wellness is our priority every step of the way.</p>
-                <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>Contact Us</span>
+                <span>
+                    <?php if($prevPageName): ?>
+                        <a href="<?php echo $prevPageUrl; ?>"><?php echo $prevPageName; ?> <i class="bx bx-right-arrow-alt"></i></a>
+                    <?php endif; ?>
+                    <?php echo $currentPageName; ?>
+                </span>
             </div>
         </div>
 

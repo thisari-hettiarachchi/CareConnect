@@ -869,12 +869,14 @@ header .profile-detail .flex-btn .btn:hover {
 
 /* Banner Section */
 .banner {
-    background: url('../assets/Hero1.png') no-repeat center center/cover;
-    padding: 4rem 0;
-    text-align: center;
-    color: var(--white);
-    position: relative;
-    overflow: hidden;
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  height: 100vh; 
+  background: url('../assets/Hero1.png') no-repeat center center/cover;
+  position: relative;
+  text-align: center;
+  padding: 10rem;
 }
 
 .banner::before {
@@ -884,8 +886,6 @@ header .profile-detail .flex-btn .btn:hover {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: var(--backdrop-blur);
 }
 
 .banner .detail {

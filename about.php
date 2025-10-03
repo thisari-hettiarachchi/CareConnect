@@ -7,6 +7,23 @@
         $patient_id = '';
     }
 
+    // Get the current page name
+$currentPage = basename($_SERVER['PHP_SELF'], ".php");
+
+// Get the previous page URL from HTTP referrer
+$prevPageUrl = $_SERVER['HTTP_REFERER'] ?? '';
+$prevPageName = '';
+
+if ($prevPageUrl) {
+    // Extract just the filename without extension
+    $prevFile = basename(parse_url($prevPageUrl, PHP_URL_PATH), ".php");
+
+    // Convert to human-readable name
+    $prevPageName = ucfirst(str_replace('_', ' ', $prevFile));
+}
+
+// Convert current page to human-readable name
+$currentPageName = ucfirst(str_replace('_', ' ', $currentPage));
 
 ?>
 
@@ -40,7 +57,12 @@
                 Our platform makes it easy to find trusted doctors, manage appointments,<br>
                 and take control of your health, ensuring you receive care without compromise.<br>
                 Your wellness is our priority every step of the way.</p>
-                <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>About Us</span>
+                <span>
+                    <?php if($prevPageName): ?>
+                        <a href="<?php echo $prevPageUrl; ?>"><?php echo $prevPageName; ?> <i class="bx bx-right-arrow-alt"></i></a>
+                    <?php endif; ?>
+                    <?php echo $currentPageName; ?>
+                </span>
             </div>
         </div>
 

@@ -19,7 +19,7 @@
     }
 
     $stmt2 = $conn->prepare(
-        "SELECT p.patient_id, p.name, p.email, p.phone, COUNT(a.appointment_id) AS appointments_count
+        "SELECT p.patient_id, p.name, p.email, COUNT(a.appointment_id) AS appointments_count
         FROM patients p
         JOIN appointments a ON p.patient_id = a.patient_id
         WHERE a.doctor_id = ?

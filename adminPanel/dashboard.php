@@ -51,7 +51,7 @@
                 <h1 class="heading">Admin Dashboard</h1>
 
                 <div class="box_container">
-                    <div class="box" onclick="window.location.href='user_account.php'">
+                    <div class="box" onclick="window.location.href='patient_account.php'">
                         <?php $number_of_patients = $conn->query("SELECT COUNT(*) FROM `patients`")->fetchColumn(); ?>
                         <h3><?= $number_of_patients; ?></h3>
                         <p>Total Patients</p>

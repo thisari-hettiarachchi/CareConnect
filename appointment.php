@@ -80,7 +80,7 @@
     }
 
     $time_slots = [];
-    for ($h = 8; $h <= 23; $h++) {
+    for ($h = 9; $h <= 21; $h++) {
         if ($h == 23) {
             $time_slots[] = "11:00 pm";
         } else {

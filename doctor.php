@@ -102,7 +102,7 @@
                     <?php endforeach; ?>
 
                 <?php else : ?>
-                    <p>No doctors found for the selected filters.</p>
+                    <p class="empty">No doctors found for the selected filters.</p>
                 <?php endif; ?>
             </div>
         </section>

@@ -49,6 +49,17 @@ body {
     border-radius: 2px;
 }
 
+.empty {
+    text-align: center;
+    padding: var(--space);
+    background-color: var(--accent-lighter);
+    color: var(--text-dark);
+    border: 2px dashed var(--accent-color);
+    border-radius: 10px;
+    font-size: 1.2rem;
+    margin: var(--space) 0;
+}
+
 /* Login and Register */
 
 .form-section {

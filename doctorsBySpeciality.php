@@ -1,32 +1,40 @@
 <?php
-include 'components/connect.php';
+    include 'components/connect.php';
 
-// Get specialty_id from URL
-$specialty_id = isset($_GET['specialty_id']) ? intval($_GET['specialty_id']) : 0;
+    $specialty_id = isset($_GET['specialty_id']) ? intval($_GET['specialty_id']) : 0;
 
-// Fetch doctors of that specialty
-if ($specialty_id > 0) {
-    $stmt = $conn->prepare("
-        SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
-        FROM doctors d
-        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-        WHERE d.specialty_id = ?
-        ORDER BY d.name ASC
-    ");
-    $stmt->execute([$specialty_id]);
-    $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} else {
-    // Optional: fetch all doctors if no specialty selected
-    $stmt = $conn->prepare("
-        SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
-        FROM doctors d
-        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-        ORDER BY d.name ASC
-    ");
-    $stmt->execute();
-    $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
+    $specialty_name = "All Specialties";
+    if ($specialty_id > 0) {
+        $stmt = $conn->prepare("SELECT name FROM specialties WHERE specialty_id = ?");
+        $stmt->execute([$specialty_id]);
+        $specialty = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($specialty) {
+            $specialty_name = $specialty['name'];
+        }
+    }
+
+    if ($specialty_id > 0) {
+        $stmt = $conn->prepare("
+            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
+            FROM doctors d
+            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+            WHERE d.specialty_id = ?
+            ORDER BY d.name ASC
+        ");
+        $stmt->execute([$specialty_id]);
+        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } else {
+        $stmt = $conn->prepare("
+            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
+            FROM doctors d
+            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+            ORDER BY d.name ASC
+        ");
+        $stmt->execute();
+        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 ?>
+
 
 <!DOCTYPE html>
 <html>
@@ -61,7 +69,7 @@ if ($specialty_id > 0) {
         </div>
 
         <section class="doctors-section">
-            <h1 class="heading">Doctors for <?= htmlspecialchars($doctors[0]['specialty_name']) ?></h1>
+            <h1 class="heading">Doctors for <?= htmlspecialchars($specialty_name) ?></h1>
 
             <div class="doctors-grid">
                 <?php if(!empty($doctors)) {
@@ -75,7 +83,7 @@ if ($specialty_id > 0) {
                             <a href="book_appointment.php?doctor_id=<?= $doctor['doctor_id'] ?>" class="book-btn">Book Now</a>
                         </div>
                 <?php } } else { ?>
-                    <p>No doctors found for this specialty.</p>
+                    <p class="empty">No doctors found for this specialty.</p>
                 <?php } ?>
             </div>
         </section>

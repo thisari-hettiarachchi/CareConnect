@@ -36,7 +36,7 @@ $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </a>
             <?php endforeach; ?>
         <?php else : ?>
-            <p>No doctors available today</p>
+            <p class="empty">No doctors available today</p>
         <?php endif; ?>
     </div>
 </section>

@@ -26,6 +26,22 @@ body {
   position: relative;
 }
 
+/*Scrollbar */
+body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: var(--main-color);
+    border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: var(--dark);
+    border-radius: 10px;
+    border: 3px solid var(--dark); 
+}
+
 .heading {
     font-size: 3rem;
     font-weight: 700;
@@ -1518,7 +1534,6 @@ header .profile-detail .flex-btn .btn:hover {
     align-items: start;
 }
 
-/* Doctor Card */
 .appointment .doctor-card {
     background: var(--white);
     border-radius: 24px;
@@ -1637,7 +1652,6 @@ header .profile-detail .flex-btn .btn:hover {
     color: var(--main-color);
 }
 
-/* Booking Section */
 .appointment .booking-section {
     background: var(--white);
     border-radius: 24px;
@@ -1655,7 +1669,6 @@ header .profile-detail .flex-btn .btn:hover {
     border-bottom: 3px solid var(--main-color);
 }
 
-/* Day Selector */
 .appointment .day-selector {
     display: flex;
     gap: 1rem;
@@ -1713,7 +1726,6 @@ header .profile-detail .flex-btn .btn:hover {
     font-weight: 700;
 }
 
-/* Time Slots */
 .appointment .time-slots {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -1766,7 +1778,6 @@ header .profile-detail .flex-btn .btn:hover {
     opacity: 0.3;
 }
 
-/* Book Button */
 .appointment .book-btn {
     width: 100%;
     padding: 1.2rem;
@@ -1860,19 +1871,138 @@ header .profile-detail .flex-btn .btn:hover {
         font-size: 0.85rem;
     }
 }
-/* Receipt Modal Styles - Add this to your user.css */
+
+
+
+/* My Appointments Section */
+.myappointment-section {
+    padding-top: 5rem;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-bottom: 3rem;
+}
+
+.myappointment-section .heading {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+}
+
+.myappointment-section .heading::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--main-color), var(--dark));
+    border-radius: 2px;
+}
+
+/* Table Container */
+.myappointment-section table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(95, 111, 255, 0.1);
+}
+
+.myappointment-section thead {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+}
+
+.myappointment-section thead th {
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: none;
+}
+
+.myappointment-section tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(95, 111, 255, 0.1);
+}
+
+.myappointment-section tbody tr:last-child {
+    border-bottom: none;
+}
+
+.myappointment-section tbody tr:hover {
+    background: rgba(95, 111, 255, 0.05);
+    transform: scale(1.01);
+}
+
+.myappointment-section tbody td {
+    padding: 1.2rem 1rem;
+    text-align: center;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    border: none;
+}
+
+.myappointment-section tbody td:first-child {
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.myappointment-section button {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(95, 111, 255, 0.3);
+}
+
+.myappointment-section button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(95, 111, 255, 0.4);
+}
+
+.myappointment-section button:active {
+    transform: translateY(0);
+}
+
+.myappointment-section > p {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--accent-lighter);
+    border: 2px dashed var(--main-color);
+    border-radius: 20px;
+    margin: 2rem 0;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
 
 .modal {
     display: none;
     position: fixed;
-    z-index: 99999 !important; /* Very high to ensure it's on top */
+    z-index: 99999;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
     background-color: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(8px);
     animation: fadeIn 0.3s ease;
 }
 
@@ -1882,20 +2012,21 @@ header .profile-detail .flex-btn .btn:hover {
 }
 
 .modal-content {
-    background-color: #ffffff;
-    margin: 5% auto;
-    padding: 2rem;
-    border-radius: 12px;
+    background: var(--white);
+    margin: 3% auto;
+    padding: 0;
+    border-radius: 20px;
     width: 90%;
     max-width: 600px;
     position: relative;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    animation: slideDown 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+    overflow: hidden;
 }
 
-@keyframes slideDown {
+@keyframes slideUp {
     from {
-        transform: translateY(-50px);
+        transform: translateY(50px);
         opacity: 0;
     }
     to {
@@ -1905,109 +2036,246 @@ header .profile-detail .flex-btn .btn:hover {
 }
 
 .modal-content h2 {
-    color: #333;
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    padding: .5rem;
+    margin: 0;
     text-align: center;
-    border-bottom: 2px solid #0ea5e9;
-    padding-bottom: 0.5rem;
-}
-
-.close {
-    position: absolute;
-    top: 1rem;
-    right: 1.5rem;
     font-size: 2rem;
-    font-weight: bold;
-    color: #666;
-    cursor: pointer;
-    transition: color 0.3s ease;
-    line-height: 1;
-}
-
-.close:hover,
-.close:focus {
-    color: #000;
-    transform: scale(1.1);
+    font-weight: 700;
+    position: relative;
 }
 
 #receiptDetails {
-    text-align: left;
-    margin: 1rem 0;
-    min-height: 200px;
+    padding: 1rem 1rem;
+    background: var(--accent-lighter);
+    margin: 1rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
 #receiptDetails p {
-    margin: 0.8rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(95, 111, 255, 0.2);
     font-size: 1rem;
-    color: #333;
-    line-height: 1.6;
+    gap: .8rem;
+    line-height: 1.5;
+}
+
+#receiptDetails p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    background: rgba(95, 111, 255, 0.05);
+    padding: .5rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
 }
 
 #receiptDetails strong {
-    color: #0ea5e9;
+    color: var(--accent-color);
     font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
 }
 
-#receiptDetails hr {
-    margin: 1.2rem 0;
-    border: none;
-    border-top: 2px solid #e5e7eb;
+#receiptDetails p i {
+    font-size: 1.3rem;
+    color: var(--main-color);
+    flex-shrink: 0;
+}
+
+#receiptDetails p:last-child {
+    font-size: 0.95rem;
+}
+
+#receiptDetails p:last-child strong {
+    color: var(--main-color);
 }
 
 .download-btn {
-    margin-top: 1.5rem;
-    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-    color: white;
-    padding: 0.8rem 2rem;
+    width: 95%;
+    margin: 0 .8rem .8rem .8rem;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    padding: .5rem;
     border: none;
-    border-radius: 8px;
-    cursor: pointer;
+    border-radius: 12px;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 700;
+    cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(14, 165, 233, 0.3);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px rgba(95, 111, 255, 0.3);
 }
 
 .download-btn:hover {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(14, 165, 233, 0.4);
+    box-shadow: 0 15px 35px rgba(95, 111, 255, 0.4);
 }
 
 .download-btn:active {
     transform: translateY(0);
 }
 
-/* Responsive Design */
+@media (max-width: 1024px) {
+    .myappointment-section {
+        padding: 7rem 1.5rem 3rem;
+    }
+    
+    .myappointment-section .heading {
+        font-size: 2.5rem;
+    }
+}
+
 @media (max-width: 768px) {
+    .myappointment-section {
+        padding: 6rem 1rem 2rem;
+    }
+    
+    .myappointment-section .heading {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .myappointment-section {
+        overflow-x: auto;
+    }
+    
+    .myappointment-section table {
+        min-width: 700px;
+    }
+    
+    .myappointment-section thead th {
+        padding: 1rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .myappointment-section tbody td {
+        padding: 1rem 0.8rem;
+        font-size: 0.85rem;
+    }
+    
     .modal-content {
-        margin: 10% auto;
         width: 95%;
+        margin: 5% auto;
+    }
+    
+    #receiptDetails {
         padding: 1.5rem;
+        margin: 1.5rem;
     }
     
     .modal-content h2 {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
+        padding: 1.5rem;
+    }
+    
+    .modal-content h2::before {
+        font-size: 2.5rem;
+    }
+    
+    .download-btn {
+        width: calc(100% - 3rem);
+        margin: 0 1.5rem 1.5rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .myappointment-section .heading {
+        font-size: 1.8rem;
+    }
+    
+    .myappointment-section button {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .modal-content h2 {
+        font-size: 1.3rem;
+        padding: 1.2rem;
+    }
+    
+    .modal-content h2::before {
+        font-size: 2rem;
+    }
+    
+    #receiptDetails {
+        padding: 1.2rem;
+        margin: 1rem;
     }
     
     #receiptDetails p {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
         font-size: 0.9rem;
     }
     
     .download-btn {
-        padding: 0.7rem 1.5rem;
-        font-size: 0.95rem;
+        padding: 1rem;
+        font-size: 1rem;
+        width: calc(100% - 2rem);
+        margin: 0 1rem 1rem 1rem;
+    }
+    
+    .close {
+        width: 35px;
+        height: 35px;
+        top: 1rem;
+        right: 1rem;
     }
 }
 
-#postBookingBtns .book-btn {
-  width: 100%;
-  text-align: center;
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    .modal-content,
+    .modal-content * {
+        visibility: visible;
+    }
+    
+    .modal-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+    }
+    
+    .close,
+    .download-btn {
+        display: none !important;
+    }
+    
+    .modal-content h2 {
+        background: none;
+        color: #000;
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 

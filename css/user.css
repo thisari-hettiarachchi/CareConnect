@@ -919,8 +919,9 @@ header .profile-detail .flex-btn .btn:hover {
     position: relative;
     z-index: 2;
     max-width: 800px;
-    margin: 0 auto;
-    padding: 0 2rem;
+    margin-left: 30rem;
+    padding: 0 1rem;
+    justify-content: flex-end;
 }
 
 .banner h1 {

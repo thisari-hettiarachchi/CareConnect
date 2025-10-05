@@ -48,10 +48,11 @@
         <div class="banner">
             <div class="detail">
                 <h1>About Us</h1>
-                <p>At CareConnect, we are dedicated to connecting you with quality healthcare services.<br>
-                Our platform makes it easy to find trusted doctors, manage appointments,<br>
-                and take control of your health, ensuring you receive care without compromise.<br>
-                Your wellness is our priority every step of the way.</p>
+                <p>
+                    At CareConnect, we connect you with trusted doctors and make managing appointments simple.<br>
+                    Your health and wellness are our top priority every step of the way.
+                </p>
+
                 <span>
                     <?php if($prevPageName): ?>
                         <a href="<?php echo $prevPageUrl; ?>"><?php echo $prevPageName; ?> <i class="bx bx-right-arrow-alt"></i></a>
@@ -115,7 +116,7 @@
         
           <section class="testimonial">
             <h1 class="heading">Testimonial</h1>
-            
+
             <div class="testimonial_container">
                 <div class="slide-row" id="slide">
                     <div class="slide-col">

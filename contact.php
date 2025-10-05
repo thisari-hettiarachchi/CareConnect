@@ -86,10 +86,7 @@
         <div class="banner">
             <div class="detail">
                 <h1>Contact Us</h1>
-                <p>At CareConnect, we are dedicated to connecting you with quality healthcare services.<br>
-                Our platform makes it easy to find trusted doctors, manage appointments,<br>
-                and take control of your health, ensuring you receive care without compromise.<br>
-                Your wellness is our priority every step of the way.</p>
+                <p>At CareConnect, we make it easy to find trusted doctors, book appointments, and manage your health with care and confidence.</p>
                 <span>
                     <?php if($prevPageName): ?>
                         <a href="<?php echo $prevPageUrl; ?>"><?php echo $prevPageName; ?> <i class="bx bx-right-arrow-alt"></i></a>

@@ -1,0 +1,87 @@
+<?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    include 'components/connect.php';
+
+    if (!isset($_SESSION['email'])) {
+        header('Location: login.php');
+        exit;
+    }
+
+    $email = $_SESSION['email'];
+
+    try {
+        $stmt = $conn->prepare("SELECT * FROM patients WHERE email = ? LIMIT 1");
+        $stmt->execute([$email]);
+        $patient = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$patient) {
+            error_log("Patient not found for email: " . $email);
+            echo "<p>Patient profile not found. Please contact support.</p>";
+            exit;
+        }
+    } catch (PDOException $e) {
+        error_log("Database error: " . $e->getMessage());
+        echo "<p>An error occurred while fetching your profile.</p>";
+        exit;
+    }
+
+    $patient_image = (!empty($patient['image']) && file_exists('uploaded_files/' . $patient['image']))
+        ? 'uploaded_files/' . htmlspecialchars($patient['image'])
+        : 'assets/default.png';
+    $patient_name = $patient['name'] ?? 'Unknown User';
+    $patient_email = $patient['email'] ?? $email;
+    $patient_phone = $patient['phone'] ?? 'Not set';
+    $patient_created = $patient['created_at'] ?? date('Y-m-d H:i:s');
+
+    include('components/user_header.php');
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>CareConnect - Patient Profile</title>
+
+        <link rel="stylesheet" href="css/user.css">
+
+        <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+        <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+    </head>
+
+    <body>
+
+        <section class="patient-profile">
+            <h1 class="heading">My Profile</h1>
+            
+            <div class="profile-card">
+                <img src="<?= $patient_image ?>" alt="Patient Image" class="profile-img">
+                <h2><?= htmlspecialchars($patient_name); ?></h2>
+
+                <div class="profile-info-row">
+                    <p><i class='bx bxs-envelope'></i> <?= htmlspecialchars($patient_email); ?></p>
+                    <p><i class='bx bxs-phone'></i> <?= htmlspecialchars($patient_phone); ?></p>
+                </div>
+
+                <div class="profile-info-row">
+                    <p><i class='bx bxs-user-check'></i> Joined: <?= date("F j, Y", strtotime($patient_created)); ?></p>
+                </div>
+
+                <div class="btn-group">
+                    <a href="edit_patient.php" class="btn"><i class='bx bxs-edit'></i> Edit Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+        
+        <script src="js/user.js"></script>
+    </body>
+</html>

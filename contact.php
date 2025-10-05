@@ -45,6 +45,21 @@
         header("Location: " . $_SERVER['PHP_SELF']);
         exit;
     }
+
+    
+    $currentPage = basename($_SERVER['PHP_SELF'], ".php");
+
+    $prevPageUrl = $_SERVER['HTTP_REFERER'] ?? '';
+    $prevPageName = '';
+
+    if ($prevPageUrl) {
+        $prevFile = basename(parse_url($prevPageUrl, PHP_URL_PATH), ".php");
+
+        $prevPageName = ucfirst(str_replace('_', ' ', $prevFile));
+    }
+
+    $currentPageName = ucfirst(str_replace('_', ' ', $currentPage));
+
 ?>
 
 <!DOCTYPE html>

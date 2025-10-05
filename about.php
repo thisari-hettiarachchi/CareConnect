@@ -7,23 +7,18 @@
         $patient_id = '';
     }
 
-    // Get the current page name
-$currentPage = basename($_SERVER['PHP_SELF'], ".php");
+    $currentPage = basename($_SERVER['PHP_SELF'], ".php");
 
-// Get the previous page URL from HTTP referrer
-$prevPageUrl = $_SERVER['HTTP_REFERER'] ?? '';
-$prevPageName = '';
+    $prevPageUrl = $_SERVER['HTTP_REFERER'] ?? '';
+    $prevPageName = '';
 
-if ($prevPageUrl) {
-    // Extract just the filename without extension
-    $prevFile = basename(parse_url($prevPageUrl, PHP_URL_PATH), ".php");
+    if ($prevPageUrl) {
+        $prevFile = basename(parse_url($prevPageUrl, PHP_URL_PATH), ".php");
 
-    // Convert to human-readable name
-    $prevPageName = ucfirst(str_replace('_', ' ', $prevFile));
-}
+        $prevPageName = ucfirst(str_replace('_', ' ', $prevFile));
+    }
 
-// Convert current page to human-readable name
-$currentPageName = ucfirst(str_replace('_', ' ', $currentPage));
+    $currentPageName = ucfirst(str_replace('_', ' ', $currentPage));
 
 ?>
 
@@ -118,7 +113,60 @@ $currentPageName = ucfirst(str_replace('_', ' ', $currentPage));
 
         <?php include('components/marquee.php'); ?>
         
-        <?php include('testimonial.php'); ?>
+          <section class="testimonial">
+            <h1 class="heading">Testimonial</h1>
+            
+            <div class="testimonial_container">
+                <div class="slide-row" id="slide">
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>If you are looking for comfort and style, I highly recommend StepUp shoes! You won't regret it!</p>
+                            <h2>Olivia</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="./assets/testimonial1.jpg" alt="Testimonial">
+                        </div>
+                    </div>
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>I've been recommending StepUp to all my friends. The fit is perfect, and they're great for both everyday wear and active lifestyles.</p>
+                            <h2>Deniel</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="./assets/testimonial2.jpg" alt="Testimonial">
+                        </div>
+                    </div>
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>If you are looking for comfort and style, I highly recommend StepUp shoes! You won't regret it!</p>
+                            <h2>Sophia</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="./assets/testimonial3.jpg" alt="Testimonial">
+                        </div>
+                    </div>
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>I've been recommending StepUp to all my friends. The fit is perfect, and they're great for both everyday wear and active lifestyles.</p>
+                            <h2>Alexa</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="./assets/testimonial4.jpg" alt="Testimonial">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="indicator">
+                <span class="btn1 active"></span>
+                <span class="btn1"></span>
+                <span class="btn1"></span>
+                <span class="btn1"></span>
+            </div>
+        </section>
         
         <script src="js/user.js"></script>
         

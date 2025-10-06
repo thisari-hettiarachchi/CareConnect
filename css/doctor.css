@@ -1041,7 +1041,6 @@ header .right {
     transform: translateY(-2px);
 }
 
-
 .profile-info-row select option {
     color: var(--accent-color);
     background: rgba(255, 255, 255, 0.9);

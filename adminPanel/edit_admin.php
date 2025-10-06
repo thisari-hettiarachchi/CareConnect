@@ -2,12 +2,11 @@
     include '../components/connect.php';
 
     if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+        ini_set('session.cookie_lifetime', 86400); 
+        ini_set('session.gc_maxlifetime', 86400);  
+        session_set_cookie_params(86400);
+        session_start(); 
     }
-
-    ini_set('session.cookie_lifetime', 86400); 
-    ini_set('session.gc_maxlifetime', 86400); 
-    session_set_cookie_params(86400);
 
     if (!isset($_SESSION['email'])) {
         header('Location: login.php');
@@ -144,13 +143,13 @@
 
                 <form method="POST" enctype="multipart/form-data">
                     <div class="current-image">
-                        <img src="<?= $patient_image ?>" alt="Current Profile Picture" id="preview-image">
+                        <img src="<?= $admin_image ?>" alt="Current Profile Picture" id="preview-image">
                         <span>Current Profile Picture</span>
                     </div>
 
                     <div class="form-group">
                         <label for="name"><i class='bx bxs-user'></i>Full Name *</label>
-                        <input type="text" id="name" name="name" value="<?= htmlspecialchars($name) ?>" required>
+                        <input type="text" id="username" name="username" value="<?= htmlspecialchars($admin['username']) ?>" required>
                     </div>
 
                     <div class="form-group">
@@ -189,12 +188,8 @@
                     </div>
 
                     <div class="form-actions">
-                        <button type="submit" class="btn">
-                            <i class='bx bxs-save'></i> Save Changes
-                        </button>
-                        <a href="profile.php" class="btn btn-cancel">
-                            <i class='bx bxs-x-circle'></i> Cancel
-                        </a>
+                        <button type="submit" class="btn"><i class='bx bxs-save'></i> Save Changes</button>
+                        <a href="profile.php" class="btn-cancel"><i class='bx bxs-arrow-back'></i> Cancel</a>
                     </div>
                 </form>
             </div>

@@ -1,0 +1,202 @@
+<?php
+    include '../components/connect.php';
+
+    if (session_status() === PHP_SESSION_NONE) session_start();
+
+    if (!isset($_SESSION['email'])) {
+        header('Location: login.php');
+        exit;
+    }
+
+    $email = $_SESSION['email'];
+
+    $stmt = $conn->prepare("SELECT * FROM admins WHERE email = ? LIMIT 1");
+    $stmt->execute([$email]);
+    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$admin) {
+        echo "<p>Admin profile not found.</p>";
+        exit;
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $username = trim($_POST['username']);
+        $new_email = trim($_POST['email']);
+        $current_password = $_POST['current_password'];
+        $new_password = $_POST['new_password'];
+        $confirm_password = $_POST['confirm_password'];
+
+        $errors = [];
+
+        if (empty($username)) {
+            $errors[] = "Username is required.";
+        }
+
+        if (empty($new_email) || !filter_var($new_email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "Valid email is required.";
+        }
+
+        if ($new_email !== $admin['email']) {
+            $check_email = $conn->prepare("SELECT id FROM admins WHERE email = ? AND id != ?");
+            $check_email->execute([$new_email, $admin['id']]);
+            if ($check_email->fetch()) {
+                $errors[] = "Email already exists.";
+            }
+        }
+
+        if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {
+            if (!password_verify($current_password, $admin['password'])) {
+                $errors[] = "Current password is incorrect.";
+            }
+
+            if (strlen($new_password) < 6) {
+                $errors[] = "New password must be at least 6 characters.";
+            }
+
+            if ($new_password !== $confirm_password) {
+                $errors[] = "New passwords do not match.";
+            }
+        }
+
+        if (empty($errors)) {
+            try {
+                if (!empty($new_password)) {
+                    $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+                    $update_stmt = $conn->prepare("
+                        UPDATE admins 
+                        SET username = ?, email = ?, password = ? 
+                        WHERE id = ?
+                    ");
+                    $update_stmt->execute([$username, $new_email, $hashed_password, $admin['id']]);
+                } else {
+                    $update_stmt = $conn->prepare("
+                        UPDATE admins 
+                        SET username = ?, email = ? 
+                        WHERE id = ?
+                    ");
+                    $update_stmt->execute([$username, $new_email, $admin['id']]);
+                }
+
+                if ($new_email !== $admin['email']) {
+                    $_SESSION['email'] = $new_email;
+                }
+
+                $_SESSION['success_msg'] = "Profile updated successfully!";
+                header('Location: admin_profile.php');
+                exit;
+
+            } catch (PDOException $e) {
+                $errors[] = "Database error: " . $e->getMessage();
+            }
+        }
+
+        if (!empty($errors)) {
+            $_SESSION['error_msg'] = implode('<br>', $errors);
+        }
+    }
+
+    $admin_image = (!empty($admin['image']) && file_exists('../uploaded_files/' . $admin['image']))
+        ? '../uploaded_files/' . htmlspecialchars($admin['image'])
+        : '../assets/default.png';
+
+        
+    include('../components/admin_header.php');
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>CareConnect - Edit Profile</title>
+
+        <link rel="stylesheet" href="../css/admin.css">
+
+        <link rel="shortcut icon" href="../assets/Fav.png" type="image/png">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+        
+        <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+        
+    </head>
+
+    <body>
+        <section class="edit-profile">
+            <h1 class="heading">Edit My Profile</h1>
+            
+            <div class="edit-form-card">
+                <?php if (!empty($errors)): ?>
+                    <div class="error-messages">
+                        <ul>
+                            <?php foreach ($errors as $error): ?>
+                                <li><i class='bx bxs-error-circle'></i> <?= htmlspecialchars($error) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="current-image">
+                        <img src="<?= $patient_image ?>" alt="Current Profile Picture" id="preview-image">
+                        <span>Current Profile Picture</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name"><i class='bx bxs-user'></i>Full Name *</label>
+                        <input type="text" id="name" name="name" value="<?= htmlspecialchars($name) ?>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class='bx bxs-envelope'></i>Email (Cannot be changed)</label>
+                        <input type="email" id="email" value="<?= htmlspecialchars($email) ?>" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image"><i class='bx bxs-image'></i>Profile Picture</label>
+                        <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(event)">
+                        <small>
+                            Accepted formats: JPG, PNG, GIF (Max 5MB)
+                        </small>
+                    </div>
+
+                    <div class="password-section">
+                        <h3><i class='bx bxs-lock'></i> Change Password</h3>
+                        <p>
+                            Leave blank if you don't want to change your password
+                        </p>
+
+                        <div class="form-group">
+                            <label for="current_password"><i class='bx bxs-key'></i>Current Password</label>
+                            <input type="password" id="current_password" name="current_password" placeholder="Enter current password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new_password"><i class='bx bxs-lock-open'></i>New Password</label>
+                            <input type="password" id="new_password" name="new_password" placeholder="Enter new password (min 6 characters)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm_password"><i class='bx bxs-lock-alt'></i>Confirm New Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm new password">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn">
+                            <i class='bx bxs-save'></i> Save Changes
+                        </button>
+                        <a href="profile.php" class="btn btn-cancel">
+                            <i class='bx bxs-x-circle'></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+        
+        <script src="../js/admin.js"></script>
+
+    </body>
+</html>

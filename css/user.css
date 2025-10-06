@@ -2545,217 +2545,174 @@ header .profile-detail .flex-btn .btn:hover {
 
 
 
-.patient-profile{
+.edit-profile {
     margin-top: 5rem;
+    padding: 2rem;
 }
 
-.profile-card {
+.edit-profile .edit-form-card {
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: var(--backdrop-blur);
     border-radius: 25px;
-    padding: 3rem 3rem;
+    padding: 3rem;
     box-shadow: var(--shadow);
     border: 1px solid rgba(63, 60, 104, 0.5);
-    text-align: center;
-    transition: all 0.4s ease;
-    position: relative;
-    overflow: hidden;
-    width: 800px;
+    max-width: 800px;
     margin: 0 auto;
+    transition: all 0.4s ease;
 }
 
-.profile-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, var(--main-color), var(--dark));
-    transition: left 0.6s ease;
-}
-
-.profile-card:hover {
-    transform: translateY(-10px);
+.edit-profile .edit-form-card:hover {
+    transform: translateY(-5px);
     box-shadow: var(--shadow-hover);
 }
 
-.profile-card:hover::before {
-    left: 0;
+.edit-profile .current-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
 }
 
-.profile-img {
+.edit-profile .current-image img {
     width: 150px;
     height: 150px;
     border-radius: 50%;
     object-fit: cover;
     border: 5px solid var(--dark);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 1rem;
+}
+
+.edit-profile .form-group {
     margin-bottom: 2rem;
-    transition: all 0.4s ease;
-    position: relative;
 }
 
-.profile-img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 15px 40px rgba(95, 111, 255, 0.3);
-    border-color: var(--main-color);
-}
-
-.profile-card h2 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--accent-color);
-    margin-bottom: 2rem;
-    text-transform: capitalize;
-}
-
-.profile-info-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-}
-
-.profile-info-row p {
-    flex: 1 1 calc(50% - 0.75rem);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(95, 111, 255, 0.05);
-    border-radius: 12px;
-    padding: 1rem 1.2rem;
-    font-size: 1rem;
-    line-height: 1.4;
-    border-left: 4px solid var(--main-color);
-    transition: all 0.3s ease;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.profile-info-row p i {
-    font-size: 1.2rem;
-    color: var(--main-color);
-}
-
-.profile-info-row p:hover {
-    background: rgba(95, 111, 255, 0.1);
-    transform: translateY(-2px);
-}
-.btn-group {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 2rem;
-}
-
-.btn-group a{
-    text-decoration: none;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem 2rem;
-    background: linear-gradient(135deg, var(--main-color), var(--dark));
-    color: var(--white);
-    border: none;
-    border-radius: 50px;
+.edit-profile .form-group label {
+    display: block;
     font-size: 1rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
-    position: relative;
-    overflow: hidden;
-    min-width: 140px;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
 }
 
-.btn i {
-    margin-right: 0.5rem;
+        .form-group label i {
+            margin-right: 0.5rem;
+            color: var(--main-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(95, 111, 255, 0.05);
+            border: 2px solid rgba(95, 111, 255, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--main-color);
+            background: rgba(95, 111, 255, 0.1);
+        }
+
+        .form-group input[type="file"] {
+            padding: 0.8rem;
+            cursor: pointer;
+        }
+
+        .password-section {
+            background: rgba(95, 111, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--main-color);
+        }
+
+        .password-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .error-messages {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--error);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .error-messages ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .error-messages li {
+            color: var(--error);
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .error-messages li i {
+            font-size: 1.2rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #6B7280, #4B5563);
+            box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+        }
+
+        .btn-cancel:hover {
+            box-shadow: 0 12px 35px rgba(107, 114, 128, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .edit-form-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+.edit-profile .current-image span{
+    color: var(--text-color); 
+    opacity: 0.7;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(95, 111, 255, 0.4);
+.edit-profile form small{
+    color: var(--text-color); 
+    opacity: 0.7; 
+    display: block; 
+    margin-top: 0.5rem;
 }
 
-.btn:active {
-    transform: translateY(-1px);
+.edit-profile .password-section{
+    color: var(--text-color); 
+    opacity: 0.8; 
+    margin-bottom: 1.5rem;
 }
-
-.btn.logout {
-    background: linear-gradient(135deg, var(--error), #DC2626);
-    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
-}
-
-.btn.logout:hover {
-    box-shadow: 0 12px 35px rgba(239, 68, 68, 0.4);
-}
-
-@keyframes profileLoad {
-    0% {
-        opacity: 0;
-        transform: scale(0.8) rotate(-10deg);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-    }
-}
-
-.profile-img {
-    animation: profileLoad 0.8s ease-out;
-}
-
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.profile-info-row p {
-    opacity: 0;
-    animation: slideInLeft 0.6s ease forwards;
-}
-
-.profile-info-row p:nth-child(1) { animation-delay: 0.1s; }
-.profile-info-row p:nth-child(2) { animation-delay: 0.2s; }
-
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.btn-group {
-    opacity: 0;
-    animation: slideInUp 0.6s ease forwards 0.8s;
-}
-
-
-
-
-
-
-
 
 
 

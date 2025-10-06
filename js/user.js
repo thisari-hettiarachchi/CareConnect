@@ -101,3 +101,15 @@ function selectTime(el, time) {
     if (appointmentTime) appointmentTime.value = time;
     if (bookBtn) bookBtn.disabled = false;
 }
+
+
+function previewImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('preview-image').src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+}

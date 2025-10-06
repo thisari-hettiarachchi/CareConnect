@@ -821,6 +821,7 @@ header .right {
     background: rgba(95, 111, 255, 0.1);
     transform: translateY(-2px);
 }
+
 .btn-group {
     display: flex;
     gap: 1rem;

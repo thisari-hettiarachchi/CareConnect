@@ -88,7 +88,7 @@
                                     <td><?= $patient_email ?></td>
                                     <td><?= $app_datetime ?></td>
                                     <td>
-                                        <a href="../components/delete_appointment.php?id=<?= $app['appointment_id']; ?>" 
+                                        <a href="../components/delete.php?type=appointment&id=<?= $appointment['appointment_id']; ?>" 
                                             class="btn btn-cancel" 
                                             onclick="return confirm('Are you sure you want to delete this appointment?');">
                                             <i class='bx bxs-trash'></i> Delete

@@ -26,7 +26,7 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = trim($_POST['username']);
-        $new_email = trim($_POST['email']);
+        $new_email = $admin['email'];
         $current_password = $_POST['current_password'];
         $new_password = $_POST['new_password'];
         $confirm_password = $_POST['confirm_password'];
@@ -42,8 +42,8 @@
         }
 
         if ($new_email !== $admin['email']) {
-            $check_email = $conn->prepare("SELECT id FROM admins WHERE email = ? AND id != ?");
-            $check_email->execute([$new_email, $admin['id']]);
+            $check_email = $conn->prepare("SELECT admin_id FROM admins WHERE email = ? AND admin_id != ?");
+            $check_email->execute([$new_email, $admin['admin_id']]);
             if ($check_email->fetch()) {
                 $errors[] = "Email already exists.";
             }
@@ -70,16 +70,17 @@
                     $update_stmt = $conn->prepare("
                         UPDATE admins 
                         SET username = ?, email = ?, password = ? 
-                        WHERE id = ?
+                        WHERE admin_id = ?
                     ");
-                    $update_stmt->execute([$username, $new_email, $hashed_password, $admin['id']]);
+                    $update_stmt->execute([$username, $new_email, $hashed_password, $admin['admin_id']]);
                 } else {
                     $update_stmt = $conn->prepare("
                         UPDATE admins 
                         SET username = ?, email = ? 
-                        WHERE id = ?
+                        WHERE admin_id = ?
                     ");
-                    $update_stmt->execute([$username, $new_email, $admin['id']]);
+                    $update_stmt->execute([$username, $new_email, $hashed_password, $admin['admin_id']]);
+
                 }
 
                 if ($new_email !== $admin['email']) {
@@ -87,7 +88,7 @@
                 }
 
                 $_SESSION['success_msg'] = "Profile updated successfully!";
-                header('Location: admin_profile.php');
+                header('Location: profile.php');
                 exit;
 
             } catch (PDOException $e) {
@@ -198,6 +199,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
         
         <script src="../js/admin.js"></script>
-
+        
+        <?php include('../components/alert.php'); ?>
     </body>
 </html>

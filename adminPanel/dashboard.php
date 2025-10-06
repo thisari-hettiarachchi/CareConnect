@@ -1,13 +1,12 @@
 <?php
     include '../components/connect.php';
-    
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
 
-    ini_set('session.cookie_lifetime', 86400); 
-    ini_set('session.gc_maxlifetime', 86400); 
-    session_set_cookie_params(86400);
+    if (session_status() === PHP_SESSION_NONE) {
+        ini_set('session.cookie_lifetime', 86400); 
+        ini_set('session.gc_maxlifetime', 86400);  
+        session_set_cookie_params(86400);
+        session_start(); 
+    }
 
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
@@ -31,6 +30,7 @@
         $admin_name = null;
     }
 ?>
+
 
 <!DOCTYPE html>
 <html>

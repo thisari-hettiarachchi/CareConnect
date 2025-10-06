@@ -2,12 +2,11 @@
     include '../components/connect.php';
     
     if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+        ini_set('session.cookie_lifetime', 86400); 
+        ini_set('session.gc_maxlifetime', 86400);  
+        session_set_cookie_params(86400);
+        session_start(); 
     }
-
-    ini_set('session.cookie_lifetime', 86400); 
-    ini_set('session.gc_maxlifetime', 86400); 
-    session_set_cookie_params(86400);
 
     if (!isset($_SESSION['email'])) {
         header('Location: login.php');
@@ -87,8 +86,14 @@
                                     <td><?= $doctor_specialty ?></td>
                                     <td><?= $patient_name ?></td>
                                     <td><?= $patient_email ?></td>
-                                    <td><?= $patient_phone ?></td>
                                     <td><?= $app_datetime ?></td>
+                                    <td>
+                                        <a href="../components/delete_appointment.php?id=<?= $app['appointment_id']; ?>" 
+                                            class="btn btn-cancel" 
+                                            onclick="return confirm('Are you sure you want to delete this appointment?');">
+                                            <i class='bx bxs-trash'></i> Delete
+                                        </a>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>

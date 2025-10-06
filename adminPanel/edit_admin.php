@@ -26,7 +26,6 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = trim($_POST['username']);
-        $new_email = $admin['email'];
         $current_password = $_POST['current_password'];
         $new_password = $_POST['new_password'];
         $confirm_password = $_POST['confirm_password'];
@@ -37,29 +36,37 @@
             $errors[] = "Username is required.";
         }
 
-        if (empty($new_email) || !filter_var($new_email, FILTER_VALIDATE_EMAIL)) {
-            $errors[] = "Valid email is required.";
-        }
-
-        if ($new_email !== $admin['email']) {
-            $check_email = $conn->prepare("SELECT admin_id FROM admins WHERE email = ? AND admin_id != ?");
-            $check_email->execute([$new_email, $admin['admin_id']]);
-            if ($check_email->fetch()) {
-                $errors[] = "Email already exists.";
-            }
-        }
-
         if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {
             if (!password_verify($current_password, $admin['password'])) {
                 $errors[] = "Current password is incorrect.";
             }
-
             if (strlen($new_password) < 6) {
                 $errors[] = "New password must be at least 6 characters.";
             }
-
             if ($new_password !== $confirm_password) {
                 $errors[] = "New passwords do not match.";
+            }
+        }
+
+        $image_name = $admin['image']; 
+        if (!empty($_FILES['image']['name'])) {
+            $image_tmp = $_FILES['image']['tmp_name'];
+            $image_size = $_FILES['image']['size'];
+            $image_ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
+            $allowed_ext = ['jpg', 'jpeg', 'png', 'gif'];
+
+            if (!in_array($image_ext, $allowed_ext)) {
+                $errors[] = "Invalid image format. Only JPG, PNG, GIF allowed.";
+            } elseif ($image_size > 5 * 1024 * 1024) {
+                $errors[] = "Image size must be less than 5MB.";
+            } else {
+                $image_name = uniqid() . "." . $image_ext;
+                $image_path = "../uploaded_files/" . $image_name;
+                move_uploaded_file($image_tmp, $image_path);
+
+                if (!empty($admin['image']) && file_exists("../uploaded_files/" . $admin['image'])) {
+                    unlink("../uploaded_files/" . $admin['image']);
+                }
             }
         }
 
@@ -69,22 +76,17 @@
                     $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
                     $update_stmt = $conn->prepare("
                         UPDATE admins 
-                        SET username = ?, email = ?, password = ? 
+                        SET username = ?, password = ?, image = ? 
                         WHERE admin_id = ?
                     ");
-                    $update_stmt->execute([$username, $new_email, $hashed_password, $admin['admin_id']]);
+                    $update_stmt->execute([$username, $hashed_password, $image_name, $admin['admin_id']]);
                 } else {
                     $update_stmt = $conn->prepare("
                         UPDATE admins 
-                        SET username = ?, email = ? 
+                        SET username = ?, image = ? 
                         WHERE admin_id = ?
                     ");
-                    $update_stmt->execute([$username, $new_email, $hashed_password, $admin['admin_id']]);
-
-                }
-
-                if ($new_email !== $admin['email']) {
-                    $_SESSION['email'] = $new_email;
+                    $update_stmt->execute([$username, $image_name, $admin['admin_id']]);
                 }
 
                 $_SESSION['success_msg'] = "Profile updated successfully!";
@@ -105,7 +107,6 @@
         ? '../uploaded_files/' . htmlspecialchars($admin['image'])
         : '../assets/default.png';
 
-        
     include('../components/admin_header.php');
 ?>
 

@@ -1,36 +1,36 @@
 <?php
-include '../components/connect.php';
+    include '../components/connect.php';
 
-session_start();
+    session_start();
 
-function unique_id() {
-    return bin2hex(random_bytes(8)); 
-}
-
-if ($_SERVER['REQUEST_METHOD'] == "POST") {
-    $doctor_id = unique_id();
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $pass = $_POST['pass'] ?? '';
-    $cpass = $_POST['cpass'] ?? '';
-
-    $stmt = $conn->prepare("SELECT * FROM doctors WHERE email = ?");
-    $stmt->execute([$email]);
-    $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if ($existing_user) {
-        $warning_msg[] = "Email is already registered.";
-    } elseif ($pass !== $cpass) {
-        $warning_msg[] = "Passwords do not match.";
-    } else {
-        $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
-
-        $stmt = $conn->prepare("INSERT INTO doctors (doctor_id, name, email, password) VALUES ( ?, ?, ?, ?)");
-        $stmt->execute([$doctor_id, $name, $email, $hashed_pass]);
-        $success_msg[] = "Successfully registered! Please login.";
-        header("Location: login.php");
+    function unique_id() {
+        return bin2hex(random_bytes(8)); 
     }
-}
+
+    if ($_SERVER['REQUEST_METHOD'] == "POST") {
+        $doctor_id = unique_id();
+        $name = trim($_POST['name'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $pass = $_POST['pass'] ?? '';
+        $cpass = $_POST['cpass'] ?? '';
+
+        $stmt = $conn->prepare("SELECT * FROM doctors WHERE email = ?");
+        $stmt->execute([$email]);
+        $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($existing_user) {
+            $warning_msg[] = "Email is already registered.";
+        } elseif ($pass !== $cpass) {
+            $warning_msg[] = "Passwords do not match.";
+        } else {
+            $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
+
+            $stmt = $conn->prepare("INSERT INTO doctors (doctor_id, name, email, password) VALUES ( ?, ?, ?, ?)");
+            $stmt->execute([$doctor_id, $name, $email, $hashed_pass]);
+            $success_msg[] = "Successfully registered! Please login.";
+            header("Location: login.php");
+        }
+    }
 ?>
 
 

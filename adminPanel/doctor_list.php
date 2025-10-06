@@ -2,12 +2,11 @@
     include '../components/connect.php';
     
     if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+        ini_set('session.cookie_lifetime', 86400); 
+        ini_set('session.gc_maxlifetime', 86400);  
+        session_set_cookie_params(86400);
+        session_start(); 
     }
-
-    ini_set('session.cookie_lifetime', 86400); 
-    ini_set('session.gc_maxlifetime', 86400); 
-    session_set_cookie_params(86400);
 
     if (!isset($_SESSION['email'])) {
         header('Location: login.php');
@@ -67,9 +66,11 @@
                                     <td><?= isset($doc['fee']) ? 'Rs. ' . number_format($doc['fee']) : 'Not set'; ?></td>
                                     <td><?= date("F j, Y", strtotime($doc['created_at'])); ?></td>
                                     <td>
-                                        <a href="edit_doctor.php?id=<?= $doc['doctor_id']; ?>" class="btn"><i class='bx bxs-edit'></i> Edit</a>
-
-                                        <a href="delete_doctor.php?id=<?= $doc['doctor_id']; ?>" class="btn btn-cancel" onclick="return confirm('Are you sure you want to delete this doctor?');"><i class='bx bxs-trash'></i> Delete</a>
+                                       <a href="delete.php?type=doctor&id=<?= $doc['doctor_id']; ?>" 
+                                            class="btn btn-cancel" 
+                                            onclick="return confirm('Are you sure you want to delete this doctor?');">
+                                            <i class='bx bxs-trash'></i> Delete
+                                        </a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

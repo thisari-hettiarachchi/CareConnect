@@ -66,7 +66,6 @@
                                     <th>Phone</th>
                                     <th>Date & Time</th>
                                     <th>Status</th>
-                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -85,10 +84,6 @@
                                     <td><?= $patient_phone ?></td>
                                     <td><?= $app_datetime ?></td>
                                     <td><?= $status ?></td>
-                                    <td>
-                                        <a href="update_status.php?id=<?= $app['id'] ?>&status=Completed" class="btn">Complete</a>
-                                        <a href="update_status.php?id=<?= $app['id'] ?>&status=Pending" class="btn btn-cancel">Pending</a>
-                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>

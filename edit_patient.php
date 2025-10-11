@@ -200,12 +200,8 @@
                     </div>
 
                     <div class="form-actions">
-                        <button type="submit" class="btn">
-                            <i class='bx bxs-save'></i> Save Changes
-                        </button>
-                        <a href="profile.php" class="btn btn-cancel">
-                            <i class='bx bxs-x-circle'></i> Cancel
-                        </a>
+                        <button type="submit" class="btn-save"><i class='bx bxs-save'></i> Save Changes</button>
+                        <a href="profile.php" class="btn-cancel"><i class='bx bxs-arrow-back'></i> Cancel</a>
                     </div>
                 </form>
             </div>

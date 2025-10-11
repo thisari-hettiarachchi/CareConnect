@@ -36,10 +36,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>CareConnect - Book Appointment</title>
+        <title>CareConnect - My Appointment</title>
 
         <link rel="stylesheet" type="text/css" href="css/user.css">
-        <link rel="stylesheet" type="text/css" href="css/appointment.css">
 
         <link rel="shortcut icon" href="assets/Fav.png" type="image/svg+xml">
 

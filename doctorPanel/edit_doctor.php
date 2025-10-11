@@ -92,7 +92,7 @@
     <body>
         <?php include '../components/doctor_header.php'; ?>
 
-        <section class="doctor-profile">
+        <section class="edit-doctor-profile">
             <h1 class="heading">Edit Profile</h1>
 
             <div class="profile-card">
@@ -151,9 +151,9 @@
                         </p>
                     </div>
 
-                    <div class="btn-group">
-                        <button type="submit" class="btn"><i class='bx bxs-save'></i> Save Changes</button>
-                        <a href="profile.php" class="btn cancel"><i class='bx bxs-arrow-back'></i> Cancel</a>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save"><i class='bx bxs-save'></i> Save Changes</button>
+                        <a href="profile.php" class="btn-cancel"><i class='bx bxs-arrow-back'></i> Cancel</a>
                     </div>
                 </form>
             </div>

@@ -1288,7 +1288,7 @@ header .profile-detail .flex-btn .btn:hover {
     padding: 3rem;
     box-shadow: var(--shadow);
     border: 1px solid rgba(63, 60, 104, 0.5);
-    max-width: 1000px;
+    max-width: 1500px;
     margin: 0 auto;
     transition: all 0.4s ease;
 }
@@ -1378,24 +1378,51 @@ header .profile-detail .flex-btn .btn:hover {
     margin-top: 2.5rem;
 }
 
-.edit-profile .btn-cancel {
-    background: rgba(79, 68, 239, 0.1); 
-    color: var(--dark); 
-    border: 1px solid var(--dark);
-    box-shadow: 0 5px 15px rgba(65, 38, 220, 0.2);
+.edit-profile .form-actions a{
+    text-decoration: none;
+}
+
+.edit-profile .form-actions .btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
     transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 140px;
 }
 
-.edit-profile .btn.cancel:hover {
-    background: rgba(50, 38, 220, 0.15);
-    box-shadow: 0 8px 25px rgba(38, 71, 220, 0.3);
-    transform: translateY(-2px);
+.edit-profile .form-actions .btn-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    background: red;
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 140px;
 }
-
-.edit-profile .btn.cancel:active {
-    transform: translateY(-1px);
-}
-
 
 @media (max-width: 768px) {
     .edit-form-card {

@@ -67,6 +67,9 @@
 
                 <div class="profile-info-row">
                     <p><i class='bx bxs-envelope'></i> <?= htmlspecialchars($patient_email); ?></p>
+                </div>
+
+                <div class="profile-info-row">
                     <p><i class='bx bxs-phone'></i> <?= htmlspecialchars($patient_phone); ?></p>
                 </div>
 
@@ -76,14 +79,16 @@
 
                 <div class="btn-group">
                     <a href="edit_patient.php" class="btn"><i class='bx bxs-edit'></i> Edit Profile</a>
+                    <a href="my_appointments.php" class="btn"><i class='bx bxs-calendar'></i> My Appointments</a>
                 </div>
             </div>
         </section>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-        
+
         <?php include('components/alert.php'); ?>
 
         <script src="js/user.js"></script>
+
     </body>
 </html>

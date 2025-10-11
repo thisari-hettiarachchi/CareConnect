@@ -998,7 +998,6 @@ header .profile-detail .flex-btn .btn:hover {
     align-items: stretch;
     gap: 0;
     margin-top: 3rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(235, 211, 248, 0.15));
     backdrop-filter: blur(15px);
     border-radius: 25px;
     overflow: hidden;
@@ -1024,7 +1023,6 @@ header .profile-detail .flex-btn .btn:hover {
     transform: translateY(-8px);
     box-shadow: 0 30px 80px rgba(95, 111, 255, 0.15);
     border-color: rgba(95, 111, 255, 0.12);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(235, 211, 248, 0.2));
 }
 
 .story .story-image {
@@ -2426,7 +2424,6 @@ header .profile-detail .flex-btn .btn:hover {
 }
 
 .contact .contact-us {
-    background: var(--white);
     border-radius: 20px;
     padding: 2.5rem;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
@@ -2487,7 +2484,6 @@ header .profile-detail .flex-btn .btn:hover {
 }
 
 .contact .contact-message {
-    background: var(--white);
     border-radius: 20px;
     padding: 2.5rem;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);

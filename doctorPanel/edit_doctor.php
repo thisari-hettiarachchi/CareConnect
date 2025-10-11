@@ -1,6 +1,12 @@
 <?php
     include '../components/connect.php';
-    if (session_status() === PHP_SESSION_NONE) session_start();
+
+    if (session_status() === PHP_SESSION_NONE) {
+        ini_set('session.cookie_lifetime', 86400);
+        ini_set('session.gc_maxlifetime', 86400);
+        session_set_cookie_params(86400);
+        session_start();
+    }
 
     if (!isset($_SESSION['email'])) {
         header('Location: login.php');
@@ -10,9 +16,9 @@
     $email = $_SESSION['email'];
 
     $stmt = $conn->prepare("
-        SELECT d.*, s.name AS specialty_name 
-        FROM doctors d 
-        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id 
+        SELECT d.*, s.name AS specialty_name
+        FROM doctors d
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
         WHERE d.email = ? LIMIT 1
     ");
     $stmt->execute([$email]);
@@ -23,28 +29,32 @@
         exit;
     }
 
-    $doctor_name       = $doctor['name'];
-    $doctor_specialty  = $doctor['specialty_name'];
+    $doctor_name        = $doctor['name'];
+    $doctor_specialty   = $doctor['specialty_name'];
     $doctor_specialty_id = $doctor['specialty_id'];
     $doctor_availability = $doctor['availability'];
-    $doctor_fee        = $doctor['fee'];
-    $doctor_image      = $doctor['image'];
+    $doctor_fee         = $doctor['fee'];
+    $doctor_image       = $doctor['image'];
+    $doctor_about       = $doctor['about'];
 
     $message = '';
-
     $specialties = $conn->query("SELECT specialty_id, name FROM specialties ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $name        = trim($_POST['name']);
+        $name         = trim($_POST['name']);
         $specialty_id = $_POST['specialty_id'] ?? null;
         $availability = isset($_POST['availability']) ? implode(',', $_POST['availability']) : '';
-        $fee         = trim($_POST['fee']);
-        $about       = trim($_POST['about']); 
+        $fee          = trim($_POST['fee']);
+        $about        = trim($_POST['about']);
+
+        $current_password = $_POST['current_password'] ?? '';
+        $new_password     = $_POST['new_password'] ?? '';
+        $confirm_password = $_POST['confirm_password'] ?? '';
 
         if (isset($_FILES['image']) && $_FILES['image']['name'] != '') {
             $img_name = $_FILES['image']['name'];
-            $img_tmp = $_FILES['image']['tmp_name'];
-            $img_ext = pathinfo($img_name, PATHINFO_EXTENSION);
+            $img_tmp  = $_FILES['image']['tmp_name'];
+            $img_ext  = pathinfo($img_name, PATHINFO_EXTENSION);
             $allowed_ext = ['jpg','jpeg','png','webp'];
 
             if (in_array(strtolower($img_ext), $allowed_ext)) {
@@ -52,27 +62,50 @@
                 move_uploaded_file($img_tmp, '../uploaded_files/' . $new_img_name);
                 $doctor_image = $new_img_name;
             } else {
-                $message = "Invalid image format. Only JPG, PNG, JPEG, and WEBP allowed.";
+                $errors[] = "Invalid image format. Only JPG, JPEG, PNG, and WEBP allowed.";
             }
         }
 
-        if ($message == '') {
-            $update = $conn->prepare("UPDATE doctors 
+        if (empty($errors)) {
+            $update = $conn->prepare("
+                UPDATE doctors 
                 SET name=?, specialty_id=?, availability=?, fee=?, image=?, about=? 
-                WHERE email=?");
+                WHERE email=?
+            ");
             $update->execute([$name, $specialty_id, $availability, $fee, $doctor_image, $about, $email]);
-
             $message = "Profile updated successfully!";
+        }
+
+        if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {
+            if (!password_verify($current_password, $doctor['password'])) {
+                $errors[] = "Current password is incorrect.";
+            }
+            if (strlen($new_password) < 6) {
+                $errors[] = "New password must be at least 6 characters.";
+            }
+            if ($new_password !== $confirm_password) {
+                $errors[] = "New passwords do not match.";
+            }
+
+            if (empty($errors)) {
+                $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+                $update_pass = $conn->prepare("UPDATE doctors SET password=? WHERE email=?");
+                $update_pass->execute([$hashed_password, $email]);
+                $message .= " Password updated successfully!";
+            }
+        }
+
+        if (empty($errors)) {
             header("Location: profile.php");
             exit();
         }
     }
 
-
     $doctor_image_path = (!empty($doctor_image) && file_exists('../uploaded_files/' . $doctor_image))
         ? '../uploaded_files/' . htmlspecialchars($doctor_image)
         : '../assets/default_doctor.png';
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -149,6 +182,28 @@
                         <p><i class='bx bxs-image'></i> 
                             <input type="file" name="image" accept="image/*">
                         </p>
+                    </div>
+
+                    <div class="password-section">
+                        <h3><i class='bx bxs-lock'></i> Change Password</h3>
+                        <p>
+                            Leave blank if you don't want to change your password
+                        </p>
+
+                        <div class="form-group">
+                            <label for="current_password"><i class='bx bxs-key'></i>Current Password</label>
+                            <input type="password" id="current_password" name="current_password" placeholder="Enter current password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new_password"><i class='bx bxs-lock-open'></i>New Password</label>
+                            <input type="password" id="new_password" name="new_password" placeholder="Enter new password (min 6 characters)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm_password"><i class='bx bxs-lock-alt'></i>Confirm New Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm new password">
+                        </div>
                     </div>
 
                     <div class="form-actions">

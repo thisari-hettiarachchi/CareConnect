@@ -592,6 +592,7 @@ header .profile-detail .flex-btn .btn:hover {
 
 
 
+
 /* Marquee Section */
 .marquee-section {
     width: 100%;
@@ -924,11 +925,33 @@ header .profile-detail .flex-btn .btn:hover {
     justify-content: flex-end;
 }
 
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
 .banner h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    font-weight: bold;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(
+    90deg,
+    #000000 0%,
+    #000000 35%,
+    rgba(255, 255, 255, 0.5) 50%,
+    #030303 65%,
+    #000000 100%
+  );
+  background-size: 1000px 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 10s infinite;
 }
 
 .banner p {

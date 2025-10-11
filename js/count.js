@@ -76,3 +76,7 @@ function selectTime(el, time) {
     document.getElementById('appointment_time').value = time;
     updateBookButton();
 }
+
+
+
+

@@ -95,61 +95,128 @@
                 </div>
             </div>
 
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
             <script>
-            let currentReceipt = {};
+                let currentReceipt = {};
 
-            function viewReceipt(appointmentId, doctorName, specialty, date, time) {
-                currentReceipt = { appointmentId, doctorName, specialty, date, time };
+                function viewReceipt(appointmentId, doctorName, specialty, date, time) {
+                    currentReceipt = { appointmentId, doctorName, specialty, date, time };
 
-                const detailsDiv = document.getElementById('receiptDetails');
-                detailsDiv.innerHTML = `
-                    <p><strong><i class='bx bx-user'></i> Patient Name:</strong> <?= addslashes($patient_name) ?></p>
-                    <p><strong><i class='bx bx-hash'></i> Appointment ID:</strong> ${appointmentId}</p>
-                    <p><strong><i class='bx bx-user-voice'></i> Doctor:</strong> ${doctorName}</p>
-                    <p><strong><i class='bx bx-briefcase'></i> Specialty:</strong> ${specialty}</p>
-                    <p><strong><i class='bx bx-calendar'></i> Date:</strong> ${date}</p>
-                    <p><strong><i class='bx bx-time'></i> Time:</strong> ${time}</p>
-                    <p><strong><i class='bx bx-info-circle'></i> Note:</strong> Please arrive 10 minutes before your appointment.</p>
-                `;
+                    const detailsDiv = document.getElementById('receiptDetails');
+                    detailsDiv.innerHTML = `
+                        <p><strong><i class='bx bx-user'></i> Patient Name:</strong> <?= addslashes($patient_name) ?></p>
+                        <p><strong><i class='bx bx-hash'></i> Appointment ID:</strong> ${appointmentId}</p>
+                        <p><strong><i class='bx bx-user-voice'></i> Doctor:</strong> ${doctorName}</p>
+                        <p><strong><i class='bx bx-briefcase'></i> Specialty:</strong> ${specialty}</p>
+                        <p><strong><i class='bx bx-calendar'></i> Date:</strong> ${date}</p>
+                        <p><strong><i class='bx bx-time'></i> Time:</strong> ${time}</p>
+                        <p><strong><i class='bx bx-info-circle'></i> Note:</strong> Please arrive 10 minutes before your appointment.</p>
+                    `;
 
-                document.getElementById('receiptModal').style.display = 'block';
-            }
-
-
-            function closeModal() {
-                document.getElementById('receiptModal').style.display = 'none';
-            }
-
-            function downloadPDF() {
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF();
-
-                doc.setFontSize(18);
-                doc.text("Appointment Receipt", 105, 20, null, null, "center");
-
-                doc.setFontSize(12);
-                doc.text(`Patient Name: <?= addslashes($patient_name) ?>`, 20, 40);
-                doc.text(`Appointment ID: ${currentReceipt.appointmentId}`, 20, 50);
-                doc.text(`Doctor: ${currentReceipt.doctorName}`, 20, 60);
-                doc.text(`Specialty: ${currentReceipt.specialty}`, 20, 70);
-                doc.text(`Date: ${currentReceipt.date}`, 20, 80);
-                doc.text(`Time: ${currentReceipt.time}`, 20, 90);
-                doc.text("Thank you for using our service.", 20, 110);
-
-                doc.save(`Appointment_${currentReceipt.appointmentId}.pdf`);
-            }
-
-            window.onclick = function(event) {
-                const modal = document.getElementById('receiptModal');
-                if (event.target === modal) {
-                    modal.style.display = "none";
+                    document.getElementById('receiptModal').style.display = 'block';
                 }
-            }
+
+                function closeModal() {
+                    document.getElementById('receiptModal').style.display = 'none';
+                }
+
+                function downloadPDF() {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+
+                    const pageWidth = doc.internal.pageSize.getWidth();
+                    const pageHeight = doc.internal.pageSize.getHeight();
+                    const margin = 20;
+                    let y = margin; 
+
+                    const logoUrl = 'assets/Logo.png';
+                    const img = new Image();
+
+                    img.onload = function() {
+                        doc.setGState(new doc.GState({ opacity: 0.1 }));
+                        const logoWidth = 100;
+                        const logoHeight = 100;
+                        doc.addImage(img, 'PNG', pageWidth / 2 - logoWidth / 2, pageHeight / 2 - logoHeight / 2, logoWidth, logoHeight);
+                        doc.setGState(new doc.GState({ opacity: 1 }));
+
+                        const headerLogoWidth = 40;
+                        const headerLogoHeight = 20;
+                        doc.addImage(img, 'PNG', margin, margin, headerLogoWidth, headerLogoHeight);
+
+                        doc.setTextColor(52, 152, 219);
+                        doc.setFontSize(20);
+                        doc.setFont(undefined, 'bold');
+                        doc.text("CareConnect", margin + 65, margin + 10);
+
+                        doc.setTextColor(100, 100, 100);
+                        doc.setFontSize(10);
+                        doc.setFont(undefined, 'normal');
+                        doc.text("Professional Healthcare Services", margin + 65, margin + 18);
+
+                        doc.setDrawColor(52, 152, 219);
+                        doc.setLineWidth(1);
+                        doc.line(margin, margin + 25, pageWidth - margin, margin + 25);
+
+                        doc.setTextColor(52, 152, 219);
+                        doc.setFontSize(16);
+                        doc.setFont(undefined, 'bold');
+                        doc.text("APPOINTMENT RECEIPT", pageWidth / 2, margin + 40, null, null, 'center');
+
+                        const details = [
+                            { label: "Patient Name:", value: "<?= addslashes($patient_name) ?>" },
+                            { label: "Appointment ID:", value: currentReceipt.appointmentId },
+                            { label: "Doctor:", value: currentReceipt.doctorName },
+                            { label: "Specialty:", value: currentReceipt.specialty },
+                            { label: "Date:", value: currentReceipt.date },
+                            { label: "Time:", value: currentReceipt.time }
+                        ];
+
+                        y = margin + 55;
+                        doc.setFontSize(11);
+
+                        details.forEach(d => {
+                            doc.setTextColor(52, 152, 219);
+                            doc.setFont(undefined, 'bold');
+                            doc.text(d.label, margin, y);
+                            doc.setTextColor(0, 0, 0);
+                            doc.setFont(undefined, 'normal');
+                            doc.text(d.value, margin + 60, y);
+                            y += 10;
+                        });
+
+                        y += 10;
+                        doc.setFillColor(240, 248, 255);
+                        doc.rect(margin, y, pageWidth - 2 * margin, 15, 'F');
+                        doc.setTextColor(52, 152, 219);
+                        doc.setFont(undefined, 'italic');
+                        doc.text("Please arrive 10 minutes before your appointment.", margin + 5, y + 10);
+
+                        y = pageHeight - 30;
+                        doc.setDrawColor(52, 152, 219);
+                        doc.line(margin, y, pageWidth - margin, y);
+                        doc.setTextColor(100, 100, 100);
+                        doc.setFontSize(9);
+                        doc.text("Thank you for choosing CareConnect!", pageWidth / 2, y + 8, null, null, 'center');
+                        doc.text(`Generated on ${new Date().toLocaleString()}`, pageWidth / 2, y + 14, null, null, 'center');
+
+                        doc.save(`Appointment_${currentReceipt.appointmentId}.pdf`);
+                    };
+
+                    img.onerror = function() {
+                        alert('Logo image not found. Please check assets/Logo.png');
+                    };
+
+                    img.src = logoUrl;
+                }
+
+                window.onclick = function(e) {
+                    const modal = document.getElementById('receiptModal');
+                    if (e.target === modal) modal.style.display = "none";
+                }
             </script>
 
         </section>
-
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 

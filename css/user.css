@@ -2824,7 +2824,7 @@ header .profile-detail .flex-btn .btn:hover {
     top: 0; 
     left: 0;
     width: 100%; height: 100%;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0, 0, 0, 0.6);
     justify-content: center;
     align-items: center;
     z-index: 999;
@@ -2842,15 +2842,15 @@ header .profile-detail .flex-btn .btn:hover {
     width: 100%;
     padding: 0.5rem;
     margin: 0.5rem 0;
-    border: 1px solid #ccc;
+    border: 1px solid var(--dark);
     border-radius: 5px;
 }
 
 .patient-profile .form-content button {
     padding: 0.5rem 1rem;
     cursor: pointer;
-    background: linear-gradient(135deg, #5f6fff 0%, #2c7be5 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
     border: none;
     border-radius: 50px;
     font-weight: 600;

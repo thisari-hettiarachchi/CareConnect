@@ -112,7 +112,7 @@
                             </p>
                             <div class="doctor-info">
                                 <h3>Dr. <?= htmlspecialchars($doctor['doctor_name']) ?></h3>
-                                <p><?= htmlspecialchars($doctor['specialty']) ?></p>
+                                <p><?= htmlspecialchars($doctor['specialty_name']) ?></p>
                                 <a href="appointment.php?doctor_id=<?= $doctor['doctor_id'] ?>" class="book-btn">Book Now</a>
                             </div>
                         </div>

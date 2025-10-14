@@ -8,7 +8,6 @@
     $patient_id = null;
     $email = '';
 
-    // ✅ Use session instead of cookie
     if (isset($_SESSION['email'])) {
         $email = $_SESSION['email'];
 
@@ -26,7 +25,7 @@
 
     // ✅ Subscribe
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email']) && !isset($_POST['unsubscribe'])) {
-        $form_email = trim($_POST['email']); // use form input, not session email
+        $form_email = trim($_POST['email']); 
         if (filter_var($form_email, FILTER_VALIDATE_EMAIL)) {
             $check_subscription = $conn->prepare("SELECT * FROM newsletter WHERE email = ?");
             $check_subscription->execute([$form_email]);
@@ -41,7 +40,7 @@
                 $success_msg[] = "Thank you for subscribing!";
             }
 
-            $email = $form_email; // update local email variable
+            $email = $form_email;
         } else {
             $warning_msg[] = "Invalid email address.";
         }
@@ -53,10 +52,9 @@
         $update_newsletter = $conn->prepare("UPDATE newsletter SET status = 'unsubscribed' WHERE email = ?");
         $update_newsletter->execute([$form_email]);
         $success_msg[] = "You have been unsubscribed.";
-        $email = ''; // clear after unsubscribe
+        $email = '';
     }
 
-    // ✅ Check subscription status
     $is_subscribed = false;
     if (!empty($email)) {
         $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");

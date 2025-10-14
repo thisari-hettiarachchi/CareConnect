@@ -1,6 +1,6 @@
 <?php 
-    include_once 'components/connect.php';
-
+    include_once __DIR__ . '/connect.php';
+    
     session_start();
 
     $fetch_profile = null;
@@ -29,6 +29,30 @@
     } else {
         $patient_id = ''; 
     }
+
+    
+    if (isset($_GET['query'])) {
+        $query = trim($_GET['query']);
+
+        $stmt = $conn->prepare("
+            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
+            FROM doctors d
+            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+            WHERE d.name LIKE ?
+            ORDER BY d.name ASC
+        ");
+        $stmt->execute(['%' . $query . '%']);
+        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } else {
+        $stmt = $conn->prepare("
+            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
+            FROM doctors d
+            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+            ORDER BY d.name ASC
+        ");
+        $stmt->execute();
+        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 ?>
 
 <header>
@@ -45,7 +69,7 @@
             <a href="contact.php" class="<?= $page == 'contact.php' ? 'active' : '' ?>">Contact</a>
         </nav>
 
-         <form action="search_results.php" method="get" class="search-form">
+        <form action="./search_result.php" method="get" class="search-form">
             <input type="text" name="query" placeholder="Search..." required>
             <button type="submit"><i class="bx bx-search"></i></button>
         </form>

@@ -36,6 +36,28 @@
     $patient_phone = $patient['phone'] ?? 'Not set';
     $patient_created = $patient['created_at'] ?? date('Y-m-d H:i:s');
 
+    // Handle feedback submission
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_feedback'])) {
+        $feedback = trim($_POST['feedback']);
+        $title = !empty($_POST['title']) ? trim($_POST['title']) : "Author";
+
+        if (isset($_FILES['image']) && $_FILES['image']['error'] === 0) {
+            $img_name = time() . "_" . basename($_FILES['image']['name']);
+            move_uploaded_file($_FILES['image']['tmp_name'], "uploaded_files/" . $img_name);
+        } else {
+            $img_name = "default.png";
+        }
+
+        $stmt = $conn->prepare("INSERT INTO testimonials (patient_id, name, title, feedback, image) VALUES (?, ?, ?, ?, ?)");
+        if ($stmt->execute([$patient['id'], $patient_name, $title, $feedback, $img_name])) {
+            $_SESSION['success_msg'] = "Feedback submitted successfully!";
+            header("Location: profile.php");
+            exit;
+        } else {
+            $_SESSION['error_msg'] = "Failed to submit feedback. Please try again.";
+        }
+    }
+
     include('components/user_header.php');
 ?>
 
@@ -80,8 +102,30 @@
                 <div class="btn-group">
                     <a href="edit_patient.php" class="btn"><i class='bx bxs-edit'></i> Edit Profile</a>
                     <a href="my_appointments.php" class="btn"><i class='bx bxs-calendar'></i> My Appointments</a>
+                    <button id="openForm" class="btn"><i class='bx bxs-comment-detail'></i> Add Feedback</button>
+                </div>
+
+                <div class="popup-form" id="popupForm">
+                    <div class="form-content">
+                        <span class="close-btn" id="closeForm">&times;</span>
+                        <form action="" method="POST" enctype="multipart/form-data">
+                            <input type="text" name="title" placeholder="Title (optional)">
+                            <input type="text" name="name" placeholder="Name">
+                            <textarea name="feedback" placeholder="Your Feedback" rows="4" required></textarea>
+                            <input type="file" name="image" accept="image/*">
+                            <button type="submit" name="submit_feedback">Submit Feedback</button>
+                        </form>
+                    </div>
                 </div>
             </div>
+
+            <script>
+                const popup = document.getElementById('popupForm');
+                document.getElementById('openForm').onclick = () => popup.style.display = 'flex';
+                document.getElementById('closeForm').onclick = () => popup.style.display = 'none';
+                window.onclick = e => { if(e.target == popup) popup.style.display = 'none'; };
+            </script>
+
         </section>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

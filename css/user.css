@@ -3081,6 +3081,239 @@ header .profile-detail .flex-btn .btn:hover {
 
 
 
+.doctor-details {
+    display: flex;
+    gap: var(--space);
+    padding: var(--space);
+    background: transparent;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin: 2rem auto;
+}
+
+.doctor-details .doctor-image {
+    flex: 0 0 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctor-details .doctor-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.doctor-details .doctor-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.doctor-name-specialty {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    flex-wrap: wrap; 
+}
+
+.doctor-name-specialty h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.doctor-name-specialty .specialty {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.doctor-details .specialty i {
+    font-size: 1.2rem;
+}
+
+.doctor-details .available-days {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: var(--accent-lighter);
+    border-left: 4px solid var(--main-color);
+    border-radius: 6px;
+}
+
+.doctor-details .available-days strong {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--dark);
+    font-size: 0.95rem;
+}
+
+.doctor-details .available-days span {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem 0.5rem 0.25rem 0;
+    background: var(--white);
+    border: 1px solid var(--main-color);
+    border-radius: 20px;
+    color: var(--main-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.doctor-details .doctor-email-fee {
+    display: flex;
+    gap: 30px; 
+    flex-wrap: wrap; 
+    margin: 1rem 0;
+}
+
+.doctor-details .doctor-email-fee p {
+    margin: 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.doctor-details .doctor-email-fee p strong {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.doctor-details .doctor-info p {
+    margin: 0.75rem 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.doctor-details .doctor-info p strong {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.doctor-details .btn-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.doctor-details .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 140px;
+}
+
+.doctor-details .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(95, 111, 255, 0.4);
+}
+
+.doctor-details .btn i {
+    font-size: 1.1rem;
+}
+
+.doctor-details .btn.secondary {
+    background: transparent;
+    color: var(--main-color);
+    border: 2px solid var(--main-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 140px;
+}
+
+.doctor-details .btn.secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(95, 111, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+    .doctor-details {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .doctor-image {
+        flex: 1;
+        height: auto;
+    }
+
+    .doctor-image img {
+        height: 300px;
+    }
+
+    .doctor-info h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        flex: 1;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Newsletter Section */
 .newsletter {

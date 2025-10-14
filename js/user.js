@@ -69,6 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// --------- Appointment Date and Time ----------
 function selectDay(el, date) {
     document.querySelectorAll('.day-option').forEach(d => d.classList.remove('active'));
     el.classList.add('active');
@@ -103,3 +104,8 @@ function previewImage(event) {
 }
 
 
+// --------- Feedback Popup ----------
+const popup = document.getElementById('popupForm');
+document.getElementById('openForm').onclick = () => popup.style.display = 'flex';
+document.getElementById('closeForm').onclick = () => popup.style.display = 'none';
+window.onclick = e => { if(e.target == popup) popup.style.display = 'none'; };

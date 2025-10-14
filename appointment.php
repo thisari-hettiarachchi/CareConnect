@@ -118,8 +118,8 @@
                 <div class="doctor-card">
                     <div class="doctor-image-wrapper">
                         <?php
-                            $doctor_image = !empty($doctor['image']) && file_exists('uploads/doctors/' . $doctor['image'])
-                                ? 'uploads/doctors/' . $doctor['image']
+                            $doctor_image = !empty($doctor['image']) && file_exists('uploaded_files/' . $doctor['image']) 
+                                ? 'uploaded_files/' . $doctor['image'] 
                                 : 'assets/default_doc.jpg';
                             ?>
                             <img src="<?= $doctor_image; ?>" 

@@ -104,7 +104,7 @@
                             : 'assets/default_doc.jpg';
                         $isAvailable = !empty($doctor['availability']);
                     ?>
-                    <a href="appointment.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
+                    <a href="doc_details.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
                         <div class="doctor-card">
                             <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['doctor_name']) ?>">
                             <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
@@ -113,6 +113,7 @@
                             <div class="doctor-info">
                                 <h3>Dr. <?= htmlspecialchars($doctor['doctor_name']) ?></h3>
                                 <p><?= htmlspecialchars($doctor['specialty']) ?></p>
+                                <a href="appointment.php?doctor_id=<?= $doctor['doctor_id'] ?>" class="book-btn">Book Now</a>
                             </div>
                         </div>
                     </a>
@@ -120,7 +121,7 @@
                     <?php endforeach; ?>
 
                 <?php else : ?>
-                    <p class="empty">No doctors found for the selected filters.</p>
+                    <p class="empty">No doctors found.</p>
                 <?php endif; ?>
             </div>
         </section>

@@ -72,19 +72,32 @@
             <h1 class="heading">Doctors for <?= htmlspecialchars($specialty_name) ?></h1>
 
             <div class="doctors-grid">
-                <?php if(!empty($doctors)) {
-                    foreach($doctors as $doctor) { ?>
+                <?php if (!empty($doctors)) : ?>
+                    <?php foreach ($doctors as $doctor) : 
+                        $imagePath = !empty($doctor['image']) && file_exists('uploaded_files/' . $doctor['image']) 
+                            ? 'uploaded_files/' . $doctor['image'] 
+                            : 'assets/default_doc.jpg';
+                        $isAvailable = !empty($doctor['availability']);
+                    ?>
+                    <a href="doc_details.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
                         <div class="doctor-card">
-                            <img src="uploaded_files/<?= htmlspecialchars($doctor['image']) ?>" alt="<?= htmlspecialchars($doctor['doctor_name']) ?>">
-                            <h3><?= htmlspecialchars($doctor['doctor_name']) ?></h3>
-                            <p><strong>Specialty:</strong> <?= htmlspecialchars($doctor['specialty_name']) ?></p>
-                            <p><strong>Fee:</strong> $<?= htmlspecialchars($doctor['fee']) ?></p>
-                            <p><strong>Availability:</strong> <?= htmlspecialchars($doctor['availability']) ?></p>
-                            <a href="book_appointment.php?doctor_id=<?= $doctor['doctor_id'] ?>" class="book-btn">Book Now</a>
+                            <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['doctor_name']) ?>">
+                            <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
+                                <?= $isAvailable ? 'Available' : 'Unavailable' ?>
+                            </p>
+                            <div class="doctor-info">
+                                <h3>Dr. <?= htmlspecialchars($doctor['doctor_name']) ?></h3>
+                                <p><?= htmlspecialchars($doctor['specialty_name']) ?></p>
+                                <a href="appointment.php?doctor_id=<?= $doctor['doctor_id'] ?>" class="book-btn">Book Now</a>
+                            </div>
                         </div>
-                <?php } } else { ?>
-                    <p class="empty">No doctors found for this specialty.</p>
-                <?php } ?>
+                    </a>
+
+                    <?php endforeach; ?>
+
+                <?php else : ?>
+                    <p class="empty">No doctors found for selected speciality.</p>
+                <?php endif; ?>
             </div>
         </section>
 

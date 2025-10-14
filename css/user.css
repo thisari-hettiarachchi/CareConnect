@@ -1091,7 +1091,6 @@ header .profile-detail .flex-btn .btn:hover {
     margin-bottom: 0;
 }
 
-/* Decorative corner accent */
 .story .story-content::after {
     content: '';
     position: absolute;
@@ -1104,7 +1103,6 @@ header .profile-detail .flex-btn .btn:hover {
     z-index: 0;
 }
 
-/* Responsive Design */
 @media (max-width: 968px) {
     .story .story-image {
         max-width: 40%;
@@ -1552,6 +1550,7 @@ header .profile-detail .flex-btn .btn:hover {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
     position: relative;
+    height: auto;
 }
 
 .doctor-card img {
@@ -1619,6 +1618,24 @@ header .profile-detail .flex-btn .btn:hover {
 
 .doctor-card .availability.unavailable::before {
     background: #ef4444;
+}
+
+.doctor-card .book-btn {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.doctor-card .book-btn:hover {
+    background: linear-gradient(135deg, var(--dark), var(--main-color));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(95, 111, 255, 0.3);
 }
 
 

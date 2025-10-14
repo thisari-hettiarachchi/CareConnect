@@ -69,18 +69,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-const openFormBtn = document.getElementById('openFormBtn');
-const feedbackFormPopup = document.getElementById('feedbackFormPopup');
-const closeFormBtn = document.getElementById('closeFormBtn');
-
-openFormBtn.addEventListener('click', () => feedbackFormPopup.style.display = 'flex');
-closeFormBtn.addEventListener('click', () => feedbackFormPopup.style.display = 'none');
-
-window.addEventListener('click', (e) => {
-    if (e.target === feedbackFormPopup) feedbackFormPopup.style.display = 'none';
-});
-
-
 function selectDay(el, date) {
     document.querySelectorAll('.day-option').forEach(d => d.classList.remove('active'));
     el.classList.add('active');
@@ -113,3 +101,5 @@ function previewImage(event) {
         reader.readAsDataURL(file);
     }
 }
+
+

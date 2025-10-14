@@ -119,13 +119,6 @@
                 </div>
             </div>
 
-            <script>
-                const popup = document.getElementById('popupForm');
-                document.getElementById('openForm').onclick = () => popup.style.display = 'flex';
-                document.getElementById('closeForm').onclick = () => popup.style.display = 'none';
-                window.onclick = e => { if(e.target == popup) popup.style.display = 'none'; };
-            </script>
-
         </section>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

@@ -55,27 +55,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-function updateBookButton() {
-    const date = document.getElementById('appointment_date').value;
-    const time = document.getElementById('appointment_time').value;
-    const bookBtn = document.getElementById('bookBtn');
-    if (bookBtn) bookBtn.disabled = !(date && time);
-}
-
-function selectDay(el, date) {
-    document.querySelectorAll('.day-option').forEach(d => d.classList.remove('selected'));
-    el.classList.add('selected');
-    document.getElementById('appointment_date').value = date;
-    updateBookButton();
-}
-
-function selectTime(el, time) {
-    if (el.classList.contains('booked')) return;
-    document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
-    el.classList.add('selected'); 
-    document.getElementById('appointment_time').value = time;
-    updateBookButton();
-}
 
 
 

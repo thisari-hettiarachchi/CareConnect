@@ -171,8 +171,9 @@
                         <div class="time-slots">
                             <?php foreach($time_slots as $slot): ?>
                                 <?php
-                                $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_time=?");
-                                $check->execute([$doctor_id, $slot]);
+                                $selectedDate = $_POST['appointment_date'] ?? $days[0]['full_date'];
+                                $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_date=? AND appointment_time=?");
+                                $check->execute([$doctor_id, $selectedDate, $slot]);
                                 $booked = $check->rowCount() > 0;
                                 ?>
                                 <div class="time-slot <?= $booked ? 'booked' : '' ?>" 
@@ -196,10 +197,66 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
+        <script>
+            function selectDay(element, date) {
+                document.querySelectorAll('.day-option').forEach(day => {
+                    day.classList.remove('selected');
+                });
+                
+                element.classList.add('selected');
+                
+                document.getElementById('appointment_date').value = date;
+                
+                document.getElementById('appointment_time').value = '';
+                document.getElementById('bookBtn').disabled = true;
+                document.querySelectorAll('.time-slot').forEach(slot => {
+                    slot.classList.remove('selected');
+                });
+                
+                const doctorId = new URLSearchParams(window.location.search).get('doctor_id');
+                fetch('get_time_slots.php?doctor_id=' + doctorId + '&date=' + date)
+                    .then(response => response.json())
+                    .then(data => {
+                        const timeSlotContainer = document.querySelector('.time-slots');
+                        timeSlotContainer.innerHTML = '';
+                        
+                        data.slots.forEach(slot => {
+                            const slotDiv = document.createElement('div');
+                            slotDiv.className = 'time-slot' + (slot.booked ? ' booked' : '');
+                            slotDiv.setAttribute('data-time', slot.time);
+                            
+                            if (!slot.booked) {
+                                slotDiv.onclick = function() { selectTime(this, slot.time); };
+                            }
+                            
+                            slotDiv.textContent = slot.time;
+                            timeSlotContainer.appendChild(slotDiv);
+                        });
+                    });
+            }
+            
+            function selectTime(element, time) {
+                if (element.classList.contains('booked')) {
+                    return;
+                }
+                
+                document.querySelectorAll('.time-slot').forEach(slot => {
+                    slot.classList.remove('selected');
+                });
+                
+                element.classList.add('selected');
+                
+                document.getElementById('appointment_time').value = time;
+                
+                document.getElementById('bookBtn').disabled = false;
+            }
+        </script>
+
         <?php include('components/alert.php'); ?>
 
         <?php include('components/footer.php'); ?>
 
         <script src="js/count.js"></script>
+        <script src="js/user.js"></script>
     </body>
 </html>

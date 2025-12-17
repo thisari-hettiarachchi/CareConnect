@@ -1538,6 +1538,7 @@ header .profile-detail .flex-btn .btn:hover {
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
+    min-height: 60vh;
 }
 
 .doctors-section .doctor-card {
@@ -1635,6 +1636,16 @@ header .profile-detail .flex-btn .btn:hover {
     background: linear-gradient(135deg, var(--dark), var(--main-color));
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(95, 111, 255, 0.3);
+}
+
+.doctors-section .empty {
+    grid-column: 1 / -1;      
+    display: flex;
+    justify-content: center;   
+    align-items: center;   
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
 }
 
 

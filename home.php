@@ -25,7 +25,7 @@
             <div class="content">
                 <h3>Empowering You to Take Control <br>of Your Health and Wellness</h3>
                 <p>Connecting You to Quality Healthcare Services</p>
-                <a href="doctors.php" class="btn">Find a Doctor</a>
+                <a href="doctor.php" class="btn">Find a Doctor</a>
             </div>
         </section>
         

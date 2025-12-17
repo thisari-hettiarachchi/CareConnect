@@ -16,8 +16,13 @@
                         <p><?= htmlspecialchars($row['title']) ?></p>
                     </div>
                     <div class="user-img">
-                        <img src="uploaded_files/<?= htmlspecialchars($row['image']) ?>" alt="Testimonial">
-                    </div>
+                                    <?php
+                                        $imgPath = !empty($row['image']) && file_exists('uploaded_files/' . $row['image'])
+                                            ? 'uploaded_files/' . htmlspecialchars($row['image'])
+                                            : 'uploaded_files/testimonial.png';
+                                    ?>
+                                    <img src="<?= $imgPath ?>" alt="Testimonial">
+                                </div>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -31,4 +36,20 @@
         }
         ?>
     </div>
+
+    <button id="openForm" class="btn add-feed">Add Feedback</button>
 </section>
+
+<!-- Feedback Popup Form -->
+<div id="popupForm" class="popup-form" style="display:none;">
+    <div class="popup-inner">
+        <button id="closeForm" class="close-btn">&times;</button>
+        <form id="testimonialForm" method="POST" action="add_testimonial.php" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="text" name="title" placeholder="Your title">
+            <textarea name="feedback" placeholder="Your feedback" required></textarea>
+            <input type="file" name="image" accept="image/*">
+            <button type="submit" name="submit_testimonial">Submit Feedback</button>
+        </form>
+    </div>
+</div>

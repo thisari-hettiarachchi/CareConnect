@@ -84,9 +84,17 @@ function previewImage(event) {
 
 // --------- Feedback Popup ----------
 const popup = document.getElementById('popupForm');
-document.getElementById('openForm').onclick = () => popup.style.display = 'flex';
-document.getElementById('closeForm').onclick = () => popup.style.display = 'none';
-window.onclick = e => { if(e.target == popup) popup.style.display = 'none'; };
+const openFormBtn = document.getElementById('openForm');
+const closeFormBtn = document.getElementById('closeForm');
+if (openFormBtn && popup) {
+    openFormBtn.onclick = () => { popup.style.display = 'flex'; };
+}
+if (closeFormBtn && popup) {
+    closeFormBtn.onclick = () => { popup.style.display = 'none'; };
+}
+window.addEventListener('click', function(e) {
+    if (popup && e.target == popup) popup.style.display = 'none';
+});
 
 
 

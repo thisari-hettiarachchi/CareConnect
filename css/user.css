@@ -2312,6 +2312,24 @@ header .profile-detail .flex-btn .btn:hover {
     transform: translateY(0);
 }
 
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.receipt-btn {
+    background: linear-gradient(135deg, #5F6FFF, #262c55) !important;
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+}
+
 .myappointment-section > p {
     text-align: center;
     padding: 4rem 2rem;
@@ -2455,6 +2473,81 @@ header .profile-detail .flex-btn .btn:hover {
 }
 
 .download-btn:active {
+    transform: translateY(0);
+}
+
+#editForm {
+    padding: 2rem 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--main-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: 'Arial', sans-serif;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--main-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: 'Arial', sans-serif;
+    background-color: white;
+    cursor: pointer;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--dark);
+    box-shadow: 0 0 10px rgba(95, 111, 255, 0.3);
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: var(--dark);
+    box-shadow: 0 0 10px rgba(95, 111, 255, 0.3);
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--main-color), var(--dark)) !important;
+    color: var(--white);
+    padding: 0.8rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px rgba(95, 111, 255, 0.3);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(95, 111, 255, 0.4);
+}
+
+.submit-btn:active {
     transform: translateY(0);
 }
 

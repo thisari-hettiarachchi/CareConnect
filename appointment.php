@@ -154,7 +154,12 @@
                 </div>
 
                 <div class="booking-section">
-                    <h3 class="booking-title">Booking slots</h3>
+                    <div class="booking-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 class="booking-title">Booking slots</h3>
+                        <div class="btn-group">
+                            <a href="my_appointments.php" class="btn"><i class='bx bxs-calendar'></i> My Appointments</a>
+                        </div>
+                    </div>
                     
                     <form method="POST" id="bookingForm">
                         <div class="day-selector">

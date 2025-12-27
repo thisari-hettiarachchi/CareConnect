@@ -73,7 +73,7 @@
                 WHERE email=?
             ");
             $update->execute([$name, $specialty_id, $availability, $fee, $doctor_image, $about, $email]);
-            $message = "Profile updated successfully!";
+            $success_msg[] = "Profile updated successfully!";
         }
 
         if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {

@@ -93,7 +93,7 @@
                 <h3 style="margin-bottom: 1rem;">Please Login or Register</h3>
                 <div class="flex-btn">
                     <a href="login.php" class="btn">Login</a>
-                    <a href="signUp.php" class="btn">Register</a>
+                    <a href="register.php" class="btn">Register</a>
                 </div>
             <?php } ?>
         </div>

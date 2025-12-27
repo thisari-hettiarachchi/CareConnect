@@ -34,12 +34,12 @@
             $insert_message->execute([$patient_id, $name, $email, $subject, $message]);
 
             if ($insert_message->rowCount() > 0) {
-                $_SESSION['success_msg'] = "Message Sent Successfully";
+                $success_msg[] = "Message Sent Successfully";
             } else {
-                $_SESSION['warning_msg'] = "Failed to Send Message";
+                $warning_msg[] = "Failed to Send Message";
             }
         } catch (PDOException $e) {
-            $_SESSION['warning_msg'] = "Database Error: " . $e->getMessage();
+            $warning_msg[] = "Database Error: " . $e->getMessage();
         }
 
         header("Location: " . $_SERVER['PHP_SELF']);

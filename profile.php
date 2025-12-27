@@ -18,13 +18,13 @@
         $patient = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$patient) {
-            error_log("Patient not found for email: " . $email);
-            echo "<p>Patient profile not found. Please contact support.</p>";
+            $error_msg[] = "Patient not found for email: " . $email;
+            $error_msg[] = "<p>Patient profile not found. Please contact support.</p>";
             exit;
         }
     } catch (PDOException $e) {
-        error_log("Database error: " . $e->getMessage());
-        echo "<p>An error occurred while fetching your profile.</p>";
+        $error_msg[] = "Database error: " . $e->getMessage();
+        $error_msg[] = "<p>An error occurred while fetching your profile.</p>";
         exit;
     }
 
@@ -50,11 +50,11 @@
 
         $stmt = $conn->prepare("INSERT INTO testimonials (patient_id, name, title, feedback, image) VALUES (?, ?, ?, ?, ?)");
         if ($stmt->execute([$patient['id'], $patient_name, $title, $feedback, $img_name])) {
-            $_SESSION['success_msg'] = "Feedback submitted successfully!";
+            $success_msg[] = "Feedback submitted successfully!";
             header("Location: profile.php");
             exit;
         } else {
-            $_SESSION['error_msg'] = "Failed to submit feedback. Please try again.";
+            $error_msg[] = "Failed to submit feedback. Please try again.";
         }
     }
 

@@ -18,13 +18,13 @@
         $patient = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$patient) {
-            $_SESSION['error'] = "Patient profile not found.";
+            $error_msg[] = "Patient profile not found.";
             header('Location: profile.php');
             exit;
         }
     } catch (PDOException $e) {
         error_log("Database error: " . $e->getMessage());
-        $_SESSION['error'] = "An error occurred while fetching your profile.";
+        $error_msg[] = "An error occurred while fetching your profile.";
         header('Location: profile.php');
         exit;
     }
@@ -39,11 +39,11 @@
         $errors = [];
         
         if (empty($name)) {
-            $errors[] = "Name is required.";
+            $error_msg[] = "Name is required.";
         }
         
         if (!empty($phone) && !preg_match('/^[0-9+\-\s()]{10,20}$/', $phone)) {
-            $errors[] = "Please enter a valid phone number.";
+            $error_msg[] = "Please enter a valid phone number.";
         }
         
         $image_name = $patient['image'];
@@ -53,16 +53,16 @@
             $file_size = $_FILES['image']['size'];
             
             if (!in_array($file_type, $allowed_types)) {
-                $errors[] = "Only JPG, PNG, and GIF images are allowed.";
+                $error_msg[] = "Only JPG, PNG, and GIF images are allowed.";
             } elseif ($file_size > 5000000) { 
-                $errors[] = "Image size should not exceed 5MB.";
+                $error_msg[] = "Image size should not exceed 5MB.";
             } else {
                 $file_ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
                 $image_name = 'patient_' . uniqid() . '.' . $file_ext;
                 $upload_path = 'uploaded_files/' . $image_name;
                 
                 if (!move_uploaded_file($_FILES['image']['tmp_name'], $upload_path)) {
-                    $errors[] = "Failed to upload image.";
+                    $error_msg[] = "Failed to upload image.";
                     $image_name = $patient['image'];
                 } else {
                     if (!empty($patient['image']) && file_exists('uploaded_files/' . $patient['image'])) {
@@ -75,19 +75,19 @@
         $password_hash = $patient['password'];
         if (!empty($new_password)) {
             if (empty($current_password)) {
-                $errors[] = "Current password is required to set a new password.";
+                $error_msg[] = "Current password is required to set a new password.";
             } elseif (!password_verify($current_password, $patient['password'])) {
-                $errors[] = "Current password is incorrect.";
+                $error_msg[] = "Current password is incorrect.";
             } elseif (strlen($new_password) < 6) {
-                $errors[] = "New password must be at least 6 characters.";
+                $error_msg[] = "New password must be at least 6 characters.";
             } elseif ($new_password !== $confirm_password) {
-                $errors[] = "New passwords do not match.";
+                $error_msg[] = "New passwords do not match.";
             } else {
                 $password_hash = password_hash($new_password, PASSWORD_DEFAULT);
             }
         }
-        
-        if (empty($errors)) {
+
+        if (empty($error_msg)) {
             try {
                 $update_stmt = $conn->prepare("
                     UPDATE patients 
@@ -96,12 +96,12 @@
                 ");
                 $update_stmt->execute([$name, $phone, $image_name, $password_hash, $email]);
                 
-                $_SESSION['success'] = "Profile updated successfully!";
+                $success_msg[]  = "Profile updated successfully!";
                 header('Location: profile.php');
                 exit;
             } catch (PDOException $e) {
                 error_log("Update error: " . $e->getMessage());
-                $errors[] = "Failed to update profile. Please try again.";
+                $error_msg[] = "Failed to update profile. Please try again.";
             }
         }
     }

@@ -20,7 +20,7 @@
     $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$doctor) {
-        echo "<p class='empty'>Doctor not found.</p>";
+        $error_msg[] = "<p class='empty'>Doctor not found.</p>";
         exit;
     }
 

@@ -25,7 +25,7 @@
     $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$doctor) {
-        echo "<p>Doctor profile not found.</p>";
+        $error_msg[] = "<p>Doctor profile not found.</p>";
         exit;
     }
 
@@ -62,11 +62,11 @@
                 move_uploaded_file($img_tmp, '../uploaded_files/' . $new_img_name);
                 $doctor_image = $new_img_name;
             } else {
-                $errors[] = "Invalid image format. Only JPG, JPEG, PNG, and WEBP allowed.";
+                $error_msg[] = "Invalid image format. Only JPG, JPEG, PNG, and WEBP allowed.";
             }
         }
 
-        if (empty($errors)) {
+        if (empty($error_msg)) {
             $update = $conn->prepare("
                 UPDATE doctors 
                 SET name=?, specialty_id=?, availability=?, fee=?, image=?, about=? 
@@ -78,16 +78,16 @@
 
         if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {
             if (!password_verify($current_password, $doctor['password'])) {
-                $errors[] = "Current password is incorrect.";
+                $error_msg[] = "Current password is incorrect.";
             }
             if (strlen($new_password) < 6) {
-                $errors[] = "New password must be at least 6 characters.";
+                $error_msg[] = "New password must be at least 6 characters.";
             }
             if ($new_password !== $confirm_password) {
-                $errors[] = "New passwords do not match.";
+                $error_msg[] = "New passwords do not match.";
             }
 
-            if (empty($errors)) {
+            if (empty($error_msg)) {
                 $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
                 $update_pass = $conn->prepare("UPDATE doctors SET password=? WHERE email=?");
                 $update_pass->execute([$hashed_password, $email]);
@@ -95,7 +95,7 @@
             }
         }
 
-        if (empty($errors)) {
+        if (empty($error_msg)) {
             header("Location: profile.php");
             exit();
         }

@@ -14,7 +14,7 @@
     $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$doctor) {
-        echo "<p>Doctor profile not found.</p>";
+        $error_msg[] = "<p>Doctor profile not found.</p>";
         exit;
     }
     $stmt2 = $conn->prepare(

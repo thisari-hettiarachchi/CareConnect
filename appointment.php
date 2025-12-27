@@ -18,7 +18,7 @@
     }
 
     if (!isset($_GET['doctor_id'])) {
-        echo "Doctor not selected!";
+        echo $error_msg[] = "Doctor not selected!";
         exit;
     }
     $doctor_id = intval($_GET['doctor_id']);
@@ -33,7 +33,7 @@
     $doctor = $docQuery->fetch(PDO::FETCH_ASSOC);
 
     if (!$doctor) {
-        echo "Doctor not found!";
+        echo $error_msg[] = "Doctor not found!";
         exit;
     }
 

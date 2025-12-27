@@ -13,26 +13,6 @@
         }
     }
 
-    if ($specialty_id > 0) {
-        $stmt = $conn->prepare("
-            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
-            FROM doctors d
-            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-            WHERE d.specialty_id = ?
-            ORDER BY d.name ASC
-        ");
-        $stmt->execute([$specialty_id]);
-        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } else {
-        $stmt = $conn->prepare("
-            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
-            FROM doctors d
-            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-            ORDER BY d.name ASC
-        ");
-        $stmt->execute();
-        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
 ?>
 
 
@@ -72,33 +52,42 @@
             <h1 class="heading">Doctors for <?= htmlspecialchars($specialty_name) ?></h1>
 
             <div class="doctors-grid">
-                <?php if (!empty($doctors)) : ?>
-                    <?php foreach ($doctors as $doctor) : 
+                <?php if (!empty($filteredDoctors)) : ?>
+
+                    <?php foreach ($filteredDoctors as $doctor) : 
                         $imagePath = !empty($doctor['image']) && file_exists('uploaded_files/' . $doctor['image']) 
                             ? 'uploaded_files/' . $doctor['image'] 
                             : 'assets/default_doc.jpg';
+
                         $isAvailable = !empty($doctor['availability']);
                     ?>
-                    <a href="doc_details.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
-                        <div class="doctor-card">
-                            <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['doctor_name']) ?>">
-                            <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
-                                <?= $isAvailable ? 'Available' : 'Unavailable' ?>
-                            </p>
-                            <div class="doctor-info">
-                                <h3>Dr. <?= htmlspecialchars($doctor['doctor_name']) ?></h3>
-                                <p><?= htmlspecialchars($doctor['specialty_name']) ?></p>
-                                <a href="appointment.php?doctor_id=<?= $doctor['doctor_id'] ?>" class="book-btn">Book Now</a>
-                            </div>
-                        </div>
-                    </a>
+                        <a href="doc_details.php?doctor_id=<?= urlencode($doctor['doctor_id']) ?>" class="doctor-card-link">
+                            <div class="doctor-card">
+                                <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($doctor['doctor_name']) ?>">
 
+                                <p class="availability <?= $isAvailable ? '' : 'unavailable' ?>">
+                                    <?= $isAvailable ? 'Available' : 'Unavailable' ?>
+                                </p>
+
+                                <div class="doctor-info">
+                                    <h3>Dr. <?= htmlspecialchars($doctor['doctor_name']) ?></h3>
+                                    <p><?= htmlspecialchars($doctor['specialty_name']) ?></p>
+
+                                    <?php if ($isAvailable) : ?>
+                                        <a href="appointment.php?doctor_id=<?= $doctor['doctor_id'] ?>" class="book-btn">
+                                            Book Now
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </a>
                     <?php endforeach; ?>
 
                 <?php else : ?>
                     <p class="empty">No doctors found for selected speciality.</p>
                 <?php endif; ?>
             </div>
+
         </section>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

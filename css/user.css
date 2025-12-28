@@ -1881,6 +1881,19 @@ header .profile-detail .flex-btn .btn:hover {
     font-size: 1.5rem;
 }
 
+.doctor-specialty-rating { 
+    display:flex; 
+    align-items:center; 
+    gap: 2rem; 
+    margin-bottom:1rem; 
+}
+
+.doctor-rating { 
+    margin-top: -20px;
+    font-weight:600; 
+    color: #f59e0b; 
+}
+
 .appointment .doctor-credentials {
     margin-bottom: 1.5rem;
 }
@@ -1956,7 +1969,6 @@ header .profile-detail .flex-btn .btn:hover {
     padding-bottom: 1rem;
     border-bottom: 3px solid var(--main-color);
 }
-
 
 .booking-section .btn-group {
     margin-top: -50px;
@@ -2136,6 +2148,112 @@ header .profile-detail .flex-btn .btn:hover {
     opacity: 0.6;
     box-shadow: none;
 }
+
+.addRatingBtn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem 1rem;
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-size: .5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 60px;
+    margin-top: -20px;
+}
+
+/* Rating Popup */
+.rating-popup {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.5);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+}
+
+.rating-content {
+    background:#fff;
+    padding:2rem;
+    border-radius:12px;
+    width:90%;
+    max-width:400px;
+    position:relative;
+}
+
+.close-popup {
+    position:absolute;
+    top:1rem;
+    right:1rem;
+    font-size:1.5rem;
+    cursor:pointer;
+    color:#333;
+}
+
+.rating-content h3 {
+    text-align:center;
+    margin-bottom:1rem;
+    color: #1e40af;
+}
+
+.stars {
+    display:flex;
+    justify-content:center;
+    gap:0.5rem;
+    margin-bottom:1rem;
+}
+
+.star {
+    font-size:2rem;
+    color:#ccc;
+    cursor:pointer;
+    transition: all 0.2s;
+}
+
+.star.selected,
+.star:hover,
+.star:hover ~ .star {
+    color: #f59e0b;
+}
+
+.rating-content textarea {
+    width:100%;
+    padding:0.8rem;
+    border-radius:8px;
+    border:1px solid #ccc;
+    resize:none;
+    margin-bottom:1rem;
+}
+
+.rating-content .btn {
+    width:100%;
+    background: linear-gradient(135deg,#5f6fff,#262c55);
+    color:#fff;
+    padding:0.8rem;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.rating-content .btn:hover {
+    background: linear-gradient(135deg,#262c55,#5f6fff);
+}
+
 
 /* Responsive Design */
 @media (max-width: 1200px) {

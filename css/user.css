@@ -1991,19 +1991,29 @@ header .profile-detail .flex-btn .btn:hover {
     border-bottom: 3px solid var(--main-color);
 }
 
-.booking-section .btn-group {
-    margin-top: -50px;
+.booking-section-header {
+    display: flex;
+    align-items: center;      
+    justify-content: space-between; 
+    margin-bottom: 2rem;
+}
+
+.booking-section-header .booking-title {
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    font-weight: 700;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--main-color);
+    margin: 0; /* Remove extra margin */
+}
+
+.booking-section-header .btn-group {
     display: flex;
     gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
+    margin-top: -20px;
 }
 
-.booking-section .btn-group a{
-    text-decoration: none;
-}
-
-.booking-section .btn {
+.booking-section-header .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2019,17 +2029,16 @@ header .profile-detail .flex-btn .btn:hover {
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 8px 25px rgba(95, 111, 255, 0.3);
-    position: relative;
-    overflow: hidden;
     min-width: 140px;
 }
 
-.booking-section .btn:hover {
+
+.booking-section-header .btn:hover {
     transform: translateY(-3px);
     box-shadow: 0 12px 35px rgba(95, 111, 255, 0.4);
 }
 
-.booking-section .btn i {
+.booking-section-header .btn i {
     font-size: 1.1rem;
 }
 

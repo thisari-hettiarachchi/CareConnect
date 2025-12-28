@@ -283,6 +283,22 @@
             if (e.target === receiptModal) receiptModal.style.display = "none";
             if (e.target === editModal) editModal.style.display = "none";
         }
+
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Get receipt content
+            const details = document.getElementById('receiptDetails').innerText;
+
+            // Add content to PDF
+            doc.setFontSize(12);
+            doc.text(details, 10, 10);
+
+            // Save PDF
+            doc.save(`Appointment_${currentReceipt.appointmentId}.pdf`);
+        }
+
         </script>
 
         <?php include('components/alert.php'); ?>

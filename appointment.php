@@ -81,13 +81,9 @@
 
     $time_slots = [];
     for ($h = 9; $h <= 21; $h++) {
-        if ($h == 23) {
-            $time_slots[] = "11:00 pm";
-        } else {
-            $time = date("g:00", strtotime("$h:00"));
-            $period = $h < 12 ? 'am' : 'pm';
-            $time_slots[] = $time . ' ' . $period;
-        }
+        $time = date("g:00", strtotime("$h:00"));
+        $period = $h < 12 ? 'am' : 'pm';
+        $time_slots[] = $time . ' ' . $period;
     }
 ?>
 
@@ -118,13 +114,14 @@
                 <div class="doctor-card">
                     <div class="doctor-image-wrapper">
                         <?php
-                            $doctor_image = !empty($doctor['image']) && file_exists('uploaded_files/' . $doctor['image']) 
-                                ? 'uploaded_files/' . $doctor['image'] 
-                                : 'assets/default_doc.jpg';
-                            ?>
-                            <img src="<?= $doctor_image; ?>" 
-                                alt="Dr. <?= htmlspecialchars($doctor['name']); ?>" 
-                                class="doctor-image"><div class="doctor-initials" style="display:none;">
+                        $doctor_image = !empty($doctor['image']) && file_exists('uploaded_files/' . $doctor['image']) 
+                            ? 'uploaded_files/' . $doctor['image'] 
+                            : 'assets/default_doc.jpg';
+                        ?>
+                        <img src="<?= $doctor_image; ?>" 
+                            alt="Dr. <?= htmlspecialchars($doctor['name']); ?>" 
+                            class="doctor-image">
+                        <div class="doctor-initials" style="display:none;">
                             <?= strtoupper(substr($doctor['name'], 0, 2)); ?>
                         </div>
                     </div>
@@ -137,14 +134,12 @@
                             <span><?= htmlspecialchars($doctor['specialty_name'] ?? 'Not set'); ?></span>
                         </div>
 
-                        
                         <div class="doctor-about">
                             <strong class="about-label">About <i class='bx bx-info-circle'></i></strong>
                             <p class="about-text">
                                 <?= !empty($doctor['about']) ? htmlspecialchars($doctor['about']) : "No information available."; ?>
                             </p>
                         </div>
-
 
                         <div class="appointment-fee">
                             <strong>Appointment Fee:</strong> 
@@ -165,8 +160,8 @@
                         <div class="day-selector">
                             <?php foreach($days as $index => $day): ?>
                                 <div class="day-option <?= $index === 0 ? 'selected' : '' ?>" 
-                                     onclick="selectDay(this, '<?= $day['full_date']; ?>')"
-                                     data-date="<?= $day['full_date']; ?>">
+                                    onclick="selectDay(this, '<?= $day['full_date']; ?>')"
+                                    data-date="<?= $day['full_date']; ?>">
                                     <div class="day-name"><?= $day['day']; ?></div>
                                     <div class="day-date"><?= $day['date']; ?></div>
                                 </div>
@@ -204,66 +199,68 @@
 
         <script>
             function selectDay(element, date) {
-                document.querySelectorAll('.day-option').forEach(day => {
-                    day.classList.remove('selected');
-                });
-                
+                document.querySelectorAll('.day-option').forEach(day => day.classList.remove('selected'));
                 element.classList.add('selected');
-                
+
                 document.getElementById('appointment_date').value = date;
-                
                 document.getElementById('appointment_time').value = '';
                 document.getElementById('bookBtn').disabled = true;
-                document.querySelectorAll('.time-slot').forEach(slot => {
-                    slot.classList.remove('selected');
-                });
-                
+
+                fetchTimeSlots(date);
+            }
+
+            function fetchTimeSlots(date) {
                 const doctorId = new URLSearchParams(window.location.search).get('doctor_id');
+
                 fetch('get_time_slots.php?doctor_id=' + doctorId + '&date=' + date)
                     .then(response => response.json())
                     .then(data => {
                         const timeSlotContainer = document.querySelector('.time-slots');
                         timeSlotContainer.innerHTML = '';
-                        
+
                         data.slots.forEach(slot => {
                             const slotDiv = document.createElement('div');
                             slotDiv.className = 'time-slot' + (slot.booked ? ' booked' : '');
                             slotDiv.setAttribute('data-time', slot.time);
-                            
+                            slotDiv.textContent = slot.time;
+
                             if (!slot.booked) {
                                 slotDiv.onclick = function() { selectTime(this, slot.time); };
+                            } else {
+                                slotDiv.onclick = function() { showAlternativeSlots(slot.time, data.alternative_slots); };
                             }
-                            
-                            slotDiv.textContent = slot.time;
+
                             timeSlotContainer.appendChild(slotDiv);
                         });
                     });
             }
-            
+
             function selectTime(element, time) {
-                if (element.classList.contains('booked')) {
-                    return;
-                }
-                
-                document.querySelectorAll('.time-slot').forEach(slot => {
-                    slot.classList.remove('selected');
-                });
-                
+                document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
                 element.classList.add('selected');
-                
+
                 document.getElementById('appointment_time').value = time;
-                
                 document.getElementById('bookBtn').disabled = false;
             }
-        </script>
 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+            function showAlternativeSlots(selectedTime, alternatives) {
+                const otherSlots = alternatives.filter(slot => slot !== selectedTime);
+                if (otherSlots.length > 0) {
+                    swal("Slot unavailable!", 
+                        "This slot is booked. Try one of these: " + otherSlots.join(', '),
+                        "warning");
+                } else {
+                    swal("No slots available", "No other slots left for this day.", "error");
+                }
+            }
+        </script>
 
         <?php include('components/alert.php'); ?>
 
         <?php include('components/footer.php'); ?>
 
         <script src="js/count.js"></script>
+        
         <script src="js/user.js"></script>
     </body>
 </html>

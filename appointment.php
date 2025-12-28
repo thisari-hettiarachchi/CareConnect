@@ -213,13 +213,9 @@
 
         <!-- Booking Section -->
         <div class="booking-section">
-            <div class="booking-section-header">
-                <h3 class="booking-title">Booking Slots</h3>
-                <div class="btn-group">
-                    <a href="my_appointments.php" class="btn"><i class='bx bxs-calendar'></i> My Appointments</a>
-                </div>
-            </div>
-
+            
+            <h3 class="booking-title">Booking Slots</h3>
+                
             <form method="POST" id="bookingForm">
                 <div class="day-selector">
                     <?php foreach($days as $index => $day): ?>
@@ -263,7 +259,7 @@
         </section>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-        
+
         <script src="js/user.js"></script>
 
         <script>

@@ -1542,13 +1542,13 @@ header .profile-detail .flex-btn .btn:hover {
 
 /* Feedback Popup Form */
 .popup-form {
-    display: none; /* hidden by default */
+    display: none; 
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6); /* semi-transparent background */
+    background: rgba(0, 0, 0, 0.6); 
     backdrop-filter: blur(5px);
     display: flex;
     justify-content: center;
@@ -1777,10 +1777,10 @@ header .profile-detail .flex-btn .btn:hover {
 
 .doctor_rating {
     display: flex;
-    align-items: center; /* vertically center stars and number */
-    gap: 0.25rem;        /* space between stars and avg rating */
+    align-items: center; 
+    gap: 0.25rem;       
     font-weight: 400;
-    color: #f59e0b;      /* star color */
+    color: #f59e0b;     
 }
 
 .doctor_rating span {

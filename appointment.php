@@ -1,134 +1,134 @@
 <?php
-include 'components/connect.php';
+    include 'components/connect.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-$patient_id = null;
-if (isset($_SESSION['email'])) {
-    $email = $_SESSION['email'];
-    $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
-    $query->execute([$email]);
-    if ($query->rowCount() > 0) {
-        $fetch_patient = $query->fetch(PDO::FETCH_ASSOC);
-        $patient_id = $fetch_patient['patient_id'];
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
     }
-}
 
-if (!isset($_GET['doctor_id'])) {
-    $error_msg[] = "Doctor not selected!";
-    exit;
-}
-$doctor_id = intval($_GET['doctor_id']);
-
-// Get doctor info
-$docQuery = $conn->prepare("
-    SELECT d.*, s.name AS specialty_name 
-    FROM doctors d
-    LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-    WHERE d.doctor_id = ?
-");
-$docQuery->execute([$doctor_id]);
-$doctor = $docQuery->fetch(PDO::FETCH_ASSOC);
-
-if (!$doctor) {
-    $error_msg[] = "Doctor not found!";
-    exit;
-}
-
-$available_days = !empty($doctor['availability']) ? explode(',', $doctor['availability']) : [];
-
-// Handle appointment booking
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_appointment'])) {
-    if (!$patient_id) {
-        $error_msg[] = "Please login first to book an appointment.";
-    } else {
-        $appointment_date = $_POST['appointment_date'] ?? '';
-        $appointment_time = $_POST['appointment_time'] ?? '';
-
-        if (!empty($appointment_date) && !empty($appointment_time)) {
-            $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_date=? AND appointment_time=?");
-            $check->execute([$doctor_id, $appointment_date, $appointment_time]);
-
-            if ($check->rowCount() > 0) {
-                $error_msg[] = "This slot is already booked. Please choose another.";
-            } else {
-                $insert = $conn->prepare("INSERT INTO appointments 
-                    (patient_id, doctor_id, appointment_date, appointment_time, status)
-                    VALUES (?, ?, ?, ?, 'Pending')");
-                $insert->execute([$patient_id, $doctor_id, $appointment_date, $appointment_time]);
-                $success_msg[] = "Appointment booked successfully!";
-            }
-        } else {
-            $error_msg[] = "Please select a date and time.";
+    $patient_id = null;
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email'];
+        $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_patient = $query->fetch(PDO::FETCH_ASSOC);
+            $patient_id = $fetch_patient['patient_id'];
         }
     }
-}
 
-// Handle rating submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_rating'])) {
-    if (!$patient_id) {
-        $error_msg[] = "Please login first to submit a rating.";
-    } else {
-        $rating = intval($_POST['rating'] ?? 0);
-        $review = trim($_POST['review'] ?? '');
+    if (!isset($_GET['doctor_id'])) {
+        $error_msg[] = "Doctor not selected!";
+        exit;
+    }
+    $doctor_id = intval($_GET['doctor_id']);
 
-        if ($rating >= 1 && $rating <= 5) {
-            $checkRating = $conn->prepare("SELECT * FROM ratings WHERE doctor_id=? AND patient_id=?");
-            $checkRating->execute([$doctor_id, $patient_id]);
+    // Get doctor info
+    $docQuery = $conn->prepare("
+        SELECT d.*, s.name AS specialty_name 
+        FROM doctors d
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+        WHERE d.doctor_id = ?
+    ");
+    $docQuery->execute([$doctor_id]);
+    $doctor = $docQuery->fetch(PDO::FETCH_ASSOC);
 
-            if ($checkRating->rowCount() > 0) {
-                $update = $conn->prepare("UPDATE ratings SET rating=?, review=? WHERE doctor_id=? AND patient_id=?");
-                $update->execute([$rating, $review, $doctor_id, $patient_id]);
-                $success_msg[] = "Rating updated successfully!";
-            } else {
-                $insert = $conn->prepare("INSERT INTO ratings (doctor_id, patient_id, rating, review) VALUES (?, ?, ?, ?)");
-                $insert->execute([$doctor_id, $patient_id, $rating, $review]);
-                $success_msg[] = "Rating submitted successfully!";
-            }
+    if (!$doctor) {
+        $error_msg[] = "Doctor not found!";
+        exit;
+    }
+
+    $available_days = !empty($doctor['availability']) ? explode(',', $doctor['availability']) : [];
+
+    // Handle appointment booking
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_appointment'])) {
+        if (!$patient_id) {
+            $error_msg[] = "Please login first to book an appointment.";
         } else {
-            $error_msg[] = "Please select a valid rating.";
+            $appointment_date = $_POST['appointment_date'] ?? '';
+            $appointment_time = $_POST['appointment_time'] ?? '';
+
+            if (!empty($appointment_date) && !empty($appointment_time)) {
+                $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_date=? AND appointment_time=?");
+                $check->execute([$doctor_id, $appointment_date, $appointment_time]);
+
+                if ($check->rowCount() > 0) {
+                    $error_msg[] = "This slot is already booked. Please choose another.";
+                } else {
+                    $insert = $conn->prepare("INSERT INTO appointments 
+                        (patient_id, doctor_id, appointment_date, appointment_time, status)
+                        VALUES (?, ?, ?, ?, 'Pending')");
+                    $insert->execute([$patient_id, $doctor_id, $appointment_date, $appointment_time]);
+                    $success_msg[] = "Appointment booked successfully!";
+                }
+            } else {
+                $error_msg[] = "Please select a date and time.";
+            }
         }
     }
-}
 
-// Prepare next 7 days for appointment
-$days = [];
-for ($i = 0; $i < 7; $i++) {
-    $date = date("Y-m-d", strtotime("+$i day"));
-    $dayName = date("l", strtotime($date));
-    if (in_array($dayName, $available_days)) {
-        $days[] = [
-            'full_date' => $date,
-            'day' => strtoupper(substr($dayName, 0, 3)),
-            'date' => date("d", strtotime($date))
-        ];
+    // Handle rating submission
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_rating'])) {
+        if (!$patient_id) {
+            $error_msg[] = "Please login first to submit a rating.";
+        } else {
+            $rating = intval($_POST['rating'] ?? 0);
+            $review = trim($_POST['review'] ?? '');
+
+            if ($rating >= 1 && $rating <= 5) {
+                $checkRating = $conn->prepare("SELECT * FROM ratings WHERE doctor_id=? AND patient_id=?");
+                $checkRating->execute([$doctor_id, $patient_id]);
+
+                if ($checkRating->rowCount() > 0) {
+                    $update = $conn->prepare("UPDATE ratings SET rating=?, review=? WHERE doctor_id=? AND patient_id=?");
+                    $update->execute([$rating, $review, $doctor_id, $patient_id]);
+                    $success_msg[] = "Rating updated successfully!";
+                } else {
+                    $insert = $conn->prepare("INSERT INTO ratings (doctor_id, patient_id, rating, review) VALUES (?, ?, ?, ?)");
+                    $insert->execute([$doctor_id, $patient_id, $rating, $review]);
+                    $success_msg[] = "Rating submitted successfully!";
+                }
+            } else {
+                $error_msg[] = "Please select a valid rating.";
+            }
+        }
     }
-}
 
-// Prepare time slots
-$time_slots = [];
-for ($h = 9; $h <= 21; $h++) {
-    $time = date("g:00", strtotime("$h:00"));
-    $period = $h < 12 ? 'am' : 'pm';
-    $time_slots[] = $time . ' ' . $period;
-}
-
-// Average rating
-$avgRatingQuery = $conn->prepare("SELECT AVG(rating) AS avg_rating FROM ratings WHERE doctor_id=?");
-$avgRatingQuery->execute([$doctor_id]);
-$avgRating = round($avgRatingQuery->fetchColumn(), 1);
-
-// Get user's existing rating
-$userRating = ['rating' => 0, 'review' => ''];
-if ($patient_id) {
-    $userRatingQuery = $conn->prepare("SELECT rating, review FROM ratings WHERE doctor_id=? AND patient_id=?");
-    $userRatingQuery->execute([$doctor_id, $patient_id]);
-    if ($userRatingQuery->rowCount() > 0) {
-        $userRating = $userRatingQuery->fetch(PDO::FETCH_ASSOC);
+    // Prepare next 7 days for appointment
+    $days = [];
+    for ($i = 0; $i < 7; $i++) {
+        $date = date("Y-m-d", strtotime("+$i day"));
+        $dayName = date("l", strtotime($date));
+        if (in_array($dayName, $available_days)) {
+            $days[] = [
+                'full_date' => $date,
+                'day' => strtoupper(substr($dayName, 0, 3)),
+                'date' => date("d", strtotime($date))
+            ];
+        }
     }
-}
+
+    // Prepare time slots
+    $time_slots = [];
+    for ($h = 9; $h <= 21; $h++) {
+        $time = date("g:00", strtotime("$h:00"));
+        $period = $h < 12 ? 'am' : 'pm';
+        $time_slots[] = $time . ' ' . $period;
+    }
+
+    // Average rating
+    $avgRatingQuery = $conn->prepare("SELECT AVG(rating) AS avg_rating FROM ratings WHERE doctor_id=?");
+    $avgRatingQuery->execute([$doctor_id]);
+    $avgRating = round($avgRatingQuery->fetchColumn(), 1);
+
+    // Get user's existing rating
+    $userRating = ['rating' => 0, 'review' => ''];
+    if ($patient_id) {
+        $userRatingQuery = $conn->prepare("SELECT rating, review FROM ratings WHERE doctor_id=? AND patient_id=?");
+        $userRatingQuery->execute([$doctor_id, $patient_id]);
+        if ($userRatingQuery->rowCount() > 0) {
+            $userRating = $userRatingQuery->fetch(PDO::FETCH_ASSOC);
+        }
+    }
 ?>
 
 <!DOCTYPE html>

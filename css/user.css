@@ -1775,6 +1775,27 @@ header .profile-detail .flex-btn .btn:hover {
     color: var(--text-light);
 }
 
+.doctor_rating {
+    display: flex;
+    align-items: center; /* vertically center stars and number */
+    gap: 0.25rem;        /* space between stars and avg rating */
+    font-weight: 400;
+    color: #f59e0b;      /* star color */
+}
+
+.doctor_rating span {
+    display: flex;
+    align-items: center;
+}
+
+.doctor_rating .avg{
+    margin-top: -10px;
+}
+
+.doctor_rating .stars i {
+    margin-right: 2px;   
+}
+
 
 @media (max-width: 768px) {
     .doctors-grid {
@@ -1890,7 +1911,7 @@ header .profile-detail .flex-btn .btn:hover {
 
 .doctor-rating { 
     margin-top: -20px;
-    font-weight:600; 
+    font-weight:400; 
     color: #f59e0b; 
 }
 

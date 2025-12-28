@@ -86,8 +86,7 @@ $totalRatings = $ratingData['total_ratings'];     // e.g., 5
             </div>
 
             <!-- Ratings -->
-            <div class="doctor-rating">
-                <strong>Rating:</strong>
+            <div class="doctor_rating">
                 <?php if ($totalRatings > 0): ?>
                     <span class="stars">
                         <?php 
@@ -102,7 +101,7 @@ $totalRatings = $ratingData['total_ratings'];     // e.g., 5
                             }
                         ?>
                     </span>
-                    <span>(<?= $avgRating ?> / 5, <?= $totalRatings ?> reviews)</span>
+                    <span class="avg">(<?= $avgRating ?>)</span>
                 <?php else: ?>
                     <span>No ratings yet</span>
                 <?php endif; ?>

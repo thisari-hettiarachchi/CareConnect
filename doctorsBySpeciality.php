@@ -13,8 +13,21 @@
         }
     }
 
-?>
+    if ($specialty_id > 0) {
+        $stmt = $conn->prepare("SELECT d.doctor_id, d.name AS doctor_name, d.image, s.name AS specialty_name, d.availability 
+                                FROM doctors d
+                                JOIN specialties s ON d.specialty_id = s.specialty_id
+                                WHERE d.specialty_id = ?");
+        $stmt->execute([$specialty_id]);
+    } else {
+        $stmt = $conn->prepare("SELECT d.doctor_id, d.name AS doctor_name, d.image, s.name AS specialty_name, d.availability 
+                                FROM doctors d
+                                JOIN specialties s ON d.specialty_id = s.specialty_id");
+        $stmt->execute();
+    }
 
+    $filteredDoctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
 
 <!DOCTYPE html>
 <html>

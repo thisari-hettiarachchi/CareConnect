@@ -145,9 +145,9 @@
         <link rel="shortcut icon" href="assets/Fav.png" type="image/png">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-        
+
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
-        
+
     </head>
 
     <body>
@@ -223,7 +223,7 @@
             <form method="POST" id="bookingForm">
                 <div class="day-selector">
                     <?php foreach($days as $index => $day): ?>
-                    <div class="day-option <?= $index===0?'selected':'' ?>" onclick="selectDay(this,'<?= $day['full_date']; ?>')" data-date="<?= $day['full_date']; ?>">
+                    <div class="day-option <?= $index===0?'selected':'' ?>" data-date="<?= $day['full_date']; ?>">
                         <div class="day-name"><?= $day['day']; ?></div>
                         <div class="day-date"><?= $day['date']; ?></div>
                     </div>
@@ -231,15 +231,8 @@
                 </div>
 
                 <div class="time-slots">
-                    <?php foreach($time_slots as $slot):
-                        $selectedDate = $days[0]['full_date'] ?? '';
-                        $check = $conn->prepare("SELECT * FROM appointments WHERE doctor_id=? AND appointment_date=? AND appointment_time=?");
-                        $check->execute([$doctor_id, $selectedDate, $slot]);
-                        $booked = $check->rowCount() > 0;
-                    ?>
-                    <div class="time-slot <?= $booked?'booked':'' ?>" onclick="<?= $booked?'':'selectTime(this,"'.$slot.'")'; ?>" data-time="<?= $slot; ?>">
-                        <?= $slot; ?>
-                    </div>
+                    <?php foreach($time_slots as $slot): ?>
+                    <div class="time-slot" data-time="<?= $slot; ?>"><?= $slot; ?></div>
                     <?php endforeach; ?>
                 </div>
 
@@ -270,24 +263,10 @@
         </section>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+        
         <script src="js/user.js"></script>
-        <script>
-            // Day & Time selection
-            function selectDay(element, date){
-                document.querySelectorAll('.day-option').forEach(d=>d.classList.remove('selected'));
-                element.classList.add('selected');
-                document.getElementById('appointment_date').value = date;
-                document.getElementById('appointment_time').value = '';
-                document.getElementById('bookBtn').disabled = true;
-            }
-            function selectTime(element,time){
-                document.querySelectorAll('.time-slot').forEach(t=>t.classList.remove('selected'));
-                element.classList.add('selected');
-                document.getElementById('appointment_time').value = time;
-                document.getElementById('bookBtn').disabled = false;
-            }
 
-            // Rating Popup
+        <script>
             const addRatingBtn = document.getElementById('addRatingBtn');
             const ratingPopup = document.getElementById('ratingPopup');
             const closePopup = document.querySelector('.close-popup');
@@ -295,10 +274,10 @@
             const ratingValue = document.getElementById('ratingValue');
             const ratingForm = document.getElementById('ratingForm');
 
+            // Rating popup logic
             addRatingBtn.addEventListener('click',()=>ratingPopup.style.display='flex');
             closePopup.addEventListener('click',()=>ratingPopup.style.display='none');
             window.addEventListener('click', e=>{if(e.target==ratingPopup)ratingPopup.style.display='none';});
-
             stars.forEach(star=>{
                 star.addEventListener('mouseover', ()=>highlightStars(star.dataset.value));
                 star.addEventListener('click', ()=>{ratingValue.value=star.dataset.value; highlightStars(star.dataset.value,true);});
@@ -309,8 +288,6 @@
                     else if(!permanent) star.classList.remove('selected');
                 });
             }
-
-            // Submit rating via AJAX with SweetAlert
             ratingForm.addEventListener('submit', function(e){
                 e.preventDefault();
                 if(!ratingValue.value){
@@ -329,6 +306,58 @@
                 }).catch(err=>{
                     swal("Error","Something went wrong. Try again!","error");
                 });
+            });
+
+            // Booking slot logic
+            let selectedDay = "<?= $days[0]['full_date'] ?? '' ?>";
+            let selectedTime = "";
+
+            function updateTimeSlots(date) {
+                selectedDay = date;
+                selectedTime = "";
+                document.getElementById('appointment_date').value = date;
+                document.getElementById('appointment_time').value = '';
+                document.getElementById('bookBtn').disabled = true;
+
+                const slots = document.querySelectorAll('.time-slot');
+                slots.forEach(slot => {
+                    slot.classList.remove('selected', 'booked');
+                    const time = slot.dataset.time;
+                    fetch(`get_time_slots.php?doctor_id=<?= $doctor_id; ?>&date=${date}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            const bookedSlot = data.slots.find(s => s.time === time);
+                            if (bookedSlot && bookedSlot.booked) {
+                                slot.classList.add('booked');
+                                slot.onclick = null;
+                            } else {
+                                slot.onclick = () => selectTimeSlot(slot);
+                            }
+                        }).catch(err => console.error(err));
+                });
+            }
+
+            function selectDay(element, date) {
+                document.querySelectorAll('.day-option').forEach(d => d.classList.remove('selected'));
+                element.classList.add('selected');
+                updateTimeSlots(date);
+            }
+
+            function selectTimeSlot(element) {
+                if (element.classList.contains('booked')) return;
+                document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+                element.classList.add('selected');
+                selectedTime = element.dataset.time;
+                document.getElementById('appointment_time').value = selectedTime;
+                document.getElementById('bookBtn').disabled = false;
+            }
+
+            document.querySelectorAll('.day-option').forEach(dayEl=>{
+                dayEl.addEventListener('click', ()=>selectDay(dayEl, dayEl.dataset.date));
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                updateTimeSlots(selectedDay);
             });
         </script>
 

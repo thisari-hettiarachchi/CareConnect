@@ -4068,6 +4068,24 @@ header .profile-detail .flex-btn .btn:hover {
     margin: 0;
 }
 
+.footer-bottom .book-btn {
+    background: linear-gradient(135deg, var(--main-color), var(--dark));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.footer-bottom .book-btn:hover {
+    background: linear-gradient(135deg, var(--dark), var(--main-color));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(95, 111, 255, 0.3);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .footer {

@@ -1,13 +1,14 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 4.9.0.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Dec 28, 2025 at 08:38 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Host: sql112.infinityfree.com
+-- Generation Time: Mar 21, 2026 at 08:56 AM
+-- Server version: 11.4.10-MariaDB
+-- PHP Version: 7.2.22
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -18,7 +19,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `careconnect`
+-- Database: `if0_41100688_careconnect`
 --
 
 -- --------------------------------------------------------
@@ -32,15 +33,16 @@ CREATE TABLE `admins` (
   `username` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `admins`
 --
 
-INSERT INTO `admins` (`admin_id`, `username`, `email`, `password`, `created_at`) VALUES
-(1, 'test', 'testadmin@gmail.com', '$2y$10$EaNiRKk2t6pZNIXzyU4zzekmeEBt9bzAMUvDBJxvWvvxwWgWWMMDi', '2025-10-03 20:21:14');
+INSERT INTO `admins` (`admin_id`, `username`, `email`, `password`, `created_at`, `image`) VALUES
+(1, 'test1', 'testadmin@gmail.com', '$2y$10$EaNiRKk2t6pZNIXzyU4zzekmeEBt9bzAMUvDBJxvWvvxwWgWWMMDi', '2025-10-03 20:21:14', NULL);
 
 -- --------------------------------------------------------
 
@@ -63,8 +65,7 @@ CREATE TABLE `appointments` (
 --
 
 INSERT INTO `appointments` (`appointment_id`, `patient_id`, `doctor_id`, `appointment_date`, `appointment_time`, `status`, `created_at`) VALUES
-(1, 1, 90, '2025-12-17', '10:00 am', 'Pending', '2025-12-17 13:37:03'),
-(2, 1, 90, '2025-12-30', '9:00 pm', 'Pending', '2025-12-27 18:43:45');
+(4, 2, 90, '2026-03-23', '10:00 am', 'Pending', '2026-03-21 11:31:50');
 
 -- --------------------------------------------------------
 
@@ -90,8 +91,8 @@ CREATE TABLE `doctors` (
 --
 
 INSERT INTO `doctors` (`doctor_id`, `name`, `email`, `password`, `specialty_id`, `about`, `fee`, `availability`, `image`, `created_at`) VALUES
-(17, 'test', 'testdoc@gmail.com', '$2y$10$x2g4JSFxAXWS4HA5wgqOn.N9L2j6SIhXkQ0fLP5DUgZQ2qOC4VQTm', 5, '', 50.00, 'Monday,Tuesday,Saturday', NULL, '2025-12-28 15:43:44'),
-(90, 'Richard James', 'james@gmail.com', '$2y$10$tXp5JxQOjcp4mZH/swHuwefEi7L2EyEd7/32Vs/n4V/uXQEhAjo4q', 6, '', 50.00, 'Monday,Tuesday,Wednesday,Thursday,Saturday', NULL, '2025-12-17 06:48:00');
+(17, 'test', 'testdoc@gmail.com', '$2y$10$x2g4JSFxAXWS4HA5wgqOn.N9L2j6SIhXkQ0fLP5DUgZQ2qOC4VQTm', 5, '', '500.00', 'Monday,Tuesday,Saturday', NULL, '2025-12-28 15:43:44'),
+(90, 'Richard James', 'james@gmail.com', '$2y$10$tXp5JxQOjcp4mZH/swHuwefEi7L2EyEd7/32Vs/n4V/uXQEhAjo4q', 6, '', '50.00', 'Monday,Tuesday,Wednesday,Thursday,Saturday', NULL, '2025-12-17 06:48:00');
 
 -- --------------------------------------------------------
 
@@ -142,16 +143,17 @@ CREATE TABLE `patients` (
   `name` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `phone` varchar(20) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `patients`
 --
 
-INSERT INTO `patients` (`patient_id`, `name`, `email`, `password`, `created_at`) VALUES
-(1, 'Test user', 'testuser@gmail.com', '123', '2025-09-30 07:02:21'),
-(2, 'test', 'test@gmail.com', '123', '2025-12-27 17:50:03');
+INSERT INTO `patients` (`patient_id`, `name`, `email`, `password`, `created_at`, `phone`, `image`) VALUES
+(2, 'test1', 'test@gmail.com', '123', '2025-12-27 17:50:03', '0123456789', NULL);
 
 -- --------------------------------------------------------
 
@@ -163,17 +165,15 @@ CREATE TABLE `ratings` (
   `rating_id` int(11) NOT NULL,
   `doctor_id` int(11) NOT NULL,
   `patient_id` int(11) NOT NULL,
-  `rating` tinyint(4) NOT NULL CHECK (`rating` between 1 and 5),
-  `review` text DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `rating` tinyint(4) NOT NULL
+) ;
 
 --
 -- Dumping data for table `ratings`
 --
 
 INSERT INTO `ratings` (`rating_id`, `doctor_id`, `patient_id`, `rating`, `review`, `created_at`) VALUES
-(1, 90, 1, 4, '', '2025-12-28 12:15:37');
+(2, 17, 2, 3, '', '2026-03-21 10:50:03');
 
 -- --------------------------------------------------------
 
@@ -221,7 +221,7 @@ CREATE TABLE `testimonials` (
 --
 
 INSERT INTO `testimonials` (`testimonial_id`, `patient_id`, `name`, `title`, `feedback`, `image`, `created_at`) VALUES
-(1, 1, 'John Doe', 'Excellent Service', 'Provided outstanding care.', NULL, '2025-12-17 13:44:00'),
+(1, NULL, 'John Doe', 'Excellent Service', 'Provided outstanding care.', NULL, '2025-12-17 13:44:00'),
 (2, NULL, 'test', 'patient', 'The online appointment system was very convenient and easy to use.', 'testimonial.png', '2025-12-17 16:16:14');
 
 --
@@ -274,14 +274,6 @@ ALTER TABLE `patients`
   ADD UNIQUE KEY `email` (`email`);
 
 --
--- Indexes for table `ratings`
---
-ALTER TABLE `ratings`
-  ADD PRIMARY KEY (`rating_id`),
-  ADD KEY `doctor_id` (`doctor_id`),
-  ADD KEY `patient_id` (`patient_id`);
-
---
 -- Indexes for table `specialties`
 --
 ALTER TABLE `specialties`
@@ -309,7 +301,7 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `appointments`
 --
 ALTER TABLE `appointments`
-  MODIFY `appointment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `appointment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `doctors`
@@ -339,7 +331,7 @@ ALTER TABLE `patients`
 -- AUTO_INCREMENT for table `ratings`
 --
 ALTER TABLE `ratings`
-  MODIFY `rating_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `rating_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `specialties`
@@ -381,13 +373,6 @@ ALTER TABLE `message`
 --
 ALTER TABLE `newsletter`
   ADD CONSTRAINT `newsletter_ibfk_1` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`patient_id`) ON DELETE SET NULL;
-
---
--- Constraints for table `ratings`
---
-ALTER TABLE `ratings`
-  ADD CONSTRAINT `ratings_ibfk_1` FOREIGN KEY (`doctor_id`) REFERENCES `doctors` (`doctor_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `ratings_ibfk_2` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`patient_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `testimonials`

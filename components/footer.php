@@ -139,7 +139,11 @@
         </div>
     </div>
 
-    <div class="footer-bottom">
-        <p>&copy; <?= date("Y") ?> CareConnect. All rights reserved.</p>
+    <div class="footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <p style="margin: 0;">&copy; <?= date("Y") ?> CareConnect. All rights reserved.</p>
+        <div style="display: flex; gap: 10px;">
+            <a href="doctorPanel/register.php" class="book-btn">Become a Doctor</a>
+            <a href="adminPanel/register.php" class="book-btn">Become an Admin</a>
+        </div>
     </div>
 </footer>

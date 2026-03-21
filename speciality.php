@@ -1,19 +1,28 @@
 <?php
-    include 'components/connect.php';
-    
-    $stmt = $conn->prepare("SELECT * FROM specialties ORDER BY name ASC");
-    $stmt->execute();
-    $specialties = $stmt->fetchAll(PDO::FETCH_ASSOC);
+include 'components/connect.php';
 
-    $icons = [
-        "Cardiology"   => "bxs-heart",
-        "Neurology"    => "bxs-brain",
-        "Pediatrics"   => "bxs-baby-carriage",
-        "Orthopedics"  => "bxs-bone",
-        "Dermatology"  => "bxs-face",
-        "Gynecology"   => "bxs-user-voice"
-    ];
+// Prepare and execute query
+$stmt = $conn->prepare("SELECT * FROM specialties ORDER BY name ASC");
+$stmt->execute();
+$result = $stmt->get_result();
+
+// Fetch all specialties into an array
+$specialties = [];
+while ($row = $result->fetch_assoc()) {
+    $specialties[] = $row;
+}
+
+// Icons mapping
+$icons = [
+    "Cardiology"   => "bxs-heart",
+    "Neurology"    => "bxs-brain",
+    "Pediatrics"   => "bxs-baby-carriage",
+    "Orthopedics"  => "bxs-bone",
+    "Dermatology"  => "bxs-face",
+    "Gynecology"   => "bxs-user-voice"
+];
 ?>
+
 
 <section class="specialty">
     <h1 class="heading">Find by Specialty</h1>

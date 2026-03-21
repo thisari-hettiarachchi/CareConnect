@@ -121,8 +121,9 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
         <?php include('components/alert.php'); ?>
-
-        <?php include('components/footer.php'); ?>
+<?php echo "Before footer"; ?>
+<?php include('components/footer.php'); ?>
+<?php echo "After footer"; ?>
     </body>
 
 </html>

@@ -1,33 +1,43 @@
 <?php
-    include '../components/connect.php';
-    if (session_status() === PHP_SESSION_NONE) session_start();
+include '../components/connect.php';
+if (session_status() === PHP_SESSION_NONE) session_start();
 
-    if (!isset($_SESSION['email'])) {
-        header('Location: login.php');
-        exit;
-    }
+if (!isset($_SESSION['email'])) {
+    header('Location: login.php');
+    exit;
+}
 
-    $email = $_SESSION['email'];
+$email = $_SESSION['email'];
 
-    $stmt = $conn->prepare("SELECT * FROM `doctors` WHERE email = ? LIMIT 1");
-    $stmt->execute([$email]);
-    $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
+/* ================= FETCH DOCTOR ================= */
+$stmt = $conn->prepare("SELECT * FROM `doctors` WHERE email = ? LIMIT 1");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
+$doctor = $result->fetch_assoc();
 
-    if (!$doctor) {
-        echo "<p>Doctor profile not found.</p>";
-        exit;
-    }
+if (!$doctor) {
+    echo "<p>Doctor profile not found.</p>";
+    exit;
+}
 
-    $stmt2 = $conn->prepare(
-        "SELECT p.patient_id, p.name, p.email, COUNT(a.appointment_id) AS appointments_count
-        FROM patients p
-        JOIN appointments a ON p.patient_id = a.patient_id
-        WHERE a.doctor_id = ?
-        GROUP BY p.patient_id
-        ORDER BY p.name ASC"
-    );
-    $stmt2->execute([$doctor['doctor_id']]);
-    $patients = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+/* ================= FETCH PATIENTS ================= */
+$stmt2 = $conn->prepare(
+    "SELECT p.patient_id, p.name, p.email, p.phone, COUNT(a.appointment_id) AS appointments_count
+     FROM patients p
+     JOIN appointments a ON p.patient_id = a.patient_id
+     WHERE a.doctor_id = ?
+     GROUP BY p.patient_id
+     ORDER BY p.name ASC"
+);
+$stmt2->bind_param("i", $doctor['doctor_id']);
+$stmt2->execute();
+$result2 = $stmt2->get_result();
+
+$patients = [];
+while ($row = $result2->fetch_assoc()) {
+    $patients[] = $row;
+}
 ?>
 
 <!DOCTYPE html>

@@ -1,152 +1,176 @@
 <?php
-    include 'components/connect.php';
+include 'components/connect.php';
 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+// Start session only if not started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Redirect if not logged in
+if (!isset($_SESSION['email'])) {
+    header('Location: login.php');
+    exit;
+}
+
+$email = $_SESSION['email'];
+
+// Fetch patient info
+$patient_stmt = $conn->prepare("SELECT patient_id, name FROM patients WHERE email = ? LIMIT 1");
+$patient_stmt->bind_param("s", $email);
+$patient_stmt->execute();
+$patient_result = $patient_stmt->get_result();
+$patient = $patient_result->fetch_assoc();
+$patient_stmt->close();
+
+if (!$patient) {
+    $_SESSION['message'] = "Patient profile not found.";
+    $_SESSION['msg_type'] = "error";
+    header('Location: profile.php');
+    exit;
+}
+
+$patient_id = $patient['patient_id'];
+$patient_name = $patient['name'];
+
+// Handle delete appointment
+if (isset($_POST['delete_appointment'])) {
+    $appointment_id = $_POST['appointment_id'];
+    $deleteStmt = $conn->prepare("DELETE FROM appointments WHERE appointment_id = ? AND patient_id = ?");
+    $deleteStmt->bind_param("ii", $appointment_id, $patient_id);
+    $deleteResult = $deleteStmt->execute();
+    $deleteStmt->close();
+
+    if ($deleteResult) {
+        $_SESSION['message'] = 'Appointment deleted successfully!';
+        $_SESSION['msg_type'] = 'success';
+    } else {
+        $_SESSION['message'] = 'Failed to delete appointment!';
+        $_SESSION['msg_type'] = 'error';
     }
 
-    if (!isset($_SESSION['email'])) {
-        header('Location: login.php');
-        exit;
-    }
+    header("Location: my_appointments.php");
+    exit;
+}
 
-    $email = $_SESSION['email'];
+// Handle edit appointment
+if (isset($_POST['update_appointment'])) {
+    $appointment_id = $_POST['appointment_id'];
+    $new_time = $_POST['appointment_time'];
 
-    $query = $conn->prepare("SELECT patient_id, name FROM patients WHERE email = ?");
-    $query->execute([$email]);
-    $patient = $query->fetch(PDO::FETCH_ASSOC);
-    $patient_id = $patient['patient_id'];
-    $patient_name = $patient['name'];
+    // Get current appointment details
+    $currentStmt = $conn->prepare("SELECT appointment_date, doctor_id FROM appointments WHERE appointment_id = ? AND patient_id = ?");
+    $currentStmt->bind_param("ii", $appointment_id, $patient_id);
+    $currentStmt->execute();
+    $currentResult = $currentStmt->get_result();
+    $currentAppointment = $currentResult->fetch_assoc();
+    $currentStmt->close();
 
-    // Handle delete appointment
-    if (isset($_POST['delete_appointment'])) {
-        $appointment_id = $_POST['appointment_id'];
-        $deleteStmt = $conn->prepare("DELETE FROM appointments WHERE appointment_id = ? AND patient_id = ?");
-        $deleteResult = $deleteStmt->execute([$appointment_id, $patient_id]);
-        if ($deleteResult) {
-            $_SESSION['message'] = 'Appointment deleted successfully!';
+    $appointment_date = $currentAppointment['appointment_date'];
+    $doctor_id = $currentAppointment['doctor_id'];
+
+    // Check if the new time is available
+    $timeCheckStmt = $conn->prepare("SELECT COUNT(*) as count FROM appointments WHERE doctor_id = ? AND appointment_date = ? AND appointment_time = ? AND appointment_id != ?");
+    $timeCheckStmt->bind_param("issi", $doctor_id, $appointment_date, $new_time, $appointment_id);
+    $timeCheckStmt->execute();
+    $timeResult = $timeCheckStmt->get_result()->fetch_assoc();
+    $timeCheckStmt->close();
+
+    if ($timeResult['count'] > 0) {
+        $_SESSION['message'] = 'This time slot is already booked. Please select another time.';
+        $_SESSION['msg_type'] = 'error';
+    } else {
+        $updateStmt = $conn->prepare("UPDATE appointments SET appointment_time = ? WHERE appointment_id = ? AND patient_id = ?");
+        $updateStmt->bind_param("sii", $new_time, $appointment_id, $patient_id);
+        $updateResult = $updateStmt->execute();
+        $updateStmt->close();
+
+        if ($updateResult) {
+            $_SESSION['message'] = 'Appointment updated successfully!';
             $_SESSION['msg_type'] = 'success';
         } else {
-            $_SESSION['message'] = 'Failed to delete appointment!';
+            $_SESSION['message'] = 'Failed to update appointment!';
             $_SESSION['msg_type'] = 'error';
         }
     }
 
-    // Handle edit appointment
-    if (isset($_POST['update_appointment'])) {
-        $appointment_id = $_POST['appointment_id'];
-        $new_time = $_POST['appointment_time'];
+    header("Location: my_appointments.php");
+    exit;
+}
 
-        // Get current appointment details
-        $currentStmt = $conn->prepare("
-            SELECT appointment_date, doctor_id 
-            FROM appointments 
-            WHERE appointment_id = ? AND patient_id = ?
-        ");
-        $currentStmt->execute([$appointment_id, $patient_id]);
-        $currentAppointment = $currentStmt->fetch(PDO::FETCH_ASSOC);
-        $appointment_date = $currentAppointment['appointment_date'];
-        $doctor_id = $currentAppointment['doctor_id'];
-
-        // Check if the new time is available
-        $timeCheckStmt = $conn->prepare("
-            SELECT COUNT(*) as count FROM appointments 
-            WHERE doctor_id = ? AND appointment_date = ? AND appointment_time = ? AND appointment_id != ?
-        ");
-        $timeCheckStmt->execute([$doctor_id, $appointment_date, $new_time, $appointment_id]);
-        $timeResult = $timeCheckStmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($timeResult['count'] > 0) {
-            $_SESSION['message'] = 'This time slot is already booked. Please select another time.';
-            $_SESSION['msg_type'] = 'error';
-        } else {
-            $updateStmt = $conn->prepare("UPDATE appointments SET appointment_time = ? WHERE appointment_id = ? AND patient_id = ?");
-            $updateResult = $updateStmt->execute([$new_time, $appointment_id, $patient_id]);
-            if ($updateResult) {
-                $_SESSION['message'] = 'Appointment updated successfully!';
-                $_SESSION['msg_type'] = 'success';
-            } else {
-                $_SESSION['message'] = 'Failed to update appointment!';
-                $_SESSION['msg_type'] = 'error';
-            }
-        }
-    }
-
-    // Fetch appointments
-    $stmt = $conn->prepare("
-        SELECT a.appointment_id, a.appointment_date, a.appointment_time, a.doctor_id, d.name AS doctor_name, d.availability, s.name AS specialty_name
-        FROM appointments a
-        JOIN doctors d ON a.doctor_id = d.doctor_id
-        JOIN specialties s ON d.specialty_id = s.specialty_id
-        WHERE a.patient_id = ?
-        ORDER BY a.appointment_date DESC, a.appointment_time DESC
-    ");
-    $stmt->execute([$patient_id]);
-    $appointments = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// Fetch appointments
+$stmt = $conn->prepare("
+    SELECT a.appointment_id, a.appointment_date, a.appointment_time, a.doctor_id, d.name AS doctor_name, d.availability, s.name AS specialty_name
+    FROM appointments a
+    JOIN doctors d ON a.doctor_id = d.doctor_id
+    JOIN specialties s ON d.specialty_id = s.specialty_id
+    WHERE a.patient_id = ?
+    ORDER BY a.appointment_date DESC, a.appointment_time DESC
+");
+$stmt->bind_param("i", $patient_id);
+$stmt->execute();
+$result = $stmt->get_result();
+$appointments = $result->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
 ?>
 
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>CareConnect - My Appointment</title>
+    <title>CareConnect - My Appointment</title>
 
-        <link rel="stylesheet" type="text/css" href="css/user.css">
+    <link rel="stylesheet" type="text/css" href="css/user.css">
+    <link rel="shortcut icon" href="assets/Fav.png" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
 
-        <link rel="shortcut icon" href="assets/Fav.png" type="image/svg+xml">
+<?php include('components/user_header.php'); ?>
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+<section class="myappointment-section">
+    <h1 class="heading">My Appointments</h1>
 
-        <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
-    </head>
+    <?php if(count($appointments) > 0): ?>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Doctor</th>
+                <th>Specialty</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach($appointments as $app): ?>
+            <tr>
+                <td><?= htmlspecialchars($app['appointment_date']) ?></td>
+                <td><?= htmlspecialchars($app['appointment_time']) ?></td>
+                <td><?= htmlspecialchars($app['doctor_name']) ?></td>
+                <td><?= htmlspecialchars($app['specialty_name']) ?></td>
+                <td class="actions-cell">
+                    <button class="receipt-btn" onclick="viewReceipt('<?= htmlspecialchars($app['appointment_id']) ?>', '<?= htmlspecialchars($app['doctor_name']) ?>', '<?= htmlspecialchars($app['specialty_name']) ?>', '<?= htmlspecialchars($app['appointment_date']) ?>', '<?= htmlspecialchars($app['appointment_time']) ?>')">
+                        <i class='bx bx-receipt'></i> Receipt
+                    </button>
+                    <button class="edit-btn" onclick="openEditModal('<?= htmlspecialchars($app['appointment_id']) ?>', '<?= htmlspecialchars($app['appointment_date']) ?>', '<?= htmlspecialchars($app['appointment_time']) ?>', '<?= htmlspecialchars($app['doctor_id']) ?>')">
+                        <i class='bx bx-edit'></i> Edit
+                    </button>
+                    <button class="delete-btn" onclick="deleteAppointment('<?= htmlspecialchars($app['appointment_id']) ?>')">
+                        <i class='bx bx-trash'></i> Delete
+                    </button>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php else: ?>
+        <p>You have no appointments booked.</p>
+    <?php endif; ?>
 
-    <body>
-
-        <?php include('components/user_header.php'); ?>
-
-        <section class="myappointment-section">
-            <h1 class="heading">My Appointments</h1>
-
-            <?php if(count($appointments) > 0): ?>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Doctor</th>
-                        <th>Specialty</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach($appointments as $app): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($app['appointment_date']) ?></td>
-                        <td><?= htmlspecialchars($app['appointment_time']) ?></td>
-                        <td><?= htmlspecialchars($app['doctor_name']) ?></td>
-                        <td><?= htmlspecialchars($app['specialty_name']) ?></td>
-                        <td class="actions-cell">
-                            <button class="receipt-btn" onclick="viewReceipt('<?= htmlspecialchars($app['appointment_id']) ?>', '<?= htmlspecialchars($app['doctor_name']) ?>', '<?= htmlspecialchars($app['specialty_name']) ?>', '<?= htmlspecialchars($app['appointment_date']) ?>', '<?= htmlspecialchars($app['appointment_time']) ?>')">
-                                <i class='bx bx-receipt'></i> Receipt
-                            </button>
-                            <button class="edit-btn" onclick="openEditModal('<?= htmlspecialchars($app['appointment_id']) ?>', '<?= htmlspecialchars($app['appointment_date']) ?>', '<?= htmlspecialchars($app['appointment_time']) ?>', '<?= htmlspecialchars($app['doctor_id']) ?>')">
-                                <i class='bx bx-edit'></i> Edit
-                            </button>
-                            <button class="delete-btn" onclick="deleteAppointment('<?= htmlspecialchars($app['appointment_id']) ?>')">
-                                <i class='bx bx-trash'></i> Delete
-                            </button>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-            <?php else: ?>
-                <p>You have no appointments booked.</p>
-            <?php endif; ?>
-
-            <!-- Receipt Modal -->
+    <!-- Receipt Modal -->
             <div id="receiptModal" class="modal">
                 <div class="modal-content" id="receiptContent">
                     <span class="close" onclick="closeModal()">&times;</span>
@@ -189,12 +213,9 @@
                     </form>
                 </div>
             </div>
+</section>
 
-        </section>
-
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
+    
         <script>
         let currentReceipt = {};
 
@@ -383,11 +404,13 @@
         }
         </script>
 
-        <?php include('components/alert.php'); ?>
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <?php include('components/footer.php'); ?>
+<?php include('components/alert.php'); ?>
+<?php include('components/footer.php'); ?>
+<script src="js/user.js"></script>
 
-        <script src="js/user.js"></script>
-        
-    </body>
+</body>
 </html>

@@ -1,58 +1,81 @@
 <?php
-    include '../components/connect.php';
+include '../components/connect.php';
 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
-    ini_set('display_errors', '1');
+error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+ini_set('display_errors', '1');
 
-    $session_email = $_SESSION['doctor_email'] ?? $_SESSION['email'] ?? null;
+$session_email = $_SESSION['doctor_email'] ?? $_SESSION['email'] ?? null;
 
-    if (!$session_email) {
-        header("Location: login.php");
-        exit();
-    }
+if (!$session_email) {
+    header("Location: login.php");
+    exit();
+}
 
-    $stmt = $conn->prepare("
-        SELECT d.doctor_id, d.name, d.image, d.created_at, s.name AS specialty_name
-        FROM doctors d
-        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-        WHERE d.email = ?
-        LIMIT 1
-    ");
-    $stmt->execute([$session_email]);
-    $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
+/* ===== FETCH DOCTOR ===== */
+$stmt = $conn->prepare("
+    SELECT d.doctor_id, d.name, d.image, d.created_at, s.name AS specialty_name
+    FROM doctors d
+    LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+    WHERE d.email = ?
+    LIMIT 1
+");
 
-    $doctor_name = $doctor['name'] ?? '';
-    $doctor_specialty = $doctor['specialty_name'] ;
+$stmt->bind_param("s", $session_email);
+$stmt->execute();
 
+$stmt->bind_result($doctor_id, $doctor_name, $doctor_image_db, $doctor_created, $doctor_specialty);
+$stmt->fetch();
+$stmt->close();
 
-    if (!$doctor) {
-        header("Location: login.php");
-        exit();
-    }
+if (!$doctor_id) {
+    header("Location: login.php");
+    exit();
+}
 
-    $fsImagePath = __DIR__ . '/../uploaded_files/' . ($doctor['image'] ?? '');
-    $doctor_image = (!empty($doctor['image']) && file_exists($fsImagePath))
-        ? '../uploaded_files/' . rawurlencode($doctor['image'])
-        : '../assets/default_doctor.png';
+/* ===== IMAGE PATH ===== */
+$fsImagePath = __DIR__ . '/../uploaded_files/' . ($doctor_image_db ?? '');
 
-    $total = $upcoming = $completed = $canceled = 0;
-    if (!empty($doctor_id)) {
-        $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ?");
-        $q->execute([$doctor_id]); $total = (int)$q->fetchColumn();
+$doctor_image = (!empty($doctor_image_db) && file_exists($fsImagePath))
+    ? '../uploaded_files/' . rawurlencode($doctor_image_db)
+    : '../assets/default_doctor.png';
 
-        $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND status = 'upcoming'");
-        $q->execute([$doctor_id]); $upcoming = (int)$q->fetchColumn();
+/* ===== APPOINTMENT COUNTS ===== */
+$total = $upcoming = $completed = $canceled = 0;
 
-        $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND status = 'completed'");
-        $q->execute([$doctor_id]); $completed = (int)$q->fetchColumn();
+if (!empty($doctor_id)) {
 
-        $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND status = 'canceled'");
-        $q->execute([$doctor_id]); $canceled = (int)$q->fetchColumn();
-    }
+    $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ?");
+    $q->bind_param("s", $doctor_id);
+    $q->execute();
+    $q->bind_result($total);
+    $q->fetch();
+    $q->close();
+
+    $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND status = 'upcoming'");
+    $q->bind_param("s", $doctor_id);
+    $q->execute();
+    $q->bind_result($upcoming);
+    $q->fetch();
+    $q->close();
+
+    $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND status = 'completed'");
+    $q->bind_param("s", $doctor_id);
+    $q->execute();
+    $q->bind_result($completed);
+    $q->fetch();
+    $q->close();
+
+    $q = $conn->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND status = 'canceled'");
+    $q->bind_param("s", $doctor_id);
+    $q->execute();
+    $q->bind_result($canceled);
+    $q->fetch();
+    $q->close();
+}
 ?>
 <!DOCTYPE html>
 <html>

@@ -1,71 +1,72 @@
-<?php 
-    include_once __DIR__ . '/connect.php';
+<?php
+include_once __DIR__ . '/connect.php';
+
+session_start();
+$fetch_profile = null;
+
+if (isset($_SESSION['email'])) {
+    $email = $_SESSION['email'];
     
-    session_start();
-
-    $fetch_profile = null;
-
-    if (isset($_SESSION['email'])) {
-        $email = $_SESSION['email']; 
-
-        $select_profile = $conn->prepare("SELECT * FROM `patients` WHERE email = ?");
-        $select_profile->execute([$email]);
-
-        if ($select_profile->rowCount() > 0) {
-            $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
-        }
-    }
-    if (isset($_SESSION['email'])) {
-        $email = $_SESSION['email']; 
-        $stmt = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
-        $stmt->execute([$email]);
-        $patient = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($patient) {
-            $patient_id = $patient['patient_id']; 
-        } else {
-            $patient_id = ''; 
-        }
-    } else {
-        $patient_id = ''; 
+    // Fetch patient profile
+    $stmt = $conn->prepare("SELECT * FROM `patients` WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($result->num_rows > 0) {
+        $fetch_profile = $result->fetch_assoc();
     }
 
-    
-    if (isset($_GET['query'])) {
-        $query = trim($_GET['query']);
+    // Fetch patient ID
+    $stmt2 = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
+    $stmt2->bind_param("s", $email);
+    $stmt2->execute();
+    $res2 = $stmt2->get_result();
+    $patient = $res2->fetch_assoc();
+    $patient_id = $patient ? $patient['patient_id'] : '';
+} else {
+    $patient_id = '';
+}
 
-        $stmt = $conn->prepare("
-            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
-            FROM doctors d
-            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-            WHERE d.name LIKE ?
-            ORDER BY d.name ASC
-        ");
-        $stmt->execute(['%' . $query . '%']);
-        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } else {
-        $stmt = $conn->prepare("
-            SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
-            FROM doctors d
-            LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-            ORDER BY d.name ASC
-        ");
-        $stmt->execute();
-        $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
+// Fetch doctors
+if (isset($_GET['query'])) {
+    $query = "%" . trim($_GET['query']) . "%";
+    $stmt = $conn->prepare("
+        SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
+        FROM doctors d
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+        WHERE d.name LIKE ?
+        ORDER BY d.name ASC
+    ");
+    $stmt->bind_param("s", $query);
+} else {
+    $stmt = $conn->prepare("
+        SELECT d.doctor_id, d.name AS doctor_name, d.fee, d.availability, d.image, s.name AS specialty_name
+        FROM doctors d
+        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+        ORDER BY d.name ASC
+    ");
+}
+
+$stmt->execute();
+$result = $stmt->get_result();
+$doctors = [];
+while ($row = $result->fetch_assoc()) {
+    $doctors[] = $row;
+}
 ?>
+
 
 <header>
     <section class="header">
-        <a href="home.php" class="logo">
+        <a href="index.php" class="logo">
             <img src="assets/Logo.png" width="130px">
         </a>
 
         <?php $page = basename($_SERVER['PHP_SELF']); ?>
         <nav class="navbar">
-            <a href="home.php" class="<?= $page == 'home.php' ? 'active' : '' ?>">Home</a>
+            <a href="index.php" class="<?= $page == 'index.php' ? 'active' : '' ?>">Home</a>
             <a href="about.php" class="<?= $page == 'about.php' ? 'active' : '' ?>">About</a>
-            <a href="doctor.php" class="<?= $page == 'doctor.php' ? 'active' : '' ?>">Doctors</a>
+            <a href="/doctor.php" class="<?= $page == 'doctor.php' ? 'active' : '' ?>">Doctors</a>
             <a href="contact.php" class="<?= $page == 'contact.php' ? 'active' : '' ?>">Contact</a>
         </nav>
 

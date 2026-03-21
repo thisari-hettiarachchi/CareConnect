@@ -7,13 +7,22 @@
         SELECT d.doctor_id, d.name AS doctor_name, d.availability, d.image, s.name AS specialty_name
         FROM doctors d
         LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-        WHERE FIND_IN_SET(:day, d.availability)
+        WHERE FIND_IN_SET(?, d.availability)
         ORDER BY d.created_at DESC
         LIMIT 6
     ");
-    $stmt->execute([':day' => $currentDay]);
-    $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $stmt->bind_param("s", $currentDay);
+
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    $doctors = [];
+    while ($row = $result->fetch_assoc()) {
+        $doctors[] = $row;
+    }
 ?>
+
 
 <section class="doctors-section">
     <h1 class="heading">Top Doctors</h1>

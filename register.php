@@ -1,32 +1,65 @@
 <?php
-    include 'components/connect.php';
+ob_start();
 
-    if ($_SERVER['REQUEST_METHOD'] == "POST") {
-        $patient_id = unique_id();
-        $name = $_POST['name'];
-        $email = $_POST['email'];
-        $pass = $_POST['pass'];
-        $cpass = $_POST['cpass'];
+include 'components/connect.php';
 
-        $stmt = $conn->prepare("SELECT * FROM patients WHERE email = ? LIMIT 1");
-        $stmt->execute([$email]);
-        $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-        if ($existing_user) {
-            $warning_msg[] = "Email is already registered.";
+function unique_id() {
+    return bin2hex(random_bytes(8)); 
+}
+
+$warning_msg = [];
+$success_msg = [];
+
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+
+    $patient_id = unique_id();
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $pass = $_POST['pass'];
+    $cpass = $_POST['cpass'];
+
+    /* ===== CHECK EXISTING USER ===== */
+    $stmt = $conn->prepare("SELECT patient_id FROM patients WHERE email = ? LIMIT 1");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $stmt->store_result();
+
+    if ($stmt->num_rows > 0) {
+
+        $warning_msg[] = "Email is already registered.";
+
+    } else {
+
+        if ($pass !== $cpass) {
+
+            $warning_msg[] = "Passwords do not match.";
+
         } else {
-            if ($pass !== $cpass) {
-                $warning_msg[] = "Passwords do not match.";
-            } else {
-                $stmt = $conn->prepare("INSERT INTO patients (patient_id, name, email, password) VALUES ( ?, ?, ?, ?)");
-                $stmt->execute([$patient_id, $name, $email, $pass]);
 
+            /* ===== HASH PASSWORD ===== */
+            $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
+
+            /* ===== INSERT USER ===== */
+            $stmt = $conn->prepare("INSERT INTO patients (patient_id, name, email, password) VALUES (?, ?, ?, ?)");
+            $stmt->bind_param("ssss", $patient_id, $name, $email, $hashed_pass);
+
+            if ($stmt->execute()) {
                 $success_msg[] = "Successfully registered! Please login.";
+                header("Location: login.php");
+                exit;
+            } else {
+                $warning_msg[] = "Registration failed: " . $conn->error;
             }
         }
     }
-?>
 
+    $stmt->close();
+}
+?>
 
 <!DOCTYPE html>
 <html>

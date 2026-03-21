@@ -1,109 +1,105 @@
 <?php
-    include '../components/connect.php';
+include '../components/connect.php';
 
-    if (session_status() === PHP_SESSION_NONE) {
-        ini_set('session.cookie_lifetime', 86400);
-        ini_set('session.gc_maxlifetime', 86400);
-        session_set_cookie_params(86400);
-        session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['email'])) {
+    header('Location: login.php');
+    exit;
+}
+
+$email = $_SESSION['email'];
+
+/* ================= FETCH DOCTOR ================= */
+$stmt = $conn->prepare("
+    SELECT d.*, s.name AS specialty_name
+    FROM doctors d
+    LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
+    WHERE d.email = ? LIMIT 1
+");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
+$doctor = $result->fetch_assoc();
+
+if (!$doctor) {
+    echo "Doctor not found";
+    exit;
+}
+
+/* ================= VARIABLES ================= */
+$doctor_name = $doctor['name'];
+$doctor_specialty_id = $doctor['specialty_id'];
+$doctor_availability = $doctor['availability'];
+$doctor_fee = $doctor['fee'];
+$doctor_image = $doctor['image'];
+$doctor_about = $doctor['about'];
+
+/* ================= FETCH SPECIALTIES ================= */
+$specialties = [];
+$res = $conn->query("SELECT specialty_id, name FROM specialties ORDER BY name");
+while ($row = $res->fetch_assoc()) {
+    $specialties[] = $row;
+}
+
+/* ================= UPDATE ================= */
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $name = trim($_POST['name']);
+    $specialty_id = $_POST['specialty_id'];
+    $availability = isset($_POST['availability']) ? implode(',', $_POST['availability']) : '';
+    $fee = $_POST['fee'];
+    $about = $_POST['about'];
+
+    $current_password = $_POST['current_password'];
+    $new_password = $_POST['new_password'];
+    $confirm_password = $_POST['confirm_password'];
+
+    /* IMAGE */
+    if (!empty($_FILES['image']['name'])) {
+        $img_ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
+        $allowed = ['jpg','jpeg','png','webp'];
+
+        if (in_array($img_ext, $allowed)) {
+            $new_img = uniqid() . '.' . $img_ext;
+            move_uploaded_file($_FILES['image']['tmp_name'], "../uploaded_files/$new_img");
+            $doctor_image = $new_img;
+        }
     }
 
-    if (!isset($_SESSION['email'])) {
-        header('Location: login.php');
-        exit;
-    }
-
-    $email = $_SESSION['email'];
-
-    $stmt = $conn->prepare("
-        SELECT d.*, s.name AS specialty_name
-        FROM doctors d
-        LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
-        WHERE d.email = ? LIMIT 1
+    /* UPDATE PROFILE */
+    $update = $conn->prepare("
+        UPDATE doctors 
+        SET name=?, specialty_id=?, availability=?, fee=?, image=?, about=? 
+        WHERE email=?
     ");
-    $stmt->execute([$email]);
-    $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
+    $update->bind_param("sisssss", $name, $specialty_id, $availability, $fee, $doctor_image, $about, $email);
+    $update->execute();
 
-    if (!$doctor) {
-        $error_msg[] = "<p>Doctor profile not found.</p>";
-        exit;
-    }
+    /* PASSWORD UPDATE */
+    if (!empty($current_password)) {
+        if (password_verify($current_password, $doctor['password'])) {
 
-    $doctor_name        = $doctor['name'];
-    $doctor_specialty   = $doctor['specialty_name'];
-    $doctor_specialty_id = $doctor['specialty_id'];
-    $doctor_availability = $doctor['availability'];
-    $doctor_fee         = $doctor['fee'];
-    $doctor_image       = $doctor['image'];
-    $doctor_about       = $doctor['about'];
+            if ($new_password === $confirm_password && strlen($new_password) >= 6) {
+                $hashed = password_hash($new_password, PASSWORD_DEFAULT);
 
-    $message = '';
-    $specialties = $conn->query("SELECT specialty_id, name FROM specialties ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $name         = trim($_POST['name']);
-        $specialty_id = $_POST['specialty_id'] ?? null;
-        $availability = isset($_POST['availability']) ? implode(',', $_POST['availability']) : '';
-        $fee          = trim($_POST['fee']);
-        $about        = trim($_POST['about']);
-
-        $current_password = $_POST['current_password'] ?? '';
-        $new_password     = $_POST['new_password'] ?? '';
-        $confirm_password = $_POST['confirm_password'] ?? '';
-
-        if (isset($_FILES['image']) && $_FILES['image']['name'] != '') {
-            $img_name = $_FILES['image']['name'];
-            $img_tmp  = $_FILES['image']['tmp_name'];
-            $img_ext  = pathinfo($img_name, PATHINFO_EXTENSION);
-            $allowed_ext = ['jpg','jpeg','png','webp'];
-
-            if (in_array(strtolower($img_ext), $allowed_ext)) {
-                $new_img_name = uniqid() . '.' . $img_ext;
-                move_uploaded_file($img_tmp, '../uploaded_files/' . $new_img_name);
-                $doctor_image = $new_img_name;
-            } else {
-                $error_msg[] = "Invalid image format. Only JPG, JPEG, PNG, and WEBP allowed.";
+                $stmt = $conn->prepare("UPDATE doctors SET password=? WHERE email=?");
+                $stmt->bind_param("ss", $hashed, $email);
+                $stmt->execute();
             }
-        }
-
-        if (empty($error_msg)) {
-            $update = $conn->prepare("
-                UPDATE doctors 
-                SET name=?, specialty_id=?, availability=?, fee=?, image=?, about=? 
-                WHERE email=?
-            ");
-            $update->execute([$name, $specialty_id, $availability, $fee, $doctor_image, $about, $email]);
-            $success_msg[] = "Profile updated successfully!";
-        }
-
-        if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {
-            if (!password_verify($current_password, $doctor['password'])) {
-                $error_msg[] = "Current password is incorrect.";
-            }
-            if (strlen($new_password) < 6) {
-                $error_msg[] = "New password must be at least 6 characters.";
-            }
-            if ($new_password !== $confirm_password) {
-                $error_msg[] = "New passwords do not match.";
-            }
-
-            if (empty($error_msg)) {
-                $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-                $update_pass = $conn->prepare("UPDATE doctors SET password=? WHERE email=?");
-                $update_pass->execute([$hashed_password, $email]);
-                $message .= " Password updated successfully!";
-            }
-        }
-
-        if (empty($error_msg)) {
-            header("Location: profile.php");
-            exit();
         }
     }
 
-    $doctor_image_path = (!empty($doctor_image) && file_exists('../uploaded_files/' . $doctor_image))
-        ? '../uploaded_files/' . htmlspecialchars($doctor_image)
-        : '../assets/default_doctor.png';
+    header("Location: profile.php");
+    exit;
+}
+
+/* IMAGE PATH */
+$doctor_image_path = (!empty($doctor_image) && file_exists('../uploaded_files/' . $doctor_image))
+    ? '../uploaded_files/' . $doctor_image
+    : '../assets/default_doctor.png';
 ?>
 
 

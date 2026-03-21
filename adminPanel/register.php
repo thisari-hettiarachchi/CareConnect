@@ -1,36 +1,60 @@
 <?php
-    include '../components/connect.php';
+ob_start();
 
+include '../components/connect.php';
+
+if (session_status() === PHP_SESSION_NONE) {
     session_start();
+}
 
-    function unique_id() {
-        return bin2hex(random_bytes(8)); 
-    }
+function unique_id() {
+    return bin2hex(random_bytes(8)); 
+}
 
-    if ($_SERVER['REQUEST_METHOD'] == "POST") {
-        $admin_id = unique_id();
-        $name = trim($_POST['name'] ?? '');
-        $email = trim($_POST['email'] ?? '');
-        $pass = $_POST['pass'] ?? '';
-        $cpass = $_POST['cpass'] ?? '';
+$warning_msg = [];
+$success_msg = [];
 
-        $stmt = $conn->prepare("SELECT * FROM admins WHERE email = ?");
-        $stmt->execute([$email]);
-        $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
-        if ($existing_user) {
-            $warning_msg[] = "Email is already registered.";
-        } elseif ($pass !== $cpass) {
-            $warning_msg[] = "Passwords do not match.";
-        } else {
-            $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
+    $admin_id = unique_id();
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $pass = $_POST['pass'] ?? '';
+    $cpass = $_POST['cpass'] ?? '';
 
-            $stmt = $conn->prepare("INSERT INTO admins (admin_id, username, email, password) VALUES ( ?, ?, ?, ?)");
-            $stmt->execute([$admin_id, $name, $email, $hashed_pass]);
+    /* ===== CHECK EXISTING EMAIL ===== */
+    $stmt = $conn->prepare("SELECT admin_id FROM admins WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $stmt->store_result();
+
+    if ($stmt->num_rows > 0) {
+
+        $warning_msg[] = "Email is already registered.";
+
+    } elseif ($pass !== $cpass) {
+
+        $warning_msg[] = "Passwords do not match.";
+
+    } else {
+
+        $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
+
+        /* ===== INSERT ADMIN ===== */
+        $stmt = $conn->prepare("INSERT INTO admins (admin_id, username, email, password) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("ssss", $admin_id, $name, $email, $hashed_pass);
+
+        if ($stmt->execute()) {
             $success_msg[] = "Successfully registered! Please login.";
             header("Location: login.php");
+            exit;
+        } else {
+            $warning_msg[] = "Registration failed: " . $conn->error;
         }
     }
+
+    $stmt->close();
+}
 ?>
 
 

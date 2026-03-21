@@ -1,23 +1,34 @@
 <?php
-    $db_name = 'mysql:host=localhost;dbname=careconnect';
-    $user_name = 'root';
-    $user_password = '';
+if ($_SERVER['HTTP_HOST'] == 'localhost') {
+    // Local database
+    $servername = "localhost";
+    $username   = "root";
+    $password   = "";
+    $dbname     = "careconnect";
+} else {
+    // Live database
+    $servername = "sql112.infinityfree.com";
+    $username   = "if0_41100688";
+    $password   = "kU67BhwFVgIbYnB";
+    $dbname     = "if0_41100688_careconnect";
+}
 
-    try {
-        $conn = new PDO($db_name, $user_name, $user_password);
-    } catch (PDOException $e) {
-        die("Connection failed: " . $e->getMessage());
-    }
+// MySQLi connection
+$conn = mysqli_connect($servername, $username, $password, $dbname);
 
-    if (!function_exists('unique_id')) {
-        function unique_id() {
-            $chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-            $charLength = strlen($chars);
-            $randomString = '';
-            for ($i = 0; $i < 20; $i++) {
-                $randomString .= $chars[mt_rand(0, $charLength - 1)];
-            }
-            return $randomString;
+if (!$conn) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
+
+// Unique ID function
+if (!function_exists('unique_id')) {
+    function unique_id() {
+        $chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $randomString = '';
+        for ($i = 0; $i < 20; $i++) {
+            $randomString .= $chars[rand(0, strlen($chars) - 1)];
         }
+        return $randomString;
     }
+}
 ?>

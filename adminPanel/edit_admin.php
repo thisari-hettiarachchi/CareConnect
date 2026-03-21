@@ -1,113 +1,151 @@
 <?php
-    include '../components/connect.php';
+ob_start(); // جلوگیری از header error
 
-    if (session_status() === PHP_SESSION_NONE) {
-        ini_set('session.cookie_lifetime', 86400); 
-        ini_set('session.gc_maxlifetime', 86400);  
-        session_set_cookie_params(86400);
-        session_start(); 
+include '../components/connect.php';
+
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.cookie_lifetime', 86400); 
+    ini_set('session.gc_maxlifetime', 86400);  
+    session_set_cookie_params(86400);
+    session_start(); 
+}
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+if (!isset($_SESSION['email'])) {
+    header('Location: login.php');
+    exit;
+}
+
+$email = $_SESSION['email'];
+
+/* ===== FETCH ADMIN (NO get_result) ===== */
+$stmt = $conn->prepare("SELECT admin_id, username, email, password, image FROM admins WHERE email = ? LIMIT 1");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+
+$stmt->bind_result($admin_id, $username_db, $email_db, $password_db, $image_db);
+
+if (!$stmt->fetch()) {
+    echo "<p>Admin profile not found.</p>";
+    exit;
+}
+$stmt->close();
+
+$admin = [
+    'admin_id' => $admin_id,
+    'username' => $username_db,
+    'email' => $email_db,
+    'password' => $password_db,
+    'image' => $image_db
+];
+
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $username = trim($_POST['username']);
+    $current_password = $_POST['current_password'];
+    $new_password = $_POST['new_password'];
+    $confirm_password = $_POST['confirm_password'];
+
+    if (empty($username)) {
+        $errors[] = "Username is required.";
     }
 
-    if (!isset($_SESSION['email'])) {
-        header('Location: login.php');
-        exit;
-    }
+    /* ===== PASSWORD VALIDATION ===== */
+    if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {
 
-    $email = $_SESSION['email'];
-
-    $stmt = $conn->prepare("SELECT * FROM admins WHERE email = ? LIMIT 1");
-    $stmt->execute([$email]);
-    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$admin) {
-        echo "<p>Admin profile not found.</p>";
-        exit;
-    }
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $username = trim($_POST['username']);
-        $current_password = $_POST['current_password'];
-        $new_password = $_POST['new_password'];
-        $confirm_password = $_POST['confirm_password'];
-
-        $errors = [];
-
-        if (empty($username)) {
-            $errors[] = "Username is required.";
+        if (!password_verify($current_password, $admin['password'])) {
+            $errors[] = "Current password is incorrect.";
         }
 
-        if (!empty($current_password) || !empty($new_password) || !empty($confirm_password)) {
-            if (!password_verify($current_password, $admin['password'])) {
-                $errors[] = "Current password is incorrect.";
-            }
-            if (strlen($new_password) < 6) {
-                $errors[] = "New password must be at least 6 characters.";
-            }
-            if ($new_password !== $confirm_password) {
-                $errors[] = "New passwords do not match.";
-            }
+        if (!empty($new_password) && strlen($new_password) < 6) {
+            $errors[] = "New password must be at least 6 characters.";
         }
 
-        $image_name = $admin['image']; 
-        if (!empty($_FILES['image']['name'])) {
-            $image_tmp = $_FILES['image']['tmp_name'];
-            $image_size = $_FILES['image']['size'];
-            $image_ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
-            $allowed_ext = ['jpg', 'jpeg', 'png', 'gif'];
+        if ($new_password !== $confirm_password) {
+            $errors[] = "New passwords do not match.";
+        }
+    }
 
-            if (!in_array($image_ext, $allowed_ext)) {
-                $errors[] = "Invalid image format. Only JPG, PNG, GIF allowed.";
-            } elseif ($image_size > 5 * 1024 * 1024) {
-                $errors[] = "Image size must be less than 5MB.";
-            } else {
-                $image_name = uniqid() . "." . $image_ext;
-                $image_path = "../uploaded_files/" . $image_name;
-                move_uploaded_file($image_tmp, $image_path);
+    /* ===== IMAGE UPLOAD ===== */
+    $image_name = $admin['image'];
+
+    if (!empty($_FILES['image']['name'])) {
+
+        $image_tmp = $_FILES['image']['tmp_name'];
+        $image_size = $_FILES['image']['size'];
+        $image_ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
+
+        $allowed_ext = ['jpg', 'jpeg', 'png', 'gif'];
+
+        if (!in_array($image_ext, $allowed_ext)) {
+            $errors[] = "Invalid image format.";
+        } elseif ($image_size > 5 * 1024 * 1024) {
+            $errors[] = "Image must be less than 5MB.";
+        } else {
+
+            $image_name = uniqid() . "." . $image_ext;
+            $image_path = "../uploaded_files/" . $image_name;
+
+            if (move_uploaded_file($image_tmp, $image_path)) {
 
                 if (!empty($admin['image']) && file_exists("../uploaded_files/" . $admin['image'])) {
                     unlink("../uploaded_files/" . $admin['image']);
                 }
+
+            } else {
+                $errors[] = "Failed to upload image.";
             }
-        }
-
-        if (empty($errors)) {
-            try {
-                if (!empty($new_password)) {
-                    $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-                    $update_stmt = $conn->prepare("
-                        UPDATE admins 
-                        SET username = ?, password = ?, image = ? 
-                        WHERE admin_id = ?
-                    ");
-                    $update_stmt->execute([$username, $hashed_password, $image_name, $admin['admin_id']]);
-                } else {
-                    $update_stmt = $conn->prepare("
-                        UPDATE admins 
-                        SET username = ?, image = ? 
-                        WHERE admin_id = ?
-                    ");
-                    $update_stmt->execute([$username, $image_name, $admin['admin_id']]);
-                }
-
-                $_SESSION['success_msg'] = "Profile updated successfully!";
-                header('Location: profile.php');
-                exit;
-
-            } catch (PDOException $e) {
-                $errors[] = "Database error: " . $e->getMessage();
-            }
-        }
-
-        if (!empty($errors)) {
-            $_SESSION['error_msg'] = implode('<br>', $errors);
         }
     }
 
-    $admin_image = (!empty($admin['image']) && file_exists('../uploaded_files/' . $admin['image']))
-        ? '../uploaded_files/' . htmlspecialchars($admin['image'])
-        : '../assets/default.png';
+    /* ===== UPDATE DATABASE ===== */
+    if (empty($errors)) {
 
-    include('../components/admin_header.php');
+        if (!empty($new_password)) {
+
+            $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+
+            $update_stmt = $conn->prepare(
+                "UPDATE admins SET username = ?, password = ?, image = ? WHERE admin_id = ?"
+            );
+            $update_stmt->bind_param("sssi", $username, $hashed_password, $image_name, $admin['admin_id']);
+
+        } else {
+
+            $update_stmt = $conn->prepare(
+                "UPDATE admins SET username = ?, image = ? WHERE admin_id = ?"
+            );
+            $update_stmt->bind_param("ssi", $username, $image_name, $admin['admin_id']);
+        }
+
+        if ($update_stmt && $update_stmt->execute()) {
+
+            $_SESSION['success_msg'] = "Profile updated successfully!";
+            header('Location: profile.php');
+            exit;
+
+        } else {
+            $errors[] = "Database error: " . $conn->error;
+        }
+
+        $update_stmt->close();
+    }
+
+    if (!empty($errors)) {
+        $_SESSION['error_msg'] = implode('<br>', $errors);
+    }
+}
+
+/* ===== IMAGE PATH ===== */
+$admin_image = (!empty($admin['image']) && file_exists('../uploaded_files/' . $admin['image']))
+    ? '../uploaded_files/' . htmlspecialchars($admin['image'])
+    : '../assets/default.png';
+
+include('../components/admin_header.php');
 ?>
 
 <!DOCTYPE html>

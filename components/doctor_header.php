@@ -1,28 +1,38 @@
 <?php
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+include_once __DIR__ . '/connect.php';
+
+$session_email = $_SESSION['doctor_email'] ?? $_SESSION['email'] ?? null;
+
+$fetch_profile = null;
+
+if ($session_email) {
+
+    /* ===== MYSQLI FIX ===== */
+    $select_profile = $conn->prepare("SELECT doctor_id, name, email, image FROM doctors WHERE email = ? LIMIT 1");
+    $select_profile->bind_param("s", $session_email);
+    $select_profile->execute();
+
+    $result = $select_profile->get_result();
+
+    if ($result->num_rows > 0) {
+        $fetch_profile = $result->fetch_assoc();
     }
 
-    include_once __DIR__ . '/connect.php';
+    $select_profile->close();
+}
 
-    $session_email = $_SESSION['doctor_email'] ?? $_SESSION['email'] ?? null;
-
-    $fetch_profile = null;
-    if ($session_email) {
-        $select_profile = $conn->prepare("SELECT doctor_id, name, email, image FROM doctors WHERE email = ? LIMIT 1");
-        $select_profile->execute([$session_email]);
-        if ($select_profile->rowCount() > 0) {
-            $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
-        }
+/* ===== IMAGE FUNCTION (UNCHANGED) ===== */
+function doctor_image_url($imageName) {
+    $fsPath = __DIR__ . '/../uploaded_files/' . ($imageName ?? '');
+    if (!empty($imageName) && file_exists($fsPath)) {
+        return '../uploaded_files/' . rawurlencode($imageName);
     }
-
-    function doctor_image_url($imageName) {
-        $fsPath = __DIR__ . '/../uploaded_files/' . ($imageName ?? '');
-        if (!empty($imageName) && file_exists($fsPath)) {
-            return '../uploaded_files/' . rawurlencode($imageName);
-        }
-        return '../assets/default_doctor.png';
-    }
+    return '../assets/default_doctor.png';
+}
 ?>
 
 <header>

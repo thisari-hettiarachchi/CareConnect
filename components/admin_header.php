@@ -1,22 +1,25 @@
 <?php 
-    include_once '../components/connect.php';
+include_once '../components/connect.php';
 
-    if (session_status() == PHP_SESSION_NONE) {
-        session_start();
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
+$fetch_profile = null;
+
+if (isset($_SESSION['email'])) {
+    $email = $_SESSION['email'];
+
+    // MySQLi prepared statement
+    $select_profile = $conn->prepare("SELECT * FROM `admins` WHERE email = ?");
+    $select_profile->bind_param("s", $email);
+    $select_profile->execute();
+
+    $result = $select_profile->get_result(); // get result set
+    if ($result && $result->num_rows > 0) {
+        $fetch_profile = $result->fetch_assoc();
     }
-
-    $fetch_profile = null;
-
-    if (isset($_SESSION['email'])) {
-        $email = $_SESSION['email']; 
-
-        $select_profile = $conn->prepare("SELECT * FROM `admins` WHERE email = ?");
-        $select_profile->execute([$email]);
-
-        if ($select_profile->rowCount() > 0) {
-            $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
-        }
-    }
+}
 ?>
 
 <header>
@@ -29,22 +32,18 @@
     </div>
 
     <div class="profile-detail">
-        <?php 
-            if ($fetch_profile) {
-        ?>
+        <?php if ($fetch_profile): ?>
             <img src="<?= !empty($fetch_profile['image']) && file_exists('../uploaded_files/' . $fetch_profile['image']) ? '../uploaded_files/' . $fetch_profile['image'] : '../assets/default.png'; ?>" class="logo-img" width="100">
             <p><?= $fetch_profile['username']; ?></p>
             <div class="flex-btn">
                 <a href="profile.php" class="btn">Profile</a>
                 <a href="../components/admin_logout.php" onclick="return confirm('Logout from this website?');" class="btn">Logout</a>
             </div>
-        <?php } else { ?>
+        <?php else: ?>
             <p>Profile not found.</p>
-        <?php } ?>
+        <?php endif; ?>
     </div>
-
 </header>
-
 
 <div class="sidebar-container">
     <div class="sidebar">

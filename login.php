@@ -6,7 +6,6 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $email = isset($_POST['email']) ? trim($_POST['email']) : '';
         $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
@@ -15,13 +14,15 @@
         if (empty($email) || empty($pass)) {
             $error_msg[] = "Please fill both email and password.";
         } else {
-            $sql = "SELECT email, password FROM patients WHERE email = :email";
+            // Fixed mysqli prepared statement
+            $sql = "SELECT patient_id, email, password FROM patients WHERE email = ?";
             $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->bind_param("s", $email);
             $stmt->execute();
+            $result = $stmt->get_result();
 
-            if ($stmt->rowCount() > 0) {
-                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            if ($result->num_rows > 0) {
+                $row = $result->fetch_assoc();
                 
                 if ($pass === $row['password']) {
                     $_SESSION['email'] = $row['email'];
@@ -29,7 +30,7 @@
                     setcookie('email', $row['email'], time() + (86400 * 30), "/"); 
                     setcookie('patient_id', $row['patient_id'], time() + (86400 * 30), "/"); 
                     
-                    header("Location: home.php");
+                    header("Location: index.php");
                     exit();
                 } else {
                     $error_msg[] = "Invalid password. Please try again.";

@@ -1,8 +1,14 @@
 <?php
-    $stmt = $conn->query("SELECT * FROM testimonials ORDER BY created_at DESC");
-    $testimonials = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
+// Fetch testimonials using mysqli
+$stmt = $conn->query("SELECT * FROM testimonials ORDER BY created_at DESC");
 
+$testimonials = [];
+if ($stmt) {
+    while ($row = $stmt->fetch_assoc()) {
+        $testimonials[] = $row;
+    }
+}
+?>
 <section class="testimonial"> 
     <h1 class="heading">Testimonial</h1>
 
@@ -16,13 +22,13 @@
                         <p><?= htmlspecialchars($row['title']) ?></p>
                     </div>
                     <div class="user-img">
-                                    <?php
-                                        $imgPath = !empty($row['image']) && file_exists('uploaded_files/' . $row['image'])
-                                            ? 'uploaded_files/' . htmlspecialchars($row['image'])
-                                            : 'uploaded_files/testimonial.png';
-                                    ?>
-                                    <img src="<?= $imgPath ?>" alt="Testimonial">
-                                </div>
+                        <?php
+                            $imgPath = !empty($row['image']) && file_exists('uploaded_files/' . $row['image'])
+                                ? 'uploaded_files/' . htmlspecialchars($row['image'])
+                                : 'uploaded_files/testimonial.png';
+                        ?>
+                        <img src="<?= $imgPath ?>" alt="Testimonial">
+                    </div>
                 </div>
             <?php endforeach; ?>
         </div>

@@ -8,17 +8,23 @@
     if (isset($_COOKIE['email'])) {
         $patient_email = $_COOKIE['email'];
 
+        // Use mysqli prepare + bind_param
         $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
-        $query->execute([$patient_email]);
+        $query->bind_param("s", $patient_email);
+        $query->execute();
+        $result = $query->get_result();
 
-        if ($query->rowCount() > 0) {
-            $fetch_patient = $query->fetch(PDO::FETCH_ASSOC);
+        if ($result->num_rows > 0) {
+            $fetch_patient = $result->fetch_assoc();
             $patient_id = $fetch_patient['patient_id'];
         } else {
             $patient_email = '';
             $patient_id = null;
         }
     }
+
+    $success_msg = [];
+    $warning_msg = [];
 
     if (isset($_POST['send_message'])) {
         $name = htmlspecialchars($_POST['name']);
@@ -29,24 +35,18 @@
         $insert_message = $conn->prepare(
             "INSERT INTO `message` (patient_id, name, email, subject, message) VALUES (?, ?, ?, ?, ?)"
         );
+        $insert_message->bind_param("issss", $patient_id, $name, $email, $subject, $message);
 
-        try {
-            $insert_message->execute([$patient_id, $name, $email, $subject, $message]);
-
-            if ($insert_message->rowCount() > 0) {
-                $success_msg[] = "Message Sent Successfully";
-            } else {
-                $warning_msg[] = "Failed to Send Message";
-            }
-        } catch (PDOException $e) {
-            $warning_msg[] = "Database Error: " . $e->getMessage();
+        if ($insert_message->execute()) {
+            $success_msg[] = "Message Sent Successfully";
+        } else {
+            $warning_msg[] = "Failed to Send Message";
         }
 
         header("Location: " . $_SERVER['PHP_SELF']);
         exit;
     }
 
-    
     $currentPage = basename($_SERVER['PHP_SELF'], ".php");
 
     $prevPageUrl = $_SERVER['HTTP_REFERER'] ?? '';
@@ -54,12 +54,10 @@
 
     if ($prevPageUrl) {
         $prevFile = basename(parse_url($prevPageUrl, PHP_URL_PATH), ".php");
-
         $prevPageName = ucfirst(str_replace('_', ' ', $prevFile));
     }
 
     $currentPageName = ucfirst(str_replace('_', ' ', $currentPage));
-
 ?>
 
 <!DOCTYPE html>

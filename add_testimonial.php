@@ -6,7 +6,7 @@
     }
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['submit_testimonial'])) {
-        header('Location: home.php');
+        header('Location: index.php');
         exit;
     }
 
@@ -45,7 +45,7 @@
 
     if ($error) {
         $_SESSION['error_msg'] = [$error];
-        header('Location: home.php');
+        header('Location: index.php');
         exit;
     }
 
@@ -57,7 +57,7 @@
         $error_msg[] = 'Failed to save feedback.';
     }
 
-    header('Location: home.php');
+    header('Location: index.php');
     exit;
 
 ?>

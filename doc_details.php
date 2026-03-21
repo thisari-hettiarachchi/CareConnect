@@ -11,17 +11,19 @@ $doctor_id = intval($_GET['doctor_id']);
 // Fetch doctor details
 $stmt = $conn->prepare("
     SELECT d.doctor_id, d.name, d.email, d.fee, d.availability, d.image, d.about, 
-        s.name AS specialty_name
+           s.name AS specialty_name
     FROM doctors d
     LEFT JOIN specialties s ON d.specialty_id = s.specialty_id
     WHERE d.doctor_id = ?
     LIMIT 1
 ");
-$stmt->execute([$doctor_id]);
-$doctor = $stmt->fetch(PDO::FETCH_ASSOC);
+$stmt->bind_param("i", $doctor_id);
+$stmt->execute();
+$result = $stmt->get_result();
+$doctor = $result->fetch_assoc();
 
 if (!$doctor) {
-    $error_msg[] = "<p class='empty'>Doctor not found.</p>";
+    echo "<p class='empty'>Doctor not found.</p>";
     exit;
 }
 
@@ -44,8 +46,10 @@ $ratingStmt = $conn->prepare("
     FROM ratings 
     WHERE doctor_id = ?
 ");
-$ratingStmt->execute([$doctor_id]);
-$ratingData = $ratingStmt->fetch(PDO::FETCH_ASSOC);
+$ratingStmt->bind_param("i", $doctor_id);
+$ratingStmt->execute();
+$ratingResult = $ratingStmt->get_result();
+$ratingData = $ratingResult->fetch_assoc();
 
 $avgRating = round($ratingData['avg_rating'], 1); // e.g., 4.2
 $totalRatings = $ratingData['total_ratings'];     // e.g., 5

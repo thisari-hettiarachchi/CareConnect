@@ -12,10 +12,12 @@
         $email = $_SESSION['email'];
 
         $query = $conn->prepare("SELECT patient_id FROM patients WHERE email = ?");
-        $query->execute([$email]);
+        $query->bind_param("s", $email);
+        $query->execute();
+        $result = $query->get_result();
 
-        if ($query->rowCount() > 0) {
-            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+        if ($result->num_rows > 0) {
+            $fetch_user = $result->fetch_assoc();
             $patient_id = $fetch_user['patient_id'];
         }
     }
@@ -28,15 +30,19 @@
         $form_email = trim($_POST['email']); 
         if (filter_var($form_email, FILTER_VALIDATE_EMAIL)) {
             $check_subscription = $conn->prepare("SELECT * FROM newsletter WHERE email = ?");
-            $check_subscription->execute([$form_email]);
+            $check_subscription->bind_param("s", $form_email);
+            $check_subscription->execute();
+            $subscription_result = $check_subscription->get_result();
 
-            if ($check_subscription->rowCount() > 0) {
+            if ($subscription_result->num_rows > 0) {
                 $update_subscription = $conn->prepare("UPDATE newsletter SET status = 'subscribed' WHERE email = ?");
-                $update_subscription->execute([$form_email]);
+                $update_subscription->bind_param("s", $form_email);
+                $update_subscription->execute();
                 $success_msg[] = "Thank you for subscribing!";
             } else {
                 $insert_subscription = $conn->prepare("INSERT INTO newsletter (patient_id, email, status) VALUES (?, ?, 'subscribed')");
-                $insert_subscription->execute([$patient_id, $form_email]);
+                $insert_subscription->bind_param("is", $patient_id, $form_email);
+                $insert_subscription->execute();
                 $success_msg[] = "Thank you for subscribing!";
             }
 
@@ -50,7 +56,8 @@
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['unsubscribe']) && isset($_POST['email'])) {
         $form_email = trim($_POST['email']);
         $update_newsletter = $conn->prepare("UPDATE newsletter SET status = 'unsubscribed' WHERE email = ?");
-        $update_newsletter->execute([$form_email]);
+        $update_newsletter->bind_param("s", $form_email);
+        $update_newsletter->execute();
         $success_msg[] = "You have been unsubscribed.";
         $email = '';
     }
@@ -58,8 +65,10 @@
     $is_subscribed = false;
     if (!empty($email)) {
         $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");
-        $query->execute([$email]);
-        $is_subscribed = $query->rowCount() > 0;
+        $query->bind_param("s", $email);
+        $query->execute();
+        $subscription_result = $query->get_result();
+        $is_subscribed = $subscription_result->num_rows > 0;
     }
 ?>
 
@@ -97,9 +106,6 @@
     </div>
 </section>
 
-
-
-
 <footer class="footer">
     <div class="footer-container">
         <div class="footer-about">
@@ -110,7 +116,7 @@
         <div class="footer-links">
             <h4>Quick Links</h4>
             <ul>
-                <li><a href="home.php">Home</a></li>
+                <li><a href="index.php">Home</a></li>
                 <li><a href="doctor.php">Doctors</a></li>
                 <li><a href="contact.php">Contact</a></li>
                 <li><a href="about.php">About</a></li>

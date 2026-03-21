@@ -8,6 +8,6 @@
 
     setcookie('patient_id', '', time() - 3600, '/');
 
-    header('Location: ../home.php'); 
+    header('Location: ../index.php'); 
     exit();
 ?>

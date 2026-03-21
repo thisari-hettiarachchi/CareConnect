@@ -1,34 +1,49 @@
 <?php
-    include '../components/connect.php';
-    if (session_status() === PHP_SESSION_NONE) session_start();
+include '../components/connect.php';
 
-    if (!isset($_SESSION['email'])) {
-        header('Location: login.php');
-        exit;
-    }
+if (session_status() === PHP_SESSION_NONE) session_start();
 
-    $email = $_SESSION['email'];
+if (!isset($_SESSION['email'])) {
+    header('Location: login.php');
+    exit;
+}
 
-    $stmt = $conn->prepare("SELECT * FROM `doctors` WHERE email = ? LIMIT 1");
-    $stmt->execute([$email]);
-    $doctor = $stmt->fetch(PDO::FETCH_ASSOC);
+$email = $_SESSION['email'];
 
-    if (!$doctor) {
-        $error_msg[] = "<p>Doctor profile not found.</p>";
-        exit;
-    }
-    $stmt2 = $conn->prepare(
-        "SELECT a.*, 
-                p.name AS patient_name, 
-                p.email AS patient_email
-        FROM appointments a
-        JOIN patients p ON a.patient_id = p.patient_id
-        WHERE a.doctor_id = ?
-        ORDER BY a.appointment_date DESC"
-    );
-    $stmt2->execute([$doctor['doctor_id']]);
-    $appointments = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+/* ===== FETCH DOCTOR ===== */
+$stmt = $conn->prepare("SELECT * FROM doctors WHERE email = ? LIMIT 1");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
+$doctor = $result->fetch_assoc();
+$stmt->close();
 
+if (!$doctor) {
+    echo "<p>Doctor profile not found.</p>";
+    exit;
+}
+
+/* ===== FETCH APPOINTMENTS ===== */
+$stmt2 = $conn->prepare("
+    SELECT a.*, 
+           p.name AS patient_name, 
+           p.email AS patient_email
+    FROM appointments a
+    JOIN patients p ON a.patient_id = p.patient_id
+    WHERE a.doctor_id = ?
+    ORDER BY a.appointment_date DESC
+");
+
+$stmt2->bind_param("s", $doctor['doctor_id']);
+$stmt2->execute();
+$result2 = $stmt2->get_result();
+
+$appointments = [];
+while ($row = $result2->fetch_assoc()) {
+    $appointments[] = $row;
+}
+
+$stmt2->close();
 ?>
 
 <!DOCTYPE html>

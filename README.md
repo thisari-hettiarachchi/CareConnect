@@ -1,4 +1,7 @@
-# 🩺 CareConnect – Your Healthcare Appointment Platform
+<img width="1672" height="941" alt="careconnect" src="https://github.com/user-attachments/assets/7324ff0d-67f1-4f12-839c-8c46fef277da" />
+
+
+## 🩺 CareConnect – Your Healthcare Appointment Platform
 
 CareConnect is a PHP and MySQL-based healthcare appointment management web application designed to make accessing healthcare services easier and more convenient.
 

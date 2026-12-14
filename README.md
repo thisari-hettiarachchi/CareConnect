@@ -257,11 +257,7 @@ Potential improvements to expand CareConnect:
 - 📊 Appointment analytics and reporting.
 - 🏥 Medical history and patient record management.
 
-## 📄 License
-
-No license file is currently included in this repository. Add a `LICENSE` file if you intend to distribute the project under a specific open-source license.
-
----
+⭐ If you find CareConnect interesting, consider giving the repository a star!
 
 <div align="center">
 
